@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { clientIp, rateLimit, tooManyRequests } from "@/lib/apiGuard";
 
 export const maxDuration = 30;
 
@@ -51,6 +52,9 @@ function contextBlock(ctx?: PageContext): string {
 }
 
 export async function POST(req: Request) {
+  const limited = rateLimit(`tutor:${clientIp(req)}`, 40, 10 * 60_000);
+  if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
+
   let body: { messages?: ChatMessage[]; context?: PageContext };
   try {
     body = await req.json();

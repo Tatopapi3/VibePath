@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { SYSTEM_PROMPT } from "@/lib/prompts";
 import { TRUNCATION_MARKER } from "@/lib/truncationMarker";
+import { MAX_PROMPT_CHARS, clientIp, rateLimit, readJsonObject, tooManyRequests } from "@/lib/apiGuard";
 
 // Vercel's Node runtime allows up to 300s on every plan (Hobby included);
 // Pro/Enterprise can go higher with per-function config. 300 gives a big
@@ -11,10 +12,19 @@ export const maxDuration = 300;
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 export async function POST(req: Request) {
-  const { prompt } = await req.json();
+  // Generation is the expensive call (up to 24k output tokens), so it gets
+  // the tightest limit: 6 apps per IP per 10 minutes.
+  const limited = rateLimit(`generate:${clientIp(req)}`, 6, 10 * 60_000);
+  if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
-  if (!prompt || typeof prompt !== "string") {
+  const body = await readJsonObject(req);
+  const prompt = body?.prompt;
+
+  if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
     return Response.json({ error: "Missing prompt" }, { status: 400 });
+  }
+  if (prompt.length > MAX_PROMPT_CHARS) {
+    return Response.json({ error: `Prompt is too long (max ${MAX_PROMPT_CHARS} characters)` }, { status: 413 });
   }
 
   let stream;
