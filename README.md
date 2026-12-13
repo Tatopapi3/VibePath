@@ -27,9 +27,15 @@ generated into a lesson on the real concepts behind it.
   generated and produces a lesson on the specific concepts it used, so the
   builder and the curriculum aren't two disconnected products.
 - **Structured curriculum independent of the builder** — 16 JavaScript
-  modules and 11 Python units, each with lessons, quizzes, and coding
-  challenges, for anyone who wants to learn fundamentals without generating
+  modules and 11 Python units, each with 4+ lessons, 2+ quizzes, and 3
+  auto-graded coding challenges (all content executed and verified before import), for anyone who wants to learn fundamentals without generating
   anything first.
+- **Code Quest, a coding game** (`/play`) — guide a pixel ninja across 12 levels
+  by writing real Python or JavaScript (loops, if/else, functions, lists,
+  algorithms), earn stars and XP, then edit real Snake / Flappy Ninja / Star
+  Catcher games in the Game Lab. Same levels in both languages.
+- **Auto-graded challenges** — challenges run in the browser (Pyodide for
+  Python, a Web Worker for JavaScript) against test cases, including edge cases.
 - **Progress and rewards** — XP and coin rewards per completed lesson, with
   per-user progress persisted in Supabase.
 - **Three entry points, one journey** — Build + Learn (the full loop), Build

@@ -11,3 +11,26 @@ pre::-webkit-scrollbar { width: 6px; height: 6px; }
 pre::-webkit-scrollbar-track { background: transparent; }
 pre::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
 pre::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+/* ── Home page atmosphere ─────────────────────────────── */
+.vp-grid {
+  background-image:
+    linear-gradient(to right, rgba(124, 92, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 92, 255, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+@keyframes vp-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, -30px, 0) scale(1.12); }
+}
+@keyframes vp-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); opacity: 0.55; }
+  50% { transform: translateY(-18px) rotate(var(--r, 0deg)); opacity: 0.95; }
+}
+.vp-blob { animation: vp-drift 14s ease-in-out infinite; }
+.vp-float { animation: vp-float 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .vp-blob, .vp-float { animation: none; }
+}

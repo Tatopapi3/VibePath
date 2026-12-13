@@ -115,11 +115,12 @@ export function runJavaScript(
 const PYODIDE_VERSION = "0.26.4";
 const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 
-interface PyodideAPI {
+export interface PyodideAPI {
   setStdout: (o: { batched: (s: string) => void }) => void;
   setStderr: (o: { batched: (s: string) => void }) => void;
   runPythonAsync: (code: string) => Promise<unknown>;
-  globals: { get: (k: string) => unknown };
+  globals: { get: (k: string) => unknown; set: (k: string, v: unknown) => void };
+  registerJsModule: (name: string, mod: object) => void;
 }
 
 declare global {
@@ -130,7 +131,7 @@ declare global {
 
 let pyodidePromise: Promise<PyodideAPI> | null = null;
 
-function loadPyodideOnce(): Promise<PyodideAPI> {
+export function loadPyodideOnce(): Promise<PyodideAPI> {
   if (pyodidePromise) return pyodidePromise;
   pyodidePromise = new Promise<PyodideAPI>((resolve, reject) => {
     if (window.loadPyodide) {

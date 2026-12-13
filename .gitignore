@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# curriculum tooling cache (live DB snapshots, raw generations)
+scripts/curriculum/.cache/

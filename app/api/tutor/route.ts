@@ -16,7 +16,7 @@ interface ChatMessage {
 }
 
 interface PageContext {
-  kind: "build" | "lesson" | "learn" | "practice" | "journey" | "generic";
+  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "generic";
   title?: string;
   detail?: string;
 }
@@ -41,6 +41,11 @@ function contextBlock(ctx?: PageContext): string {
   if (ctx.kind === "lesson") {
     return `\n\nThe learner is working through the lesson "${ctx.title ?? "a lesson"}".${
       ctx.detail ? `\n\nLesson content:\n${ctx.detail.slice(0, 5000)}\n\nStay on this topic; connect answers back to what the lesson is teaching.` : ""
+    }`;
+  }
+  if (ctx.kind === "play") {
+    return `\n\nThe learner is playing Code Quest, a game where they write ${"Python or JavaScript"} to guide a ninja across a pixel map (commands like move_right()/moveRight(), look(), is_clear()).${
+      ctx.detail ? `\n\nLevel and their current code:\n${ctx.detail.slice(0, 3000)}\n\nGive hints, not full solutions: point at the concept (loops, if/else, functions) and the specific line that is off.` : ""
     }`;
   }
   if (ctx.kind === "practice") {
