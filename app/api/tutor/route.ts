@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/apiGuard";
+import { getCurriculumIndex, groundingBlock, search } from "@/lib/tutor/retrieval";
 
 export const maxDuration = 30;
 
@@ -71,12 +72,26 @@ export async function POST(req: Request) {
     return Response.json({ error: "Last message must be from the user" }, { status: 400 });
   }
 
+  // Ground the answer in the real curriculum: retrieve the lessons closest to
+  // the question (plus the page the learner is on). If the curriculum can't
+  // be loaded, the tutor simply answers without it.
+  let grounding = "";
+  try {
+    const index = await getCurriculumIndex();
+    if (index) {
+      const query = `${messages[messages.length - 1].content} ${body.context?.title ?? ""}`;
+      grounding = groundingBlock(search(index, query, 3));
+    }
+  } catch (err) {
+    console.error("Tutor retrieval failed:", err);
+  }
+
   let stream;
   try {
     stream = anthropic.messages.stream({
       model: MODEL,
       max_tokens: 1200,
-      system: BASE_SYSTEM + contextBlock(body.context),
+      system: BASE_SYSTEM + contextBlock(body.context) + grounding,
       messages,
     });
   } catch (err) {

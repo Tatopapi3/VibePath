@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/deviceId";
@@ -47,13 +48,22 @@ function renderContent(text: string) {
         </pre>
       );
     }
-    const withCode = seg.split(/(`[^`]+`)/).map((piece, j) =>
-      piece.startsWith("`") && piece.endsWith("`") ? (
-        <code key={j} className="rounded bg-black/5 dark:bg-white/10 px-1 py-0.5 text-[0.85em] font-mono">{piece.slice(1, -1)}</code>
-      ) : (
-        <span key={j}>{piece}</span>
-      )
-    );
+    const withCode = seg.split(/(`[^`]+`|\[[^\]\n]+\]\(\/lesson\/[\w-]+\))/).map((piece, j) => {
+      if (piece.startsWith("`") && piece.endsWith("`")) {
+        return <code key={j} className="rounded bg-black/5 dark:bg-white/10 px-1 py-0.5 text-[0.85em] font-mono">{piece.slice(1, -1)}</code>;
+      }
+      // Lesson links the tutor was handed from the real curriculum. Only
+      // internal /lesson/<id> paths are ever turned into links.
+      const link = piece.match(/^\[([^\]\n]+)\]\((\/lesson\/[\w-]+)\)$/);
+      if (link) {
+        return (
+          <Link key={j} href={link[2]} className="font-semibold text-violet-600 dark:text-violet-400 underline underline-offset-2">
+            {link[1]}
+          </Link>
+        );
+      }
+      return <span key={j}>{piece}</span>;
+    });
     return (
       <span key={i} className="whitespace-pre-wrap">{withCode}</span>
     );
