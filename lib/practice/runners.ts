@@ -153,6 +153,20 @@ export function loadPyodideOnce(): Promise<PyodideAPI> {
   return pyodidePromise;
 }
 
+const PY_GUARD = `
+import sys
+class _TooLong(Exception):
+    pass
+_vp_lines = 0
+def _vp_guard(frame, event, arg):
+    global _vp_lines
+    _vp_lines += 1
+    if _vp_lines > 600000:
+        raise _TooLong("Your program ran for too long - check for a loop that never ends.")
+    return _vp_guard
+sys.settrace(_vp_guard)
+`;
+
 export function pythonRuntimeReady(): boolean {
   return pyodidePromise != null;
 }
@@ -182,6 +196,8 @@ export async function runPython(
   py.setStderr({ batched: (s) => stdout.push(s) });
 
   try {
+    // Line budget so `while True:` can't freeze the tab (Pyodide runs on the main thread).
+    await py.runPythonAsync(PY_GUARD);
     await py.runPythonAsync(code);
     const entry = opts.entry || "solution";
     if (opts.inputs?.length) {
@@ -196,6 +212,8 @@ export async function runPython(
     }
   } catch (err) {
     error = err instanceof Error ? err.message : String(err);
+  } finally {
+    try { await py.runPythonAsync("import sys; sys.settrace(None)"); } catch { /* ignore */ }
   }
 
   return { stdout, error, durationMs: Math.round(performance.now() - started), calls };

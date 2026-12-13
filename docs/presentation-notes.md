@@ -23,6 +23,7 @@ Syllabus order (variables, conditionals, loops, functions, lists/dicts, classes)
 3. **Explain**: click the lesson on the generated code. This is the differentiator.
 4. **Curriculum** (`/learn`): open Python, show the unit structure: lessons, checkpoint quizzes, challenges. Open a challenge, press Run: tests are auto-graded in the browser (Pyodide for Python, a Web Worker for JavaScript).
 5. **Code Quest** (`/play`): pick Python, play level 3 (for loop). Toggle to JavaScript: same level, other syntax. Show the 3-star rule. Open **Game Lab**: edit Flappy Ninja's gravity, press Run.
+5b. **Quizzes with a workspace**: open any Python/JS quiz, expand "Prove it in code" under a question, run the starter, edit it, re-run. Then answer. Challenge lessons now have a graded workspace and the Complete button unlocks only when all tests pass.
 6. **Tutor**: open the chat bubble inside a level, ask for a hint. It is grounded in the lesson text (BM25 retrieval over the curriculum), not a generic chatbot.
 
 ## What is technically interesting
@@ -38,3 +39,4 @@ See the home page. At last count: Python 11 units, JavaScript 16 units, every un
 - Code Quest progress is per-browser, not synced.
 - Non-Python/JS tracks have lessons and quizzes but run-only challenges.
 - Python needs a ~5-10s one-time runtime download on first run.
+- The quiz workspace has a pre-filled, executed starter for 264 of 277 Python/JS questions; 13 DOM/network-heavy ones open a blank scratch editor. HTML/CSS/SQL/React/Git/TypeScript/Product quizzes are multiple choice only (no in-browser runtime for them).

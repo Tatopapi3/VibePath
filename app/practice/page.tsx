@@ -81,9 +81,11 @@ export default function PracticePage() {
       const l = langOf(r);
       if (!l || (langFilter !== "all" && l.slug !== langFilter)) continue;
       const qs = (r.content_json as QuizContent)?.questions ?? [];
-      for (const q of qs) {
+      for (const [qIndex, q] of qs.entries()) {
         if (!q?.question || !Array.isArray(q.options)) continue;
         out.push({
+          lessonId: r.id,
+          qIndex,
           question: q.question,
           options: q.options,
           correct: q.correct,

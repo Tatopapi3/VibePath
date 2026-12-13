@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChallengeContent } from "@/lib/content/types";
 import { canAutoGrade, detectEntry, grade, run, type GradedCase, type PracticeLang } from "@/lib/practice/grade";
 import { pythonRuntimeReady, type RunResult } from "@/lib/practice/runners";
@@ -15,7 +15,19 @@ export interface PlaygroundChallenge {
   content: ChallengeContent;
 }
 
-export default function CodePlayground({ challenges, onExit }: { challenges: PlaygroundChallenge[]; onExit: () => void }) {
+export default function CodePlayground({
+  challenges,
+  onExit,
+  embedded = false,
+  onPassed,
+}: {
+  challenges: PlaygroundChallenge[];
+  onExit: () => void;
+  /** Single-challenge mode used inside a lesson page: no list, no fixed height. */
+  embedded?: boolean;
+  /** Called once when every auto-graded test passes. */
+  onPassed?: () => void;
+}) {
   const [activeId, setActiveId] = useState<string | null>(challenges[0]?.id ?? null);
   const active = useMemo(() => challenges.find((c) => c.id === activeId) ?? null, [challenges, activeId]);
 
@@ -27,6 +39,9 @@ export default function CodePlayground({ challenges, onExit }: { challenges: Pla
   const [showHints, setShowHints] = useState(false);
   const [pyLoading, setPyLoading] = useState(false);
   const taRef = useRef<HTMLTextAreaElement>(null);
+  const passedRef = useRef(onPassed);
+  useEffect(() => { passedRef.current = onPassed; });
+  useEffect(() => { if (allPassed) passedRef.current?.(); }, [allPassed]);
 
   function select(c: PlaygroundChallenge) {
     setActiveId(c.id);
@@ -105,9 +120,9 @@ export default function CodePlayground({ challenges, onExit }: { challenges: Pla
   const autoGrade = active ? canAutoGrade(active.content) : false;
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4 lg:h-[calc(100vh-13rem)]">
+    <div className={embedded ? "flex flex-col gap-4" : "flex flex-col lg:flex-row gap-4 lg:h-[calc(100vh-13rem)]"}>
       {/* Challenge list */}
-      <aside className="lg:w-60 flex-shrink-0 lg:overflow-y-auto rounded-2xl border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-gray-900/50">
+      {!embedded && <aside className="lg:w-60 flex-shrink-0 lg:overflow-y-auto rounded-2xl border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-gray-900/50">
         <div className="flex items-center justify-between px-3 py-2.5 border-b border-black/5 dark:border-white/5">
           <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Challenges</span>
           <button onClick={onExit} className="text-[11px] text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Exit</button>
@@ -128,7 +143,7 @@ export default function CodePlayground({ challenges, onExit }: { challenges: Pla
             </button>
           ))}
         </div>
-      </aside>
+      </aside>}
 
       {/* Editor + output */}
       {active && (

@@ -7,7 +7,12 @@ import { createClient } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/deviceId";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
+import QuizWorkspace from "@/components/practice/QuizWorkspace";
+import CodePlayground from "@/components/practice/CodePlayground";
+import { canAutoGrade, isRunnable } from "@/lib/practice/grade";
 import type { Lesson, LessonContent, QuizContent, ChallengeContent } from "@/lib/content/types";
+
+type TryIt = Record<string, { lang: "python" | "javascript"; code: string[] }>;
 
 export default function LessonPage() {
   const { id } = useParams<{ id: string }>();
@@ -20,6 +25,16 @@ export default function LessonPage() {
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [tryIt, setTryIt] = useState<TryIt | null>(null);
+  const [challengePassed, setChallengePassed] = useState(false);
+
+  // Quiz "prove it" snippets are code-split: only quiz pages download them.
+  useEffect(() => {
+    if (lesson?.type !== "quiz") return;
+    let alive = true;
+    import("@/lib/content/tryit.json").then((m) => { if (alive) setTryIt(m.default as TryIt); });
+    return () => { alive = false; };
+  }, [lesson?.type]);
 
   useEffect(() => {
     let supabase;
@@ -160,6 +175,11 @@ export default function LessonPage() {
         <p className="text-xs text-gray-500 mb-3">Question {cardIndex + 1} of {questions.length}</p>
         <h2 className="text-base font-bold text-gray-900 dark:text-white mb-5">{q.question}</h2>
 
+        {(() => {
+          const t = tryIt?.[lesson.id];
+          return t ? <QuizWorkspace lang={t.lang} starter={t.code[cardIndex] ?? ""} /> : null;
+        })()}
+
         <div className="space-y-2.5 mb-6">
           {q.options.map((opt, i) => {
             let cls = "border-black/10 dark:border-white/10 bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:border-violet-500/50 hover:text-gray-900 dark:hover:text-white";
@@ -211,31 +231,47 @@ export default function LessonPage() {
     const ch = content as ChallengeContent;
     if (done) return <CompletionScreen lesson={lesson} onBack={() => router.push("/learn")} />;
 
+    const runnable = isRunnable(ch);
+    const gated = runnable && canAutoGrade(ch);
+
     return (
       <PageShell lesson={lesson}>
         <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl border border-black/10 dark:border-white/10 p-5 mb-4">
           <h2 className="text-base font-bold text-gray-900 dark:text-white mb-2">{ch.description}</h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{ch.instructions}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed whitespace-pre-line">{ch.instructions}</p>
         </div>
 
-        <pre className="bg-gray-100 dark:bg-gray-950 rounded-xl p-4 text-[11px] font-mono text-gray-700 dark:text-gray-300 overflow-x-auto leading-relaxed border border-black/5 dark:border-white/5 mb-4">
-          <code>{ch.starterCode}</code>
-        </pre>
-
-        {ch.hints && (
-          <div className="bg-violet-500/10 border border-violet-500/20 rounded-xl p-4 mb-6">
-            <p className="text-[10px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-widest mb-2">Hints</p>
-            <ul className="space-y-1">
-              {ch.hints.map((h, i) => (
-                <li key={i} className="text-xs text-violet-700 dark:text-violet-300 flex gap-2"><span className="opacity-50">→</span>{h}</li>
-              ))}
-            </ul>
+        {runnable ? (
+          <div className="mb-6">
+            <CodePlayground
+              embedded
+              onExit={() => {}}
+              onPassed={() => setChallengePassed(true)}
+              challenges={[{ id: lesson.id, title: lesson.title, langSlug: ch.language, langName: ch.language, langColor: "#8b5cf6", language: ch.language, content: ch }]}
+            />
           </div>
+        ) : (
+          <>
+            <pre className="bg-gray-100 dark:bg-gray-950 rounded-xl p-4 text-[11px] font-mono text-gray-700 dark:text-gray-300 overflow-x-auto leading-relaxed border border-black/5 dark:border-white/5 mb-4">
+              <code>{ch.starterCode}</code>
+            </pre>
+            {ch.hints && (
+              <div className="bg-violet-500/10 border border-violet-500/20 rounded-xl p-4 mb-6">
+                <p className="text-[10px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-widest mb-2">Hints</p>
+                <ul className="space-y-1">
+                  {ch.hints.map((h, i) => (
+                    <li key={i} className="text-xs text-violet-700 dark:text-violet-300 flex gap-2"><span className="opacity-50">→</span>{h}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </>
         )}
 
         <button onClick={() => setDone(true)}
-          className="w-full text-sm font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white py-3 rounded-xl transition-all">
-          Mark as Complete ✓
+          disabled={gated && !challengePassed}
+          className="w-full text-sm font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 disabled:opacity-40 disabled:cursor-not-allowed text-white py-3 rounded-xl transition-all">
+          {gated && !challengePassed ? "Pass all tests to complete" : "Mark as Complete ✓"}
         </button>
       </PageShell>
     );

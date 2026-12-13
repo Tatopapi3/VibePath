@@ -36,6 +36,9 @@ generated into a lesson on the real concepts behind it.
   Catcher games in the Game Lab. Same levels in both languages.
 - **Auto-graded challenges** — challenges run in the browser (Pyodide for
   Python, a Web Worker for JavaScript) against test cases, including edge cases.
+- **Prove it in code** — every Python/JavaScript quiz question has a runnable
+  workspace with a pre-checked starter snippet, and challenge lessons grade your
+  code against tests before you can complete them.
 - **Progress and rewards** — XP and coin rewards per completed lesson, with
   per-user progress persisted in Supabase.
 - **Three entry points, one journey** — Build + Learn (the full loop), Build
