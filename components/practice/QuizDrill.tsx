@@ -1,6 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import QuizWorkspace from "./QuizWorkspace";
+
+type TryIt = Record<string, { lang: "python" | "javascript"; code: string[] }>;
 
 export interface DrillQuestion {
   question: string;
@@ -9,6 +12,9 @@ export interface DrillQuestion {
   explanation: string;
   lang: string;
   langColor: string;
+  /** Where this question came from, so its "prove it in code" snippet can be found. */
+  lessonId?: string;
+  qIndex?: number;
 }
 
 const SET_SIZE = 10;
@@ -31,6 +37,13 @@ export default function QuizDrill({ pool, onExit }: { pool: DrillQuestion[]; onE
   const [revealed, setRevealed] = useState(false);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
+  const [tryIt, setTryIt] = useState<TryIt | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    import("@/lib/content/tryit.json").then((m) => { if (alive) setTryIt(m.default as TryIt); });
+    return () => { alive = false; };
+  }, []);
 
   const q = questions[index];
   const isLast = index === questions.length - 1;
@@ -91,6 +104,11 @@ export default function QuizDrill({ pool, onExit }: { pool: DrillQuestion[]; onE
       </div>
 
       <h2 className="text-base font-bold text-gray-900 dark:text-white mb-5">{q.question}</h2>
+
+      {(() => {
+        const t = q.lessonId ? tryIt?.[q.lessonId] : undefined;
+        return t ? <QuizWorkspace lang={t.lang} starter={(q.qIndex !== undefined ? t.code[q.qIndex] : "") ?? ""} /> : null;
+      })()}
 
       <div className="space-y-2.5 mb-6">
         {q.options.map((opt, i) => {

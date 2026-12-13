@@ -1,0 +1,80 @@
+// Code Quest progress lives in this browser (same no-login model as the rest of VibePath).
+import { useCallback, useEffect, useState } from "react";
+import { XP_PER_STAR, type Lang } from "./levels";
+
+const KEY = "vp-play-v1";
+
+export interface PlayProgress {
+  stars: Record<string, number>; // "python:3" -> 1..3
+  xp: number;
+  streak: number;
+  lastDay: string; // YYYY-MM-DD
+  labDone: string[];
+}
+
+const EMPTY: PlayProgress = { stars: {}, xp: 0, streak: 0, lastDay: "", labDone: [] };
+
+const today = () => new Date().toISOString().slice(0, 10);
+const yesterday = () => new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+
+function read(): PlayProgress {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return { ...EMPTY };
+    return { ...EMPTY, ...(JSON.parse(raw) as Partial<PlayProgress>) };
+  } catch {
+    return { ...EMPTY };
+  }
+}
+
+export const starKey = (lang: Lang, id: number) => `${lang}:${id}`;
+
+/** Level n is unlocked once level n-1 has at least one star in the same language. */
+export function isUnlocked(p: PlayProgress, lang: Lang, id: number): boolean {
+  return id === 1 || (p.stars[starKey(lang, id - 1)] ?? 0) > 0;
+}
+
+export function usePlayProgress() {
+  const [progress, setProgress] = useState<PlayProgress>(EMPTY);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    setProgress(read());
+    setReady(true);
+  }, []);
+
+  const save = useCallback((next: PlayProgress) => {
+    setProgress(next);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+    } catch {
+      /* private mode: progress just won't persist */
+    }
+  }, []);
+
+  /** Records a finished level; returns the XP earned (only for new stars). */
+  const complete = useCallback(
+    (lang: Lang, id: number, stars: number): number => {
+      const cur = read();
+      const k = starKey(lang, id);
+      const before = cur.stars[k] ?? 0;
+      const gained = Math.max(0, stars - before) * XP_PER_STAR + (before === 0 ? XP_PER_STAR : 0);
+      const day = today();
+      const streak = cur.lastDay === day ? cur.streak : cur.lastDay === yesterday() ? cur.streak + 1 : 1;
+      save({ ...cur, stars: { ...cur.stars, [k]: Math.max(before, stars) }, xp: cur.xp + gained, streak, lastDay: day });
+      return gained;
+    },
+    [save]
+  );
+
+  const markLab = useCallback(
+    (id: string) => {
+      const cur = read();
+      if (cur.labDone.includes(id)) return;
+      save({ ...cur, labDone: [...cur.labDone, id], xp: cur.xp + 15 });
+    },
+    [save]
+  );
+
+  return { progress, ready, complete, markLab };
+}
