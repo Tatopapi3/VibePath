@@ -1,12 +1,12 @@
 // Code Quest progress lives in this browser (same no-login model as the rest of VibePath).
 import { useCallback, useEffect, useState } from "react";
-import { XP_PER_STAR, type Lang } from "./levels";
+import { XP_PER_STAR, type Lang } from "./quest";
 import { XP_PER_CHEST_STAR } from "./chests";
 
 const KEY = "vp-play-v1";
 
 export interface PlayProgress {
-  stars: Record<string, number>; // "python:3" -> 1..3
+  stars: Record<string, number>; // "python:duel-3" -> 1..3
   xp: number;
   streak: number;
   lastDay: string; // YYYY-MM-DD
@@ -30,13 +30,8 @@ function read(): PlayProgress {
   }
 }
 
-export const starKey = (lang: Lang, id: number) => `${lang}:${id}`;
+export const starKey = (lang: Lang, id: string | number) => `${lang}:${id}`;
 export const chestKey = (lang: Lang, id: number) => `${lang}:${id}`;
-
-/** Level n is unlocked once level n-1 has at least one star in the same language. */
-export function isUnlocked(p: PlayProgress, lang: Lang, id: number): boolean {
-  return id === 1 || (p.stars[starKey(lang, id - 1)] ?? 0) > 0;
-}
 
 export function usePlayProgress() {
   const [progress, setProgress] = useState<PlayProgress>(EMPTY);
@@ -58,7 +53,7 @@ export function usePlayProgress() {
 
   /** Records a finished level; returns the XP earned (only for new stars). */
   const complete = useCallback(
-    (lang: Lang, id: number, stars: number): number => {
+    (lang: Lang, id: string | number, stars: number): number => {
       const cur = read();
       const k = starKey(lang, id);
       const before = cur.stars[k] ?? 0;

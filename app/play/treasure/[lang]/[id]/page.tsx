@@ -7,9 +7,9 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 import PixelChest from "@/components/play/PixelChest";
 import RichText from "@/components/play/RichText";
 import CodePlayground from "@/components/practice/CodePlayground";
-import { CHESTS, CHEST_PASS_SCORE, TIER_LABEL, chestById, chestChallenge } from "@/lib/play/chests";
-import { LEVELS, type Lang } from "@/lib/play/levels";
-import { chestKey, isUnlocked, usePlayProgress } from "@/lib/play/progress";
+import { CHESTS, CHEST_PASS_SCORE, TIER_LABEL, chestById, chestChallenge, chestNeeds } from "@/lib/play/chests";
+import { questsCleared, type Lang } from "@/lib/play/quest";
+import { chestKey, usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 
 type Stage = "closed" | "opening" | "lesson" | "code" | "quiz" | "loot";
@@ -64,10 +64,10 @@ export default function TreasurePage() {
   }
 
   const L = chest[lang];
-  const unlocked = ready && isUnlocked(progress, lang, chest.after);
+  const cleared = questsCleared(progress.stars, lang);
+  const unlocked = ready && cleared >= chestNeeds(chest);
   const best = progress.chests[chestKey(lang, chest.id)] ?? 0;
   const nextChest = CHESTS.find((c) => c.id === chest.id + 1);
-  const afterLevel = LEVELS.find((l) => l.id === chest.after);
 
   if (ready && !unlocked) {
     return (
@@ -76,9 +76,9 @@ export default function TreasurePage() {
           <PixelChest tier={chest.tier} locked className="w-40 mx-auto" />
           <h1 className="text-2xl font-black mt-6 text-gray-900 dark:text-white">{chest.title} is locked</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-            Clear level {chest.after}{afterLevel ? ` (${afterLevel.title})` : ""} in {lang === "python" ? "Python" : "JavaScript"} to find the key.
+            Clear {chestNeeds(chest) - cleared} more quest level{chestNeeds(chest) - cleared === 1 ? "" : "s"} in {lang === "python" ? "Python" : "JavaScript"} to find the key.
           </p>
-          <Link href={`/play/${lang}/${chest.after}`} className="inline-block mt-5 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600">Go to level {chest.after}</Link>
+          <Link href="/play" className="inline-block mt-5 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600">Back to the map</Link>
         </div>
       </Shell>
     );
@@ -269,7 +269,7 @@ export default function TreasurePage() {
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               {!passed && <button onClick={retryQuiz} className="px-5 py-2.5 rounded-xl font-black text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600">Retry the quiz</button>}
               {!passed && <button onClick={() => setStage("lesson")} className="px-5 py-2.5 rounded-xl font-bold text-sm border border-black/10 dark:border-white/15 text-gray-700 dark:text-gray-200">Re-read the lesson</button>}
-              {passed && nextChest && isUnlocked(progress, lang, nextChest.after) && (
+              {passed && nextChest && cleared >= chestNeeds(nextChest) && (
                 <Link href={`/play/treasure/${lang}/${nextChest.id}`} className="px-5 py-2.5 rounded-xl font-black text-sm text-white bg-gradient-to-r from-amber-500 to-orange-500">Next chest: {nextChest.title} →</Link>
               )}
               <Link href="/play" className="px-5 py-2.5 rounded-xl font-bold text-sm border border-black/10 dark:border-white/15 text-gray-700 dark:text-gray-200">Back to the map</Link>

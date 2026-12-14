@@ -1,5 +1,5 @@
 // Game Lab: small real games the learner edits and re-runs.
-import type { Lang } from "./levels";
+import type { Lang } from "./quest";
 
 export interface LabGame {
   id: string;

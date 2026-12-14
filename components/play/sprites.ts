@@ -1,5 +1,5 @@
 // Tiny pixel-art sprites drawn straight onto a canvas, so the game needs no image assets.
-import type { Biome } from "@/lib/play/levels";
+// Every sprite is a 12x12 grid of palette letters ("." is transparent).
 
 export type Sprite = { rows: string[]; palette: Record<string, string> };
 
@@ -39,129 +39,110 @@ export const GEM: Sprite = {
   palette: { h: "#e0fbff", c: "#35d0f0", g: "#1593b8", w: "#ffffff" },
 };
 
-export const FLAG: Sprite = {
+export const RUBY: Sprite = { rows: GEM.rows, palette: { h: "#ffd1d9", c: "#ef3c5d", g: "#a3203c", w: "#ffffff" } };
+
+export const BOMB: Sprite = {
   rows: [
-    "..p.........",
-    "..prrrrrr...",
-    "..prrrrrrrr.",
-    "..prrrrrrr..",
-    "..prrrrrr...",
-    "..p.........",
-    "..p.........",
-    "..p.........",
-    "..p.........",
-    "..p.........",
-    ".sssss......",
+    "......y.....",
+    ".....ff.....",
+    ".....f......",
+    "...kkkkkk...",
+    "..kkkkkkkk..",
+    ".kkgkkkkkkk.",
+    ".kkgkkkkkkk.",
+    ".kkkkkkkkkk.",
+    ".kkkkkkkkkk.",
+    "..kkkkkkkk..",
+    "...kkkkkk...",
     "............",
   ],
-  palette: { p: "#6b4a2b", r: "#ef3c5d", s: "#00000033" },
+  palette: { k: "#262b3a", g: "#6b7490", f: "#8b6b3d", y: "#ffd23f" },
 };
 
-export const SPIKE: Sprite = {
+export const SLIME: Sprite = {
   rows: [
     "............",
     "............",
-    "..s....s....",
-    "..ss..sss.s.",
-    ".sgs..sgs.s.",
-    ".sgss.sgss..",
-    ".sgsssgsgs.s",
-    "sgggssgggs.s",
-    "sggggsgggss.",
-    "bbbbbbbbbbbb",
+    "....gggg....",
+    "...gggggg...",
+    "..gghggggg..",
+    ".gghgggggggg",
+    ".ggekggekgg.",
+    ".gggggggggg.",
+    ".ggggmmgggg.",
+    "gggggggggggg",
     "dddddddddddd",
     "............",
   ],
-  palette: { s: "#c3ccd6", g: "#8a95a3", b: "#4a5360", d: "#00000022" },
+  palette: { g: "#59d46a", h: "#b8f5be", e: "#ffffff", k: "#1a1d2b", m: "#1f7a35", d: "#2f9b45" },
 };
 
-interface BiomePalette {
-  floorA: string;
-  floorB: string;
-  tree: string;
-  treeDark: string;
-  cap: string;
-  trunk: string;
-  water: string;
-  waterHi: string;
-  bg: string;
-}
-
-export const BIOMES: Record<Biome, BiomePalette> = {
-  snow: { floorA: "#eef5ff", floorB: "#e0ecfa", tree: "#2f7a56", treeDark: "#1e5a3d", cap: "#ffffff", trunk: "#6b4a2b", water: "#4aa3df", waterHi: "#8fd0f5", bg: "#c9dcf2" },
-  forest: { floorA: "#9bd783", floorB: "#8ccb75", tree: "#2e8b3d", treeDark: "#1c6b2a", cap: "#4cc05f", trunk: "#6b4a2b", water: "#3f94d6", waterHi: "#86c7f2", bg: "#6fb35c" },
-  cave: { floorA: "#6a6896", floorB: "#605e8c", tree: "#3b3a5c", treeDark: "#292846", cap: "#8e8cc4", trunk: "#1c1b33", water: "#3469c9", waterHi: "#7aa4f0", bg: "#403f66" },
+export const WOLF: Sprite = {
+  rows: [
+    "..bb....bb..",
+    "..bbb..bbb..",
+    "..bbbbbbbb..",
+    ".bbbbbbbbbb.",
+    ".bbyykbyykb.",
+    ".bbbbbbbbbb.",
+    ".bbbbwwbbbb.",
+    "..bbwwwwbb..",
+    "..bbwkkwbb..",
+    "...bbwwbb...",
+    "....bbbb....",
+    "............",
+  ],
+  palette: { b: "#7f8fb3", y: "#ffe066", k: "#1a1d2b", w: "#dfe6f5" },
 };
+
+export const GOLEM: Sprite = {
+  rows: [
+    "............",
+    "...iiiiii...",
+    "..iccciiii..",
+    "..iieiieii..",
+    "..iiiiiiii..",
+    ".iiiccciiii.",
+    "iiiiiiiiiiii",
+    "iicciiiicci.",
+    "iiiiiiiiiiii",
+    ".iiiiiiiiii.",
+    ".iiii..iiii.",
+    ".dddd..dddd.",
+  ],
+  palette: { i: "#a9d6f0", c: "#d9f1ff", e: "#1e4fa3", d: "#6fa3c4" },
+};
+
+export const ONI: Sprite = {
+  rows: [
+    ".h........h.",
+    ".hh......hh.",
+    "..hpppppph..",
+    ".pppppppppp.",
+    ".pprrppprrp.",
+    ".pppppppppp.",
+    ".ppwpmmmpwp.",
+    "pppppppppppp",
+    "pppbbbbbbppp",
+    ".pppppppppp.",
+    ".ppp....ppp.",
+    ".kkk....kkk.",
+  ],
+  palette: { p: "#5b3a8c", h: "#e8e0ff", r: "#ff3b5c", w: "#ffffff", m: "#1a0f2b", b: "#d4a017", k: "#2a1a45" },
+};
+
+export const MONSTERS = { slime: SLIME, wolf: WOLF, golem: GOLEM, oni: ONI } as const;
 
 export function drawSprite(ctx: CanvasRenderingContext2D, s: Sprite, x: number, y: number, size: number, flip = false) {
   const u = size / 12;
   for (let r = 0; r < s.rows.length; r++) {
     const row = s.rows[r];
     for (let c = 0; c < row.length; c++) {
-      const k = row[c];
-      const color = s.palette[k];
+      const color = s.palette[row[c]];
       if (!color) continue;
       ctx.fillStyle = color;
       const cx = flip ? 11 - c : c;
       ctx.fillRect(Math.round(x + cx * u), Math.round(y + r * u), Math.ceil(u), Math.ceil(u));
     }
   }
-}
-
-export function drawFloor(ctx: CanvasRenderingContext2D, p: BiomePalette, gx: number, gy: number, T: number) {
-  ctx.fillStyle = (gx + gy) % 2 === 0 ? p.floorA : p.floorB;
-  ctx.fillRect(gx * T, gy * T, T, T);
-  // a few deterministic speckles so the ground isn't flat
-  const seed = (gx * 73856093) ^ (gy * 19349663);
-  ctx.fillStyle = p.floorB;
-  for (let i = 0; i < 2; i++) {
-    const rx = ((seed >> (i * 5)) & 7) * (T / 9);
-    const ry = ((seed >> (i * 5 + 3)) & 7) * (T / 9);
-    ctx.fillRect(gx * T + rx, gy * T + ry, T / 12, T / 12);
-  }
-}
-
-export function drawTree(ctx: CanvasRenderingContext2D, p: BiomePalette, gx: number, gy: number, T: number) {
-  const u = T / 12;
-  const x = gx * T, y = gy * T;
-  ctx.fillStyle = "#00000022";
-  ctx.fillRect(x + 2 * u, y + 10 * u, 8 * u, u);
-  ctx.fillStyle = p.trunk;
-  ctx.fillRect(x + 5 * u, y + 9 * u, 2 * u, 2 * u);
-  const tiers: [number, number, number][] = [[5, 8, 2], [3.5, 7, 4], [2, 8, 6]];
-  tiers.forEach(([ox, w, ty], i) => {
-    ctx.fillStyle = i % 2 ? p.treeDark : p.tree;
-    ctx.fillRect(x + (6 - w / 2) * u, y + ty * u, w * u, 2 * u);
-    void ox;
-  });
-  ctx.fillStyle = p.treeDark;
-  ctx.fillRect(x + 4 * u, y + 7 * u, 4 * u, 2 * u);
-  ctx.fillStyle = p.cap;
-  ctx.fillRect(x + 5 * u, y + 1 * u, 2 * u, u);
-  ctx.fillRect(x + 4 * u, y + 3.5 * u, 4 * u, u * 0.8);
-  ctx.fillRect(x + 3 * u, y + 5.5 * u, 2 * u, u * 0.8);
-}
-
-export function drawWater(ctx: CanvasRenderingContext2D, p: BiomePalette, gx: number, gy: number, T: number, time: number) {
-  ctx.fillStyle = p.water;
-  ctx.fillRect(gx * T, gy * T, T, T);
-  ctx.fillStyle = p.waterHi;
-  const u = T / 12;
-  const phase = Math.floor(time / 350 + gx + gy) % 2;
-  for (let i = 0; i < 2; i++) {
-    const wx = gx * T + (2 + i * 5 + phase * 1) * u;
-    const wy = gy * T + (3 + i * 5) * u;
-    ctx.fillRect(wx, wy, 3 * u, u * 0.8);
-  }
-}
-
-export function drawRock(ctx: CanvasRenderingContext2D, p: BiomePalette, gx: number, gy: number, T: number) {
-  const u = T / 12;
-  const x = gx * T, y = gy * T;
-  ctx.fillStyle = "#00000033";
-  ctx.fillRect(x + 1.5 * u, y + 10 * u, 9 * u, 1.2 * u);
-  const blocks: [number, number, number, number, string][] = [
-    [2, 5, 8, 5, p.treeDark], [3, 3, 6, 3, p.tree], [4, 2, 3, 2, p.cap], [3, 6, 2, 2, p.cap], [8, 7, 2, 2, p.tree],
-  ];
-  for (const [bx, by, bw, bh, c] of blocks) { ctx.fillStyle = c; ctx.fillRect(x + bx * u, y + by * u, bw * u, bh * u); }
 }
