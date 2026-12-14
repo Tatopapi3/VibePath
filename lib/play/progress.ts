@@ -1,6 +1,7 @@
 // Code Quest progress lives in this browser (same no-login model as the rest of VibePath).
 import { useCallback, useEffect, useState } from "react";
 import { XP_PER_STAR, type Lang } from "./levels";
+import { XP_PER_CHEST_STAR } from "./chests";
 
 const KEY = "vp-play-v1";
 
@@ -10,9 +11,11 @@ export interface PlayProgress {
   streak: number;
   lastDay: string; // YYYY-MM-DD
   labDone: string[];
+  /** "python:3" -> 2..3 stars once a treasure chest is opened (lesson, code and quiz done). */
+  chests: Record<string, number>;
 }
 
-const EMPTY: PlayProgress = { stars: {}, xp: 0, streak: 0, lastDay: "", labDone: [] };
+const EMPTY: PlayProgress = { stars: {}, xp: 0, streak: 0, lastDay: "", labDone: [], chests: {} };
 
 const today = () => new Date().toISOString().slice(0, 10);
 const yesterday = () => new Date(Date.now() - 86400000).toISOString().slice(0, 10);
@@ -28,6 +31,7 @@ function read(): PlayProgress {
 }
 
 export const starKey = (lang: Lang, id: number) => `${lang}:${id}`;
+export const chestKey = (lang: Lang, id: number) => `${lang}:${id}`;
 
 /** Level n is unlocked once level n-1 has at least one star in the same language. */
 export function isUnlocked(p: PlayProgress, lang: Lang, id: number): boolean {
@@ -67,6 +71,21 @@ export function usePlayProgress() {
     [save]
   );
 
+  /** Records an opened chest; returns the XP earned (only for new stars). */
+  const completeChest = useCallback(
+    (lang: Lang, id: number, stars: number): number => {
+      const cur = read();
+      const k = chestKey(lang, id);
+      const before = cur.chests[k] ?? 0;
+      const gained = Math.max(0, stars - before) * XP_PER_CHEST_STAR + (before === 0 ? XP_PER_CHEST_STAR : 0);
+      const day = today();
+      const streak = cur.lastDay === day ? cur.streak : cur.lastDay === yesterday() ? cur.streak + 1 : 1;
+      save({ ...cur, chests: { ...cur.chests, [k]: Math.max(before, stars) }, xp: cur.xp + gained, streak, lastDay: day });
+      return gained;
+    },
+    [save]
+  );
+
   const markLab = useCallback(
     (id: string) => {
       const cur = read();
@@ -76,5 +95,5 @@ export function usePlayProgress() {
     [save]
   );
 
-  return { progress, ready, complete, markLab };
+  return { progress, ready, complete, completeChest, markLab };
 }

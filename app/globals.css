@@ -31,6 +31,21 @@ pre::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
 }
 .vp-blob { animation: vp-drift 14s ease-in-out infinite; }
 .vp-float { animation: vp-float 7s ease-in-out infinite; }
+/* Treasure chests */
+@keyframes vp-chest-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes vp-chest-shake {
+  0%, 100% { transform: rotate(0); } 15% { transform: rotate(-5deg) scale(1.04); } 30% { transform: rotate(5deg) scale(1.06); }
+  45% { transform: rotate(-4deg) scale(1.08); } 60% { transform: rotate(4deg) scale(1.1); } 80% { transform: rotate(0) scale(1.12); }
+}
+@keyframes vp-spark {
+  0% { transform: translate(0, 0) scale(0.2); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; }
+}
+@keyframes vp-pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.vp-chest-bob { animation: vp-chest-bob 2.4s ease-in-out infinite; }
+.vp-chest-shake { animation: vp-chest-shake 0.8s ease-in-out; }
+.vp-spark { animation: vp-spark 1.1s ease-out forwards; }
+.vp-pop { animation: vp-pop 0.45s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .vp-blob, .vp-float { animation: none; }
+  .vp-blob, .vp-float, .vp-chest-bob, .vp-chest-shake, .vp-spark, .vp-pop { animation: none; }
 }

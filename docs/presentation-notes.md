@@ -40,3 +40,9 @@ See the home page. At last count: Python 11 units, JavaScript 16 units, every un
 - Non-Python/JS tracks have lessons and quizzes but run-only challenges.
 - Python needs a ~5-10s one-time runtime download on first run.
 - The quiz workspace has a pre-filled, executed starter for 264 of 277 Python/JS questions; 13 DOM/network-heavy ones open a blank scratch editor. HTML/CSS/SQL/React/Git/TypeScript/Product quizzes are multiple choice only (no in-browser runtime for them).
+
+
+## Treasure chests (added after the first polish pass)
+- 10 chests per language sit on the Code Quest map and unlock as levels are cleared (chest N is tied to a level via `after`).
+- Flow: open the pixel chest -> short lesson -> graded coding workspace (same runner/grader as Practice: JS in a worker, Python in Pyodide) -> 3-question quiz -> loot (2-3 stars, XP, progress saved in `vp-play-v1`.chests).
+- Content: `lib/play/chests.json`. Every solution passes its tests, every starter fails, and every quiz snippet's printed output equals the marked answer (checked in `tests/chests.test.ts`).
