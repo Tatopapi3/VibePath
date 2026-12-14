@@ -23,6 +23,9 @@ interface Box {
 }
 
 const PAD = 8;
+const SEEN_PREFIX = "vp-tour-seen:";
+/** How many times a tour starts by itself before it waits to be asked. */
+const MAX_AUTO_SHOWS = 2;
 
 export default function Tour({ steps, storageKey }: Props) {
   const [active, setActive] = useState(false);
@@ -34,12 +37,26 @@ export default function Tour({ steps, storageKey }: Props) {
     setActive(true);
   }, []);
 
-  // Runs on every load of the page (including a plain refresh) — not
-  // gated behind a "seen it already" flag.
+  // Auto-runs only the first couple of times someone opens the page, so it doesn't nag while they
+  // move in and out of lessons and languages. The "?" button always replays it on demand.
   useEffect(() => {
-    const t = setTimeout(start, 400); // let the target page paint first
+    let seen = 0;
+    try {
+      seen = Number(localStorage.getItem(`${SEEN_PREFIX}${storageKey}`) || "0");
+    } catch {
+      /* storage unavailable (private mode): fall through and show it */
+    }
+    if (seen >= MAX_AUTO_SHOWS) return;
+    const t = setTimeout(() => {
+      try {
+        localStorage.setItem(`${SEEN_PREFIX}${storageKey}`, String(seen + 1));
+      } catch {
+        /* ignore */
+      }
+      start();
+    }, 400); // let the target page paint first
     return () => clearTimeout(t);
-  }, [start]);
+  }, [start, storageKey]);
 
   // Replayable from anywhere on the page via a "?" button.
   useEffect(() => {
