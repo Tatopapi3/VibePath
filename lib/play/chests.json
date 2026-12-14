@@ -1,0 +1,1459 @@
+[
+ {
+  "id": 1,
+  "title": "The Name Tag Chest",
+  "concept": "Variables",
+  "tier": "wood",
+  "after": 2,
+  "teaser": "A rusty chest with a name tag stuck to the lid. Variables are how programs remember things.",
+  "tests": [
+   {
+    "d": "Kai is 17",
+    "py": {
+     "i": "\"Kai\", 17",
+     "o": "Kai is 17 years old"
+    },
+    "js": {
+     "i": "\"Kai\", 17",
+     "o": "Kai is 17 years old"
+    }
+   },
+   {
+    "d": "Mia is 9",
+    "py": {
+     "i": "\"Mia\", 9",
+     "o": "Mia is 9 years old"
+    },
+    "js": {
+     "i": "\"Mia\", 9",
+     "o": "Mia is 9 years old"
+    }
+   },
+   {
+    "d": "Rex is 40",
+    "py": {
+     "i": "\"Rex\", 40",
+     "o": "Rex is 40 years old"
+    },
+    "js": {
+     "i": "\"Rex\", 40",
+     "o": "Rex is 40 years old"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "A **variable** is a labeled box that stores a value. You create one with `=`:\n\n```python\nname = \"Kai\"\nage = 17\nage = age + 1   # a box can be changed later\n```\n\nTo mix variables into text, use an **f-string**: put an `f` before the quotes and wrap each variable in curly braces.\n\n```python\nprint(f\"{name} is {age} years old\")\n```\n\nThat prints `Kai is 18 years old`. A function can **return** a string like this so other code can use it.",
+   "instructions": "Finish `intro(name, age)` so it returns a sentence like \"Kai is 17 years old\".",
+   "starter": "def intro(name, age):\n    # Build the sentence \"<name> is <age> years old\" and return it\n    return \"\"",
+   "solution": "def intro(name, age):\n    return f\"{name} is {age} years old\"",
+   "hints": [
+    "Use an f-string: f\"{name} ...\"",
+    "Put {age} where the number goes."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "5",
+      "7",
+      "score + 2",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`score` starts at 5, then is replaced by 5 + 2, so it holds 7.",
+     "code": "score = 5\nscore = score + 2\nprint(score)"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "10",
+      "3",
+      "13",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`y = x` copies the value 3. Changing `x` later does not change `y`.",
+     "code": "x = 3\ny = x\nx = 10\nprint(y)"
+    },
+    {
+     "q": "Which is a valid Python variable name?",
+     "options": [
+      "2fast",
+      "my-score",
+      "my_score",
+      "class"
+     ],
+     "answer": 2,
+     "why": "Names can use letters, digits and underscores, can't start with a digit, and can't be a reserved word like `class`."
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "A **variable** is a labeled box that stores a value. Create one with `let` (can change) or `const` (can't be reassigned):\n\n```javascript\nconst name = \"Kai\";\nlet age = 17;\nage = age + 1;   // a `let` box can be changed later\n```\n\nTo mix variables into text, use a **template literal**: backticks with `${...}` holes.\n\n```javascript\nconsole.log(`${name} is ${age} years old`);\n```\n\nThat prints `Kai is 18 years old`. A function can **return** a string like this so other code can use it.",
+   "instructions": "Finish `intro(name, age)` so it returns a sentence like \"Kai is 17 years old\".",
+   "starter": "function intro(name, age) {\n  // Build the sentence \"<name> is <age> years old\" and return it\n  return \"\";\n}",
+   "solution": "function intro(name, age) {\n  return `${name} is ${age} years old`;\n}",
+   "hints": [
+    "Use backticks: `${name} ...`",
+    "Put ${age} where the number goes."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "5",
+      "7",
+      "score + 2",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`score` starts at 5, then is replaced by 5 + 2, so it holds 7.",
+     "code": "let score = 5;\nscore = score + 2;\nconsole.log(score);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "10",
+      "3",
+      "13",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`y = x` copies the value 3. Changing `x` later does not change `y`.",
+     "code": "let x = 3;\nlet y = x;\nx = 10;\nconsole.log(y);"
+    },
+    {
+     "q": "Which is a valid JavaScript variable name?",
+     "options": [
+      "2fast",
+      "my-score",
+      "myScore",
+      "let"
+     ],
+     "answer": 2,
+     "why": "Names can use letters, digits, `_` and `$`, can't start with a digit, and can't be a reserved word like `let`."
+    }
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "title": "The Shout Chest",
+  "concept": "Strings",
+  "tier": "wood",
+  "after": 4,
+  "teaser": "This chest only opens if you say the magic word LOUDLY. Strings are text, and they come with tools.",
+  "tests": [
+   {
+    "d": "hello",
+    "py": {
+     "i": "\"hello\"",
+     "o": "HELLO!"
+    },
+    "js": {
+     "i": "\"hello\"",
+     "o": "HELLO!"
+    }
+   },
+   {
+    "d": "spaces are trimmed",
+    "py": {
+     "i": "\"  ninja  \"",
+     "o": "NINJA!"
+    },
+    "js": {
+     "i": "\"  ninja  \"",
+     "o": "NINJA!"
+    }
+   },
+   {
+    "d": "kai",
+    "py": {
+     "i": "\"kai\"",
+     "o": "KAI!"
+    },
+    "js": {
+     "i": "\"kai\"",
+     "o": "KAI!"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "A **string** is text in quotes. You can measure it, slice it, and call **methods** on it.\n\n```python\nword = \"  ninja \"\nlen(\"ninja\")          # 5\n\"ninja\"[0]            # \"n\"  (counting starts at 0)\n\"ninja\"[1:3]          # \"in\" (from index 1 up to, not including, 3)\nword.strip()          # \"ninja\" (removes outer spaces)\n\"ninja\".upper()       # \"NINJA\"\n\"ha\" * 3              # \"hahaha\"\n\"ni\" + \"nja\"          # \"ninja\"\n```\n\nMethods **chain**: `text.strip().upper()` cleans the text first, then shouts it.",
+   "instructions": "Finish `shout(text)`: remove the spaces around the text, make it uppercase, and add \"!\" at the end.",
+   "starter": "def shout(text):\n    # strip, upper, then add \"!\"\n    return text",
+   "solution": "def shout(text):\n    return text.strip().upper() + \"!\"",
+   "hints": [
+    "`.strip()` removes spaces on both ends.",
+    "Chain methods: text.strip().upper()",
+    "Join with +  \"!\""
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "ninja"
+     ],
+     "answer": 1,
+     "why": "`len` counts characters: n-i-n-j-a is 5.",
+     "code": "word = \"ninja\"\nprint(len(word))"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "ni",
+      "in",
+      "inj",
+      "nin"
+     ],
+     "answer": 1,
+     "why": "A slice `[1:3]` starts at index 1 (the \"i\") and stops before index 3.",
+     "code": "word = \"ninja\"\nprint(word[1:3])"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "ha3",
+      "hahaha",
+      "ha ha ha",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "Multiplying a string repeats it.",
+     "code": "print(\"ha\" * 3)"
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "A **string** is text in quotes. You can measure it, slice it, and call **methods** on it.\n\n```javascript\nconst word = \"  ninja \";\n\"ninja\".length        // 5\n\"ninja\"[0]            // \"n\"  (counting starts at 0)\n\"ninja\".slice(1, 3)   // \"in\" (from index 1 up to, not including, 3)\nword.trim()           // \"ninja\" (removes outer spaces)\n\"ninja\".toUpperCase() // \"NINJA\"\n\"ha\".repeat(3)        // \"hahaha\"\n\"ni\" + \"nja\"          // \"ninja\"\n```\n\nMethods **chain**: `text.trim().toUpperCase()` cleans the text first, then shouts it.",
+   "instructions": "Finish `shout(text)`: remove the spaces around the text, make it uppercase, and add \"!\" at the end.",
+   "starter": "function shout(text) {\n  // trim, toUpperCase, then add \"!\"\n  return text;\n}",
+   "solution": "function shout(text) {\n  return text.trim().toUpperCase() + \"!\";\n}",
+   "hints": [
+    "`.trim()` removes spaces on both ends.",
+    "Chain methods: text.trim().toUpperCase()",
+    "Join with +  \"!\""
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "ninja"
+     ],
+     "answer": 1,
+     "why": "`.length` counts characters: n-i-n-j-a is 5.",
+     "code": "console.log(\"ninja\".length);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "ni",
+      "in",
+      "inj",
+      "nin"
+     ],
+     "answer": 1,
+     "why": "`slice(1, 3)` starts at index 1 (the \"i\") and stops before index 3.",
+     "code": "console.log(\"ninja\".slice(1, 3));"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "ha3",
+      "hahaha",
+      "ha ha ha",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`.repeat(3)` repeats the string three times.",
+     "code": "console.log(\"ha\".repeat(3));"
+    }
+   ]
+  }
+ },
+ {
+  "id": 3,
+  "title": "The Coin Purse",
+  "concept": "Numbers & math",
+  "tier": "wood",
+  "after": 5,
+  "teaser": "Coins spill everywhere. Split the loot fairly between friends and keep the leftovers.",
+  "tests": [
+   {
+    "d": "17 coins, 5 friends",
+    "py": {
+     "i": "17, 5",
+     "o": "[3, 2]"
+    },
+    "js": {
+     "i": "17, 5",
+     "o": "[3,2]"
+    }
+   },
+   {
+    "d": "20 coins, 4 friends",
+    "py": {
+     "i": "20, 4",
+     "o": "[5, 0]"
+    },
+    "js": {
+     "i": "20, 4",
+     "o": "[5,0]"
+    }
+   },
+   {
+    "d": "not enough to share",
+    "py": {
+     "i": "7, 10",
+     "o": "[0, 7]"
+    },
+    "js": {
+     "i": "7, 10",
+     "o": "[0,7]"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "Python does math with operators:\n\n```python\n7 + 2     # 9\n7 - 2     # 5\n7 * 2     # 14\n7 / 2     # 3.5   (real division)\n7 // 2    # 3     (whole-number division)\n7 % 2     # 1     (the remainder)\n2 ** 3    # 8     (power)\n```\n\n`//` and `%` are a team: `//` says how many full groups fit, `%` says what is left over. A function can return **two** values at once as a list: `[a, b]`.",
+   "instructions": "Finish `split_loot(coins, friends)`. Return a list `[each, leftover]`: how many coins each friend gets, and how many are left over.",
+   "starter": "def split_loot(coins, friends):\n    # each = whole coins per friend, leftover = what remains\n    return [0, 0]",
+   "solution": "def split_loot(coins, friends):\n    return [coins // friends, coins % friends]",
+   "hints": [
+    "`//` gives the whole-number part.",
+    "`%` gives the remainder."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "answer": 1,
+     "why": "7 divided by 3 is 2 remainder 1. `%` returns the remainder.",
+     "code": "print(7 % 3)"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "6",
+      "8",
+      "9",
+      "5"
+     ],
+     "answer": 1,
+     "why": "`**` is the power operator: 2 * 2 * 2 = 8.",
+     "code": "print(2 ** 3)"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "2.5",
+      "2",
+      "3",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`//` throws away the fraction: 10 // 4 is 2.",
+     "code": "print(10 // 4)"
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "JavaScript does math with operators:\n\n```javascript\n7 + 2     // 9\n7 - 2     // 5\n7 * 2     // 14\n7 / 2     // 3.5  (JavaScript has one kind of number)\n7 % 2     // 1     (the remainder)\n2 ** 3    // 8     (power)\nMath.floor(7 / 2)  // 3  (round down to a whole number)\n```\n\n`Math.floor(a / b)` and `a % b` are a team: the first says how many full groups fit, the second says what is left over. A function can return **two** values at once as an array: `[a, b]`.",
+   "instructions": "Finish `splitLoot(coins, friends)`. Return an array `[each, leftover]`: how many coins each friend gets, and how many are left over.",
+   "starter": "function splitLoot(coins, friends) {\n  // each = whole coins per friend, leftover = what remains\n  return [0, 0];\n}",
+   "solution": "function splitLoot(coins, friends) {\n  return [Math.floor(coins / friends), coins % friends];\n}",
+   "hints": [
+    "`Math.floor(a / b)` gives the whole-number part.",
+    "`%` gives the remainder."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "answer": 1,
+     "why": "7 divided by 3 is 2 remainder 1. `%` returns the remainder.",
+     "code": "console.log(7 % 3);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "6",
+      "8",
+      "9",
+      "5"
+     ],
+     "answer": 1,
+     "why": "`**` is the power operator: 2 * 2 * 2 = 8.",
+     "code": "console.log(2 ** 3);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "2.5",
+      "2",
+      "3",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`Math.floor` rounds down: 10 / 4 is 2.5, which becomes 2.",
+     "code": "console.log(Math.floor(10 / 4));"
+    }
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "title": "The Gatekeeper's Chest",
+  "concept": "Decisions (if / else)",
+  "tier": "silver",
+  "after": 6,
+  "teaser": "A guard only lets the best warriors through. Teach your code to make decisions.",
+  "tests": [
+   {
+    "d": "95 is an A",
+    "py": {
+     "i": "95",
+     "o": "A"
+    },
+    "js": {
+     "i": "95",
+     "o": "A"
+    }
+   },
+   {
+    "d": "85 is a B",
+    "py": {
+     "i": "85",
+     "o": "B"
+    },
+    "js": {
+     "i": "85",
+     "o": "B"
+    }
+   },
+   {
+    "d": "72 is a C",
+    "py": {
+     "i": "72",
+     "o": "C"
+    },
+    "js": {
+     "i": "72",
+     "o": "C"
+    }
+   },
+   {
+    "d": "exactly 90 is an A",
+    "py": {
+     "i": "90",
+     "o": "A"
+    },
+    "js": {
+     "i": "90",
+     "o": "A"
+    }
+   },
+   {
+    "d": "40 needs another try",
+    "py": {
+     "i": "40",
+     "o": "Try again"
+    },
+    "js": {
+     "i": "40",
+     "o": "Try again"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "`if` runs code only when a condition is true. `elif` (\"else if\") tries the next condition, and `else` catches everything left over. Python checks them **top to bottom** and stops at the first match.\n\n```python\nscore = 80\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelse:\n    print(\"C\")\n```\n\nIndentation (4 spaces) tells Python which lines belong inside each branch. Use `==` to ask \"are these equal?\" (a single `=` stores a value).",
+   "instructions": "Finish `grade_label(score)`: 90 or more returns \"A\", 80 or more \"B\", 70 or more \"C\", anything lower returns \"Try again\".",
+   "starter": "def grade_label(score):\n    # use if / elif / else\n    return \"\"",
+   "solution": "def grade_label(score):\n    if score >= 90:\n        return \"A\"\n    elif score >= 80:\n        return \"B\"\n    elif score >= 70:\n        return \"C\"\n    else:\n        return \"Try again\"",
+   "hints": [
+    "Check the highest score first.",
+    "Use `elif` for the middle cases and `else` for the rest."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "big",
+      "small",
+      "big small",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "10 > 5 is true, so only the `if` branch runs.",
+     "code": "x = 10\nif x > 5:\n    print(\"big\")\nelse:\n    print(\"small\")"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "B C"
+     ],
+     "answer": 1,
+     "why": "80 >= 90 is false, 80 >= 80 is true, so it prints B and skips the rest.",
+     "code": "score = 80\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelse:\n    print(\"C\")"
+    },
+    {
+     "q": "Which operator checks whether two values are equal?",
+     "options": [
+      "=",
+      "==",
+      "=>",
+      "!="
+     ],
+     "answer": 1,
+     "why": "`==` compares. A single `=` assigns a value to a variable."
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "`if` runs code only when a condition is true. `else if` tries the next condition, and `else` catches everything left over. JavaScript checks them **top to bottom** and stops at the first match.\n\n```javascript\nconst score = 80;\nif (score >= 90) {\n  console.log(\"A\");\n} else if (score >= 80) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}\n```\n\nCurly braces `{ }` mark which lines belong inside each branch. Use `===` to ask \"are these equal?\" (a single `=` stores a value).",
+   "instructions": "Finish `gradeLabel(score)`: 90 or more returns \"A\", 80 or more \"B\", 70 or more \"C\", anything lower returns \"Try again\".",
+   "starter": "function gradeLabel(score) {\n  // use if / else if / else\n  return \"\";\n}",
+   "solution": "function gradeLabel(score) {\n  if (score >= 90) {\n    return \"A\";\n  } else if (score >= 80) {\n    return \"B\";\n  } else if (score >= 70) {\n    return \"C\";\n  } else {\n    return \"Try again\";\n  }\n}",
+   "hints": [
+    "Check the highest score first.",
+    "Use `else if` for the middle cases and `else` for the rest."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "big",
+      "small",
+      "big small",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "10 > 5 is true, so only the `if` branch runs.",
+     "code": "const x = 10;\nif (x > 5) {\n  console.log(\"big\");\n} else {\n  console.log(\"small\");\n}"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "B C"
+     ],
+     "answer": 1,
+     "why": "80 >= 90 is false, 80 >= 80 is true, so it prints B and skips the rest.",
+     "code": "const score = 80;\nif (score >= 90) {\n  console.log(\"A\");\n} else if (score >= 80) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}"
+    },
+    {
+     "q": "Which operator checks whether two values are strictly equal?",
+     "options": [
+      "=",
+      "===",
+      "=>",
+      "!=="
+     ],
+     "answer": 1,
+     "why": "`===` compares value and type. A single `=` assigns a value to a variable."
+    }
+   ]
+  }
+ },
+ {
+  "id": 5,
+  "title": "The Twin-Lock Chest",
+  "concept": "Booleans & logic",
+  "tier": "silver",
+  "after": 7,
+  "teaser": "Two locks, two conditions. You need the key AND enough experience.",
+  "tests": [
+   {
+    "d": "key and level 7",
+    "py": {
+     "i": "True, 7",
+     "o": "True"
+    },
+    "js": {
+     "i": "true, 7",
+     "o": "true"
+    }
+   },
+   {
+    "d": "key but level too low",
+    "py": {
+     "i": "True, 3",
+     "o": "False"
+    },
+    "js": {
+     "i": "true, 3",
+     "o": "false"
+    }
+   },
+   {
+    "d": "no key",
+    "py": {
+     "i": "False, 9",
+     "o": "False"
+    },
+    "js": {
+     "i": "false, 9",
+     "o": "false"
+    }
+   },
+   {
+    "d": "exactly level 5",
+    "py": {
+     "i": "True, 5",
+     "o": "True"
+    },
+    "js": {
+     "i": "true, 5",
+     "o": "true"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "A **boolean** is either `True` or `False`. Comparisons produce booleans (`5 > 3` is `True`), and you combine them with:\n\n```python\nTrue and False   # False  (both must be true)\nTrue or False    # True   (at least one is true)\nnot True         # False  (flips it)\n```\n\n```python\nage = 12\nhas_ticket = True\nprint(age >= 10 and has_ticket)   # True\n```\n\nA function can return a boolean directly, no `if` needed: `return a > b`.",
+   "instructions": "Finish `can_enter(has_key, level)`. Return `True` only when the player has the key AND their level is 5 or higher.",
+   "starter": "def can_enter(has_key, level):\n    return False",
+   "solution": "def can_enter(has_key, level):\n    return has_key and level >= 5",
+   "hints": [
+    "Combine two conditions with `and`.",
+    "`level >= 5` is already a boolean."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "True",
+      "False",
+      "None",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`and` needs both sides to be true. One side is False, so the result is False.",
+     "code": "print(True and False)"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "True",
+      "False",
+      "None",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "3 > 5 is False, and `not` flips False into True.",
+     "code": "print(not (3 > 5))"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "True",
+      "False",
+      "None",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "12 >= 10 is True and has_ticket is True, so `and` gives True.",
+     "code": "age = 12\nhas_ticket = True\nprint(age >= 10 and has_ticket)"
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "A **boolean** is either `true` or `false`. Comparisons produce booleans (`5 > 3` is `true`), and you combine them with:\n\n```javascript\ntrue && false   // false  (AND: both must be true)\ntrue || false   // true   (OR: at least one is true)\n!true           // false  (NOT: flips it)\n```\n\n```javascript\nconst age = 12;\nconst hasTicket = true;\nconsole.log(age >= 10 && hasTicket);   // true\n```\n\nA function can return a boolean directly, no `if` needed: `return a > b;`",
+   "instructions": "Finish `canEnter(hasKey, level)`. Return `true` only when the player has the key AND their level is 5 or higher.",
+   "starter": "function canEnter(hasKey, level) {\n  return false;\n}",
+   "solution": "function canEnter(hasKey, level) {\n  return hasKey && level >= 5;\n}",
+   "hints": [
+    "Combine two conditions with `&&`.",
+    "`level >= 5` is already a boolean."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "true",
+      "false",
+      "undefined",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`&&` needs both sides to be true. One side is false, so the result is false.",
+     "code": "console.log(true && false);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "true",
+      "false",
+      "undefined",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "3 > 5 is false, and `!` flips false into true.",
+     "code": "console.log(!(3 > 5));"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "true",
+      "false",
+      "undefined",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "12 >= 10 is true and hasTicket is true, so `&&` gives true.",
+     "code": "const age = 12;\nconst hasTicket = true;\nconsole.log(age >= 10 && hasTicket);"
+    }
+   ]
+  }
+ },
+ {
+  "id": 6,
+  "title": "The Spellbook Chest",
+  "concept": "Functions",
+  "tier": "silver",
+  "after": 8,
+  "teaser": "Every spell is a reusable recipe. Write it once, cast it as many times as you like.",
+  "tests": [
+   {
+    "d": "10 attack vs 3 defense",
+    "py": {
+     "i": "10, 3",
+     "o": "7"
+    },
+    "js": {
+     "i": "10, 3",
+     "o": "7"
+    }
+   },
+   {
+    "d": "defense is stronger",
+    "py": {
+     "i": "3, 10",
+     "o": "0"
+    },
+    "js": {
+     "i": "3, 10",
+     "o": "0"
+    }
+   },
+   {
+    "d": "equal strength",
+    "py": {
+     "i": "5, 5",
+     "o": "0"
+    },
+    "js": {
+     "i": "5, 5",
+     "o": "0"
+    }
+   },
+   {
+    "d": "big hit",
+    "py": {
+     "i": "100, 1",
+     "o": "99"
+    },
+    "js": {
+     "i": "100, 1",
+     "o": "99"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "A **function** is a named, reusable block of code. It takes **parameters** (inputs) and gives back a result with `return`.\n\n```python\ndef add(a, b):          # a and b are parameters\n    return a + b\n\ntotal = add(2, 3)       # 2 and 3 are arguments\nprint(total)            # 5\n```\n\nA function with no `return` gives back `None`. You can also give a parameter a default value: `def greet(name=\"friend\")`. Built-ins like `max(a, b)` and `min(a, b)` are functions too.",
+   "instructions": "Finish `damage(attack, defense)`. The damage dealt is attack minus defense, but it can never go below 0.",
+   "starter": "def damage(attack, defense):\n    return 0",
+   "solution": "def damage(attack, defense):\n    return max(attack - defense, 0)",
+   "hints": [
+    "`max(a, b)` returns the bigger one.",
+    "Compare `attack - defense` with 0."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "5",
+      "10",
+      "23",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`add(2, 3)` returns 5, and 5 * 2 is 10.",
+     "code": "def add(a, b):\n    return a + b\n\nprint(add(2, 3) * 2)"
+    },
+    {
+     "q": "What does a Python function give back when it has no `return` statement?",
+     "options": [
+      "0",
+      "None",
+      "An empty string",
+      "An error"
+     ],
+     "answer": 1,
+     "why": "It returns `None`, Python's value for \"nothing\"."
+    },
+    {
+     "q": "In `greet(\"Kai\")`, what is \"Kai\"?",
+     "options": [
+      "A parameter",
+      "An argument",
+      "A return value",
+      "A variable name"
+     ],
+     "answer": 1,
+     "why": "The value you pass in when calling is the argument. The name in the `def` line is the parameter."
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "A **function** is a named, reusable block of code. It takes **parameters** (inputs) and gives back a result with `return`.\n\n```javascript\nfunction add(a, b) {      // a and b are parameters\n  return a + b;\n}\n\nconst total = add(2, 3);  // 2 and 3 are arguments\nconsole.log(total);       // 5\n```\n\nA function with no `return` gives back `undefined`. You can also give a parameter a default value: `function greet(name = \"friend\")`. Built-ins like `Math.max(a, b)` and `Math.min(a, b)` are functions too.",
+   "instructions": "Finish `damage(attack, defense)`. The damage dealt is attack minus defense, but it can never go below 0.",
+   "starter": "function damage(attack, defense) {\n  return 0;\n}",
+   "solution": "function damage(attack, defense) {\n  return Math.max(attack - defense, 0);\n}",
+   "hints": [
+    "`Math.max(a, b)` returns the bigger one.",
+    "Compare `attack - defense` with 0."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "5",
+      "10",
+      "23",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`add(2, 3)` returns 5, and 5 * 2 is 10.",
+     "code": "function add(a, b) {\n  return a + b;\n}\n\nconsole.log(add(2, 3) * 2);"
+    },
+    {
+     "q": "What does a JavaScript function give back when it has no `return` statement?",
+     "options": [
+      "0",
+      "undefined",
+      "An empty string",
+      "An error"
+     ],
+     "answer": 1,
+     "why": "It returns `undefined`, JavaScript's value for \"nothing here\"."
+    },
+    {
+     "q": "In `greet(\"Kai\")`, what is \"Kai\"?",
+     "options": [
+      "A parameter",
+      "An argument",
+      "A return value",
+      "A variable name"
+     ],
+     "answer": 1,
+     "why": "The value you pass in when calling is the argument. The name in the `function` line is the parameter."
+    }
+   ]
+  }
+ },
+ {
+  "id": 7,
+  "title": "The Loot Bag",
+  "concept": "Lists / arrays",
+  "tier": "gold",
+  "after": 9,
+  "teaser": "A bottomless bag that holds many items at once. Lists keep ordered collections.",
+  "tests": [
+   {
+    "d": "three items",
+    "py": {
+     "i": "[\"sword\", \"gem\", \"map\"]",
+     "o": "3 items, first: sword"
+    },
+    "js": {
+     "i": "[\"sword\", \"gem\", \"map\"]",
+     "o": "3 items, first: sword"
+    }
+   },
+   {
+    "d": "one item",
+    "py": {
+     "i": "[\"torch\"]",
+     "o": "1 items, first: torch"
+    },
+    "js": {
+     "i": "[\"torch\"]",
+     "o": "1 items, first: torch"
+    }
+   },
+   {
+    "d": "five items",
+    "py": {
+     "i": "[\"a\", \"b\", \"c\", \"d\", \"e\"]",
+     "o": "5 items, first: a"
+    },
+    "js": {
+     "i": "[\"a\", \"b\", \"c\", \"d\", \"e\"]",
+     "o": "5 items, first: a"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "A **list** holds many values in order. Each value has an **index**, and counting starts at 0.\n\n```python\nbag = [\"sword\", \"gem\", \"map\"]\nbag[0]            # \"sword\"  (first)\nbag[-1]           # \"map\"    (negative counts from the end)\nlen(bag)          # 3\nbag.append(\"key\") # adds to the end\n```\n\nLists can be changed, looped over, and passed to functions like any other value.",
+   "instructions": "Finish `loot_report(bag)`. Return a string like \"3 items, first: sword\" using the length of the list and its first item.",
+   "starter": "def loot_report(bag):\n    # use len(bag) and bag[0]\n    return \"\"",
+   "solution": "def loot_report(bag):\n    return f\"{len(bag)} items, first: {bag[0]}\"",
+   "hints": [
+    "`len(bag)` is the number of items.",
+    "`bag[0]` is the first item."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "10",
+      "20",
+      "30",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "Index 0 is 10, index 1 is 20.",
+     "code": "nums = [10, 20, 30]\nprint(nums[1])"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "3",
+      "4",
+      "40",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`append` adds one item, so the length goes from 3 to 4.",
+     "code": "nums = [10, 20, 30]\nnums.append(40)\nprint(len(nums))"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "10",
+      "20",
+      "30",
+      "Error"
+     ],
+     "answer": 2,
+     "why": "Negative indexes count from the end. `-1` is the last item.",
+     "code": "nums = [10, 20, 30]\nprint(nums[-1])"
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "An **array** holds many values in order. Each value has an **index**, and counting starts at 0.\n\n```javascript\nconst bag = [\"sword\", \"gem\", \"map\"];\nbag[0]               // \"sword\"  (first)\nbag[bag.length - 1]  // \"map\"    (last)\nbag.length           // 3\nbag.push(\"key\");     // adds to the end\n```\n\nArrays can be changed, looped over, and passed to functions like any other value.",
+   "instructions": "Finish `lootReport(bag)`. Return a string like \"3 items, first: sword\" using the length of the array and its first item.",
+   "starter": "function lootReport(bag) {\n  // use bag.length and bag[0]\n  return \"\";\n}",
+   "solution": "function lootReport(bag) {\n  return `${bag.length} items, first: ${bag[0]}`;\n}",
+   "hints": [
+    "`bag.length` is the number of items.",
+    "`bag[0]` is the first item."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "10",
+      "20",
+      "30",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "Index 0 is 10, index 1 is 20.",
+     "code": "const nums = [10, 20, 30];\nconsole.log(nums[1]);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "3",
+      "4",
+      "40",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`push` adds one item, so the length goes from 3 to 4.",
+     "code": "const nums = [10, 20, 30];\nnums.push(40);\nconsole.log(nums.length);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "30",
+      "undefined",
+      "Error",
+      "null"
+     ],
+     "answer": 1,
+     "why": "There is no index 3 (the last index is 2), and JavaScript gives `undefined` instead of an error.",
+     "code": "const nums = [10, 20, 30];\nconsole.log(nums[3]);"
+    }
+   ]
+  }
+ },
+ {
+  "id": 8,
+  "title": "The Gem Counter's Chest",
+  "concept": "Loops",
+  "tier": "gold",
+  "after": 10,
+  "teaser": "Hundreds of gems, and you have no time to count them one by one. Let a loop do it.",
+  "tests": [
+   {
+    "d": "mixed numbers",
+    "py": {
+     "i": "[1, 2, 3, 4]",
+     "o": "6"
+    },
+    "js": {
+     "i": "[1, 2, 3, 4]",
+     "o": "6"
+    }
+   },
+   {
+    "d": "no even numbers",
+    "py": {
+     "i": "[5, 7]",
+     "o": "0"
+    },
+    "js": {
+     "i": "[5, 7]",
+     "o": "0"
+    }
+   },
+   {
+    "d": "all even",
+    "py": {
+     "i": "[10, 20, 30]",
+     "o": "60"
+    },
+    "js": {
+     "i": "[10, 20, 30]",
+     "o": "60"
+    }
+   },
+   {
+    "d": "empty list",
+    "py": {
+     "i": "[]",
+     "o": "0"
+    },
+    "js": {
+     "i": "[]",
+     "o": "0"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "A **loop** repeats code. `for` visits every item in a list:\n\n```python\ntotal = 0\nfor n in [4, 7, 9]:\n    total += n          # same as total = total + n\nprint(total)            # 20\n```\n\n`range(5)` counts 0, 1, 2, 3, 4, so `for i in range(5):` runs five times. Put an `if` inside a loop to act only on some items. The pattern \"start a variable at 0, then add to it inside the loop\" is called an **accumulator**.",
+   "instructions": "Finish `sum_even(numbers)`. Loop over the list and return the total of only the even numbers.",
+   "starter": "def sum_even(numbers):\n    total = 0\n    # loop over numbers, add the even ones\n    return total",
+   "solution": "def sum_even(numbers):\n    total = 0\n    for n in numbers:\n        if n % 2 == 0:\n            total += n\n    return total",
+   "hints": [
+    "A number is even when `n % 2 == 0`.",
+    "Add to `total` inside the loop."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "10",
+      "6",
+      "4",
+      "3"
+     ],
+     "answer": 1,
+     "why": "`range(4)` gives 0, 1, 2, 3 and they add up to 6.",
+     "code": "total = 0\nfor i in range(4):\n    total += i\nprint(total)"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "answer": 1,
+     "why": "Only 7 and 9 are greater than 5, so `count` goes up twice.",
+     "code": "count = 0\nfor n in [4, 7, 9]:\n    if n > 5:\n        count += 1\nprint(count)"
+    },
+    {
+     "q": "How many times does the body of `for i in range(5):` run?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "Forever"
+     ],
+     "answer": 1,
+     "why": "`range(5)` produces 5 values: 0, 1, 2, 3, 4."
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "A **loop** repeats code. `for...of` visits every item in an array:\n\n```javascript\nlet total = 0;\nfor (const n of [4, 7, 9]) {\n  total += n;           // same as total = total + n\n}\nconsole.log(total);     // 20\n```\n\nThe classic `for (let i = 0; i < 5; i++)` runs five times, counting 0 to 4. Put an `if` inside a loop to act only on some items. The pattern \"start a variable at 0, then add to it inside the loop\" is called an **accumulator**.",
+   "instructions": "Finish `sumEven(numbers)`. Loop over the array and return the total of only the even numbers.",
+   "starter": "function sumEven(numbers) {\n  let total = 0;\n  // loop over numbers, add the even ones\n  return total;\n}",
+   "solution": "function sumEven(numbers) {\n  let total = 0;\n  for (const n of numbers) {\n    if (n % 2 === 0) {\n      total += n;\n    }\n  }\n  return total;\n}",
+   "hints": [
+    "A number is even when `n % 2 === 0`.",
+    "Add to `total` inside the loop."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "10",
+      "6",
+      "4",
+      "3"
+     ],
+     "answer": 1,
+     "why": "`i` takes the values 0, 1, 2, 3 and they add up to 6.",
+     "code": "let total = 0;\nfor (let i = 0; i < 4; i++) {\n  total += i;\n}\nconsole.log(total);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "answer": 1,
+     "why": "Only 7 and 9 are greater than 5, so `count` goes up twice.",
+     "code": "let count = 0;\nfor (const n of [4, 7, 9]) {\n  if (n > 5) {\n    count += 1;\n  }\n}\nconsole.log(count);"
+    },
+    {
+     "q": "How many times does the body of `for (let i = 0; i < 5; i++)` run?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "Forever"
+     ],
+     "answer": 1,
+     "why": "`i` goes 0, 1, 2, 3, 4 and stops when it reaches 5."
+    }
+   ]
+  }
+ },
+ {
+  "id": 9,
+  "title": "The Merchant's Ledger",
+  "concept": "Dictionaries / objects",
+  "tier": "gold",
+  "after": 11,
+  "teaser": "A shopkeeper's price book: look up any item by its name. Key and value, like a label and a box.",
+  "tests": [
+   {
+    "d": "two apples and milk",
+    "py": {
+     "i": "{\"apple\": 2, \"bread\": 3, \"milk\": 4}, [\"apple\", \"milk\", \"apple\"]",
+     "o": "8"
+    },
+    "js": {
+     "i": "{\"apple\": 2, \"bread\": 3, \"milk\": 4}, [\"apple\", \"milk\", \"apple\"]",
+     "o": "8"
+    }
+   },
+   {
+    "d": "just bread",
+    "py": {
+     "i": "{\"apple\": 2, \"bread\": 3}, [\"bread\"]",
+     "o": "3"
+    },
+    "js": {
+     "i": "{\"apple\": 2, \"bread\": 3}, [\"bread\"]",
+     "o": "3"
+    }
+   },
+   {
+    "d": "empty cart",
+    "py": {
+     "i": "{\"apple\": 2}, []",
+     "o": "0"
+    },
+    "js": {
+     "i": "{\"apple\": 2}, []",
+     "o": "0"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "A **dictionary** stores pairs: a **key** you look things up by, and a **value**.\n\n```python\nprices = {\"apple\": 2, \"bread\": 3}\nprices[\"apple\"]            # 2\nprices[\"milk\"] = 4         # add or change a key\n\"bread\" in prices          # True  (is this key present?)\nprices.get(\"tea\", 0)       # 0     (safe lookup with a default)\n```\n\nCombine a dictionary with a loop to total up a shopping cart: look up each item's price and add it to a running total.",
+   "instructions": "Finish `shop_total(prices, cart)`. `prices` maps item names to prices, and `cart` is a list of item names (repeats allowed). Return the total cost.",
+   "starter": "def shop_total(prices, cart):\n    total = 0\n    # for each item in the cart, add its price\n    return total",
+   "solution": "def shop_total(prices, cart):\n    total = 0\n    for item in cart:\n        total += prices[item]\n    return total",
+   "hints": [
+    "Loop over `cart`.",
+    "`prices[item]` looks up the price."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "10",
+      "15",
+      "5",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`+= 5` adds 5 to the stored value 10.",
+     "code": "user = {\"name\": \"Kai\", \"xp\": 10}\nuser[\"xp\"] += 5\nprint(user[\"xp\"])"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "0",
+      "None",
+      "4",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "`.get(key, default)` returns the default when the key is missing.",
+     "code": "stock = {\"gem\": 4}\nprint(stock.get(\"map\", 0))"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "True",
+      "False",
+      "4",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "`in` checks the dictionary's keys, and \"gem\" is a key.",
+     "code": "print(\"gem\" in {\"gem\": 4})"
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "An **object** stores pairs: a **key** you look things up by, and a **value**.\n\n```javascript\nconst prices = { apple: 2, bread: 3 };\nprices[\"apple\"]          // 2   (also prices.apple)\nprices[\"milk\"] = 4;      // add or change a key\n\"bread\" in prices        // true  (is this key present?)\nprices.tea ?? 0          // 0     (fallback when missing)\n```\n\nCombine an object with a loop to total up a shopping cart: look up each item's price and add it to a running total.",
+   "instructions": "Finish `shopTotal(prices, cart)`. `prices` maps item names to prices, and `cart` is an array of item names (repeats allowed). Return the total cost.",
+   "starter": "function shopTotal(prices, cart) {\n  let total = 0;\n  // for each item in the cart, add its price\n  return total;\n}",
+   "solution": "function shopTotal(prices, cart) {\n  let total = 0;\n  for (const item of cart) {\n    total += prices[item];\n  }\n  return total;\n}",
+   "hints": [
+    "Loop over `cart` with for...of.",
+    "`prices[item]` looks up the price."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "10",
+      "15",
+      "5",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "`+= 5` adds 5 to the stored value 10.",
+     "code": "const user = { name: \"Kai\", xp: 10 };\nuser.xp += 5;\nconsole.log(user.xp);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "0",
+      "undefined",
+      "4",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "Reading a key that does not exist gives `undefined`.",
+     "code": "const stock = { gem: 4 };\nconsole.log(stock.map);"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "true",
+      "false",
+      "4",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "`in` checks the object's keys, and \"gem\" is a key.",
+     "code": "console.log(\"gem\" in { gem: 4 });"
+    }
+   ]
+  }
+ },
+ {
+  "id": 10,
+  "title": "The Final Vault",
+  "concept": "Putting it all together",
+  "tier": "crystal",
+  "after": 12,
+  "teaser": "The legendary crystal vault. Strings, loops, dictionaries and decisions, all in one real program.",
+  "tests": [
+   {
+    "d": "repeated word",
+    "py": {
+     "i": "\"the cat and the hat\"",
+     "o": "the"
+    },
+    "js": {
+     "i": "\"the cat and the hat\"",
+     "o": "the"
+    }
+   },
+   {
+    "d": "count across lines",
+    "py": {
+     "i": "\"a b b a b\"",
+     "o": "b"
+    },
+    "js": {
+     "i": "\"a b b a b\"",
+     "o": "b"
+    }
+   },
+   {
+    "d": "ignores capitals",
+    "py": {
+     "i": "\"Go go GO\"",
+     "o": "go"
+    },
+    "js": {
+     "i": "\"Go go GO\"",
+     "o": "go"
+    }
+   },
+   {
+    "d": "ties go to the first word",
+    "py": {
+     "i": "\"one two three\"",
+     "o": "one"
+    },
+    "js": {
+     "i": "\"one two three\"",
+     "o": "one"
+    }
+   },
+   {
+    "d": "longer sentence",
+    "py": {
+     "i": "\"to be or not to be to\"",
+     "o": "to"
+    },
+    "js": {
+     "i": "\"to be or not to be to\"",
+     "o": "to"
+    }
+   }
+  ],
+  "python": {
+   "lesson": "Real programs combine small tools. To find the most common word in a sentence you need four ideas from this adventure:\n\n```python\nwords = \"Go go GO\".lower().split()     # [\"go\", \"go\", \"go\"]\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1   # count each word\n```\n\nThen loop again to find the word with the highest count. Keep a variable `best`, and replace it whenever you meet a word with a **strictly larger** count, so ties keep the word that appeared first.",
+   "instructions": "Finish `most_common_word(sentence)`. Ignore capital letters, split on spaces, and return the word that appears most. If there is a tie, return the word that appears first.",
+   "starter": "def most_common_word(sentence):\n    words = sentence.lower().split()\n    counts = {}\n    # 1) count every word\n    # 2) find the word with the biggest count\n    return words[0]",
+   "solution": "def most_common_word(sentence):\n    words = sentence.lower().split()\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    best = words[0]\n    for w in words:\n        if counts[w] > counts[best]:\n            best = w\n    return best",
+   "hints": [
+    "Build `counts` with `counts.get(w, 0) + 1`.",
+    "Loop over `words` again and compare `counts[w]` with `counts[best]`."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "['go', 'go', 'go']",
+      "['Go', 'go', 'GO']",
+      "'go go go'",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "`.lower()` makes every letter lowercase, then `.split()` breaks the text at spaces into a list.",
+     "code": "print(\"Go go GO\".lower().split())"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "The first \"a\" makes `counts[\"a\"]` 1, the second makes it 2.",
+     "code": "counts = {}\nfor w in [\"a\", \"b\", \"a\"]:\n    counts[w] = counts.get(w, 0) + 1\nprint(counts[\"a\"])"
+    },
+    {
+     "q": "Why lowercase the sentence before counting words?",
+     "options": [
+      "So \"Go\" and \"go\" count as the same word",
+      "To make the code run faster",
+      "Python requires it",
+      "To remove the spaces"
+     ],
+     "answer": 0,
+     "why": "Without it, \"Go\", \"go\" and \"GO\" would each be counted as a different word."
+    }
+   ]
+  },
+  "javascript": {
+   "lesson": "Real programs combine small tools. To find the most common word in a sentence you need four ideas from this adventure:\n\n```javascript\nconst words = \"Go go GO\".toLowerCase().split(\" \");   // [\"go\", \"go\", \"go\"]\nconst counts = {};\nfor (const w of words) {\n  counts[w] = (counts[w] || 0) + 1;   // count each word\n}\n```\n\nThen loop again to find the word with the highest count. Keep a variable `best`, and replace it whenever you meet a word with a **strictly larger** count, so ties keep the word that appeared first.",
+   "instructions": "Finish `mostCommonWord(sentence)`. Ignore capital letters, split on spaces, and return the word that appears most. If there is a tie, return the word that appears first.",
+   "starter": "function mostCommonWord(sentence) {\n  const words = sentence.toLowerCase().split(\" \");\n  const counts = {};\n  // 1) count every word\n  // 2) find the word with the biggest count\n  return words[0];\n}",
+   "solution": "function mostCommonWord(sentence) {\n  const words = sentence.toLowerCase().split(\" \");\n  const counts = {};\n  for (const w of words) {\n    counts[w] = (counts[w] || 0) + 1;\n  }\n  let best = words[0];\n  for (const w of words) {\n    if (counts[w] > counts[best]) {\n      best = w;\n    }\n  }\n  return best;\n}",
+   "hints": [
+    "Build `counts` with `(counts[w] || 0) + 1`.",
+    "Loop over `words` again and compare `counts[w]` with `counts[best]`."
+   ],
+   "quiz": [
+    {
+     "q": "What does this print?",
+     "options": [
+      "[\"go\",\"go\",\"go\"]",
+      "[\"Go\",\"go\",\"GO\"]",
+      "\"go go go\"",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "`.toLowerCase()` makes every letter lowercase, then `.split(\" \")` breaks the text at spaces into an array.",
+     "code": "console.log(JSON.stringify(\"Go go GO\".toLowerCase().split(\" \")));"
+    },
+    {
+     "q": "What does this print?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "Error"
+     ],
+     "answer": 1,
+     "why": "The first \"a\" makes `counts.a` 1, the second makes it 2.",
+     "code": "const counts = {};\nfor (const w of [\"a\", \"b\", \"a\"]) {\n  counts[w] = (counts[w] || 0) + 1;\n}\nconsole.log(counts.a);"
+    },
+    {
+     "q": "Why lowercase the sentence before counting words?",
+     "options": [
+      "So \"Go\" and \"go\" count as the same word",
+      "To make the code run faster",
+      "JavaScript requires it",
+      "To remove the spaces"
+     ],
+     "answer": 0,
+     "why": "Without it, \"Go\", \"go\" and \"GO\" would each be counted as a different word."
+    }
+   ]
+  }
+ }
+]
