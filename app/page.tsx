@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import PixelBoard from "@/components/play/PixelBoard";
+import DuelBoard from "@/components/play/DuelBoard";
 import { createClient } from "@/lib/supabase/client";
-import { levelById } from "@/lib/play/levels";
-import type { TraceEvent } from "@/lib/play/engine";
+import { DUEL_LEVELS } from "@/lib/play/quest";
+import { loadDuelEngine, type DuelResult } from "@/lib/play/duel";
 
 const FLOATERS = [
   { t: "const app = build(idea)", x: "6%", y: "18%", r: "-6deg", d: "0s" },
@@ -19,7 +19,7 @@ const FLOATERS = [
 
 const PATHS = [
   { href: "/build", icon: "🚀", tag: "Build + Learn", title: "Describe it. Build it. Understand it.", body: "Tell Claude the app you want. It generates a working app, then teaches you the exact code it wrote.", cta: "Start building", grad: "from-violet-500 to-fuchsia-600", accent: "text-violet-400" },
-  { href: "/play", icon: "🥷", tag: "New: Code Quest", title: "Learn Python & JavaScript by playing", body: "Guide a pixel ninja through 12 levels with real code. Loops, functions and algorithms become game mechanics.", cta: "Play now", grad: "from-emerald-400 to-teal-600", accent: "text-emerald-400" },
+  { href: "/play", icon: "🥷", tag: "New: Code Quest", title: "Learn Python & JavaScript by playing", body: "Fight monsters with functions you write, build a real game piece by piece, and solve real-world coding jobs. Python or JavaScript.", cta: "Play now", grad: "from-emerald-400 to-teal-600", accent: "text-emerald-400" },
   { href: "/learn", icon: "🎓", tag: "Structured path", title: "A real curriculum, not a pile of videos", body: "Lessons, checkpoint quizzes and auto-graded coding challenges that run in your browser.", cta: "Open the curriculum", grad: "from-cyan-500 to-blue-600", accent: "text-cyan-400" },
 ];
 
@@ -30,22 +30,23 @@ const STEPS = [
 ];
 
 // A looping demo of the real game board on the landing page.
-const DEMO_LEVEL = levelById(2)!;
-const DEMO_TRACE: TraceEvent[] = [
-  ...[1, 2, 3].map((x) => ({ t: "move", x, y: 0, dir: "right" }) as TraceEvent),
-  ...[1, 2, 3].map((y) => ({ t: "move", x: 3, y, dir: "down" }) as TraceEvent),
-  { t: "gem", x: 3, y: 2 },
-  ...[4, 5, 6, 7].map((x) => ({ t: "move", x, y: 3, dir: "right" }) as TraceEvent),
-  { t: "say", text: "Home!", x: 7, y: 3 },
-];
+const DEMO_LEVEL = DUEL_LEVELS[2];
+const DEMO_CODE = `def choose_action(hero, enemy):
+    if enemy["charging"]:
+        return "dodge"
+    return "attack"`;
 
 export default function Home() {
   const [stats, setStats] = useState({ lessons: 277, quizzes: 0, challenges: 0, units: 27 });
   const [runId, setRunId] = useState(1);
+  const [demo, setDemo] = useState<DuelResult | null>(null);
 
+  // a pre-recorded fight played by the reference solution, replayed every few seconds
   useEffect(() => {
-    const id = setInterval(() => setRunId((n) => n + 1), 9000);
-    return () => clearInterval(id);
+    let alive = true;
+    void loadDuelEngine()(DEMO_LEVEL.cfg, (hero: unknown, enemy: unknown) => ((enemy as { charging: boolean }).charging ? "dodge" : "attack"), true).then((r) => { if (alive) setDemo(r); });
+    const id = setInterval(() => setRunId((n) => n + 1), 12000);
+    return () => { alive = false; clearInterval(id); };
   }, []);
 
   useEffect(() => {
@@ -152,22 +153,22 @@ export default function Home() {
       <section className="relative z-10 w-full max-w-5xl mx-auto px-4 mt-20 grid md:grid-cols-2 gap-8 items-center">
         <div>
           <div className="text-[10px] font-bold uppercase tracking-widest text-emerald-500 mb-2">Code Quest</div>
-          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">Write real code. Watch your ninja obey.</h2>
+          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">Write real code. Watch your ninja fight with it.</h2>
           <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
-            Every level teaches one concept: sequences, loops, variables, if/else, functions, lists, algorithms. You type Python or JavaScript, press Run, and the ninja carries out your program tile by tile. Stuck? Ask the built-in Claude tutor for a hint.
+            Three realms, one story. In the Duel Arena you write the decision function Kai fights with. In the Game Forge you build a playable game one rule at a time. In the Workshop you write functions that solve real-world problems. Stuck? Ask the built-in Claude tutor for a hint.
           </p>
           <ul className="mt-5 space-y-2 text-sm text-gray-700 dark:text-gray-300">
-            <li>⭐ Three stars per level: finish, collect every gem, keep the code short</li>
-            <li>🔁 Same levels in Python and JavaScript, so you see both syntaxes</li>
-            <li>🎮 Game Lab: edit real Snake, Flappy Ninja and Star Catcher games</li>
+            <li>⚔️ Duel Arena: if/else, booleans and loops decide who wins the fight</li>
+            <li>🛠️ Game Forge: your own functions run a live, playable game</li>
+            <li>🧰 Workshop + 🎁 treasure chests: real tasks, lessons and quizzes in Python or JavaScript</li>
           </ul>
           <Link href="/play" className="inline-block mt-6 px-6 py-3 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/25 hover:brightness-110 transition">Start the adventure →</Link>
         </div>
         <div className="relative">
           <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-emerald-500/30 via-violet-500/20 to-fuchsia-500/30 blur-2xl" aria-hidden />
           <div className="relative rounded-3xl bg-gray-950 border border-white/10 p-4 shadow-2xl">
-            <PixelBoard map={DEMO_LEVEL.map} biome="snow" trace={DEMO_TRACE} runId={runId} />
-            <pre className="mt-3 text-[11px] leading-relaxed font-mono text-emerald-200 bg-black/40 rounded-xl p-3 overflow-x-auto">{`for i in range(3):\n    move_right()\nfor i in range(3):\n    move_down()\nfor i in range(4):\n    move_right()`}</pre>
+            <DuelBoard cfg={DEMO_LEVEL.cfg} result={demo} runId={runId} onFinished={() => {}} />
+            <pre className="mt-3 text-[11px] leading-relaxed font-mono text-emerald-200 bg-black/40 rounded-xl p-3 overflow-x-auto">{DEMO_CODE}</pre>
           </div>
         </div>
       </section>

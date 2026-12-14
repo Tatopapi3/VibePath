@@ -25,8 +25,8 @@ export default function CodePlayground({
   onExit: () => void;
   /** Single-challenge mode used inside a lesson page: no list, no fixed height. */
   embedded?: boolean;
-  /** Called once when every auto-graded test passes. */
-  onPassed?: () => void;
+  /** Called once when every auto-graded test passes, with the code that passed. */
+  onPassed?: (code: string) => void;
 }) {
   const [activeId, setActiveId] = useState<string | null>(challenges[0]?.id ?? null);
   const active = useMemo(() => challenges.find((c) => c.id === activeId) ?? null, [challenges, activeId]);
@@ -40,8 +40,9 @@ export default function CodePlayground({
   const [pyLoading, setPyLoading] = useState(false);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const passedRef = useRef(onPassed);
-  useEffect(() => { passedRef.current = onPassed; });
-  useEffect(() => { if (allPassed) passedRef.current?.(); }, [allPassed]);
+  const codeRef = useRef(code);
+  useEffect(() => { passedRef.current = onPassed; codeRef.current = code; });
+  useEffect(() => { if (allPassed) passedRef.current?.(codeRef.current); }, [allPassed]);
 
   function select(c: PlaygroundChallenge) {
     setActiveId(c.id);

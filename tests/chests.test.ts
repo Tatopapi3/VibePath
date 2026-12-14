@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { CHESTS, chestChallenge, chestsAfter } from "@/lib/play/chests";
-import { LEVELS } from "@/lib/play/levels";
+import { CHESTS, chestChallenge, chestNeeds } from "@/lib/play/chests";
+import { ALL_LEVELS } from "@/lib/play/quest";
 import { canAutoGrade, detectEntry, gradableCases } from "@/lib/practice/grade";
 
 const jsFmt = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v));
 
 describe("treasure chests", () => {
-  it("has ten chests with unique ids, attached to real levels", () => {
+  it("has ten chests with unique ids that can all be unlocked by clearing quest levels", () => {
     expect(CHESTS).toHaveLength(10);
     expect(new Set(CHESTS.map((c) => c.id)).size).toBe(10);
-    for (const c of CHESTS) expect(LEVELS.some((l) => l.id === c.after), c.title).toBe(true);
-    expect(chestsAfter(12).length).toBeGreaterThan(0);
+    expect(chestNeeds(CHESTS[0])).toBe(0);
+    for (const c of CHESTS) expect(chestNeeds(c), c.title).toBeLessThanOrEqual(ALL_LEVELS.length);
   });
 
   for (const lang of ["python", "javascript"] as const) {

@@ -46,3 +46,11 @@ See the home page. At last count: Python 11 units, JavaScript 16 units, every un
 - 10 chests per language sit on the Code Quest map and unlock as levels are cleared (chest N is tied to a level via `after`).
 - Flow: open the pixel chest -> short lesson -> graded coding workspace (same runner/grader as Practice: JS in a worker, Python in Pyodide) -> 3-question quiz -> loot (2-3 stars, XP, progress saved in `vp-play-v1`.chests).
 - Content: `lib/play/chests.json`. Every solution passes its tests, every starter fails, and every quiz snippet's printed output equals the marked answer (checked in `tests/chests.test.ts`).
+
+
+## Code Quest v2: three realms (replaces the walk-to-the-flag levels)
+- **Duel Arena** (7 levels): the student writes `choose_action(hero, enemy)` (or `pick_target(enemies)`); a deterministic engine runs the turn-based fight and replays it on a pixel canvas. Concepts: return values, if/else, booleans, elif chains, and/or, loops over lists, combining rules.
+- **Game Forge** (6 levels): Gem Dash is a real game loop (`lib/play/gemdash.ts`) whose rules are hooks. Each level is a graded function (scoring, collision, speed, lives, spawner, column picker); once it passes, the live game runs on the student's own code (JS directly, Python through Pyodide proxies). Unfinished pieces use built-in rules, and a crashing function falls back to the built-in.
+- **Workshop** (6 levels): real-world functions (tip, email cleaning, validation, expense report, dedupe, low-stock) with a "where this is used in real life" note.
+- **Treasure chests** are the lesson shelf; chest N unlocks after N-1 quest levels are cleared.
+- Verification: `tests/quest.test.ts` plays every reference solution through the real engine in JavaScript and in Python (a persistent `python3` process), checks that starters lose and "always attack" fails, and grades every Forge/Workshop test; `tests/gemdash.test.ts` runs the game headlessly.

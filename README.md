@@ -30,10 +30,7 @@ generated into a lesson on the real concepts behind it.
   modules and 11 Python units, each with 4+ lessons, 2+ quizzes, and 3
   auto-graded coding challenges (all content executed and verified before import), for anyone who wants to learn fundamentals without generating
   anything first.
-- **Code Quest, a coding game** (`/play`) — guide a pixel ninja across 12 levels
-  by writing real Python or JavaScript (loops, if/else, functions, lists,
-  algorithms), earn stars and XP, then edit real Snake / Flappy Ninja / Star
-  Catcher games in the Game Lab. Same levels in both languages.
+- **Code Quest, a coding game** (`/play`) — three realms in Python or JavaScript: the **Duel Arena** (write the decision function Kai fights with: if/else, booleans, loops), the **Game Forge** (build the rules of a playable game, Gem Dash, one function at a time, and play it on your own code) and the **Workshop** (graded real-world functions: totals, forms, data cleaning, inventory). Ten **treasure chests** open a lesson, a graded coding workspace and a quiz. The **Game Lab** lets you remix real games.
 - **Auto-graded challenges** — challenges run in the browser (Pyodide for
   Python, a Web Worker for JavaScript) against test cases, including edge cases.
 - **Prove it in code** — every Python/JavaScript quiz question has a runnable

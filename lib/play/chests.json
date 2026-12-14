@@ -4,7 +4,6 @@
   "title": "The Name Tag Chest",
   "concept": "Variables",
   "tier": "wood",
-  "after": 2,
   "teaser": "A rusty chest with a name tag stuck to the lid. Variables are how programs remember things.",
   "tests": [
    {
@@ -141,7 +140,6 @@
   "title": "The Shout Chest",
   "concept": "Strings",
   "tier": "wood",
-  "after": 4,
   "teaser": "This chest only opens if you say the magic word LOUDLY. Strings are text, and they come with tools.",
   "tests": [
    {
@@ -282,7 +280,6 @@
   "title": "The Coin Purse",
   "concept": "Numbers & math",
   "tier": "wood",
-  "after": 5,
   "teaser": "Coins spill everywhere. Split the loot fairly between friends and keep the leftovers.",
   "tests": [
    {
@@ -421,7 +418,6 @@
   "title": "The Gatekeeper's Chest",
   "concept": "Decisions (if / else)",
   "tier": "silver",
-  "after": 6,
   "teaser": "A guard only lets the best warriors through. Teach your code to make decisions.",
   "tests": [
    {
@@ -580,7 +576,6 @@
   "title": "The Twin-Lock Chest",
   "concept": "Booleans & logic",
   "tier": "silver",
-  "after": 7,
   "teaser": "Two locks, two conditions. You need the key AND enough experience.",
   "tests": [
    {
@@ -730,7 +725,6 @@
   "title": "The Spellbook Chest",
   "concept": "Functions",
   "tier": "silver",
-  "after": 8,
   "teaser": "Every spell is a reusable recipe. Write it once, cast it as many times as you like.",
   "tests": [
    {
@@ -876,7 +870,6 @@
   "title": "The Loot Bag",
   "concept": "Lists / arrays",
   "tier": "gold",
-  "after": 9,
   "teaser": "A bottomless bag that holds many items at once. Lists keep ordered collections.",
   "tests": [
    {
@@ -1015,7 +1008,6 @@
   "title": "The Gem Counter's Chest",
   "concept": "Loops",
   "tier": "gold",
-  "after": 10,
   "teaser": "Hundreds of gems, and you have no time to count them one by one. Let a loop do it.",
   "tests": [
    {
@@ -1163,7 +1155,6 @@
   "title": "The Merchant's Ledger",
   "concept": "Dictionaries / objects",
   "tier": "gold",
-  "after": 11,
   "teaser": "A shopkeeper's price book: look up any item by its name. Key and value, like a label and a box.",
   "tests": [
    {
@@ -1302,7 +1293,6 @@
   "title": "The Final Vault",
   "concept": "Putting it all together",
   "tier": "crystal",
-  "after": 12,
   "teaser": "The legendary crystal vault. Strings, loops, dictionaries and decisions, all in one real program.",
   "tests": [
    {

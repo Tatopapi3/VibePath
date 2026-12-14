@@ -7,7 +7,7 @@ import { LAB_GAMES } from "@/lib/play/lab";
 import { runPyScript } from "@/lib/play/engine";
 import { usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
-import type { Lang } from "@/lib/play/levels";
+import type { Lang } from "@/lib/play/quest";
 
 function iframeDoc(code: string): string {
   // Escape a stray closing script tag so learners can't break out of the srcdoc by accident.

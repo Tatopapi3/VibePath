@@ -1,0 +1,1286 @@
+{
+ "duel": [
+  {
+   "id": "duel-1",
+   "track": "duel",
+   "n": 1,
+   "title": "First Strike",
+   "concept": "Functions & return",
+   "story": "A slime oozes out of the snow and blocks the trail. Kai needs you to decide what to do each turn.",
+   "goal": "Defeat the Slime by returning an action.",
+   "cfg": {
+    "mode": "action",
+    "hero": {
+     "hp": 30
+    },
+    "enemies": [
+     {
+      "name": "Slime",
+      "sprite": "slime",
+      "hp": 18,
+      "atk": 3
+     }
+    ],
+    "maxTurns": 10
+   },
+   "par": 3,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "In this arena **you write the brain**. A **function** is a named recipe, and the game calls yours at the start of every turn. Your job is to **return** the name of the action Kai should take:\n\n```python\ndef choose_action(hero, enemy):\n    return \"attack\"\n```\n\nKai knows four moves: `\"attack\"`, `\"heal\"`, `\"dodge\"` and `\"shuriken\"`. Anything else and Kai just stands there confused.",
+    "javascript": "In this arena **you write the brain**. A **function** is a named recipe, and the game calls yours at the start of every turn. Your job is to **return** the name of the action Kai should take:\n\n```javascript\nfunction chooseAction(hero, enemy) {\n  return \"attack\";\n}\n```\n\nKai knows four moves: `\"attack\"`, `\"heal\"`, `\"dodge\"` and `\"shuriken\"`. Anything else and Kai just stands there confused."
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    # Return \"attack\", \"heal\", \"dodge\" or \"shuriken\"\n    return \"wait\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  // Return \"attack\", \"heal\", \"dodge\" or \"shuriken\"\n  return \"wait\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  return \"attack\";\n}"
+   },
+   "hint": {
+    "python": "Return the word \"attack\" (with the quotes).",
+    "javascript": "Return the word \"attack\" (with the quotes)."
+   }
+  },
+  {
+   "id": "duel-2",
+   "track": "duel",
+   "n": 2,
+   "title": "Patch Up",
+   "concept": "if / else",
+   "story": "A hungry wolf hits harder than the slime. Kai can't just swing forever. Potions exist for a reason.",
+   "goal": "Heal when Kai is hurt, attack otherwise.",
+   "cfg": {
+    "mode": "action",
+    "hero": {
+     "hp": 30,
+     "potions": 2
+    },
+    "enemies": [
+     {
+      "name": "Wolf",
+      "sprite": "wolf",
+      "hp": 40,
+      "atk": 5
+     }
+    ],
+    "maxTurns": 14
+   },
+   "par": 9,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "Programs make **decisions** with `if` and `else`. Your function receives the current state of the fight, so it can look at Kai's health and choose:\n\n```python\ndef choose_action(hero, enemy):\n    if hero[\"hp\"] <= 14:\n        return \"heal\"\n    else:\n        return \"attack\"\n```\n\nThe game calls your function every turn. `hero` has `hp`, `max_hp`, `potions` and `energy`. `enemy` has `name`, `hp`, `max_hp` and `charging`. `hero[\"hp\"]` reads one value from a dictionary. `<=` means \"less than or equal\".",
+    "javascript": "Programs make **decisions** with `if` and `else`. Your function receives the current state of the fight, so it can look at Kai's health and choose:\n\n```javascript\nfunction chooseAction(hero, enemy) {\n  if (hero.hp <= 14) {\n    return \"heal\";\n  } else {\n    return \"attack\";\n  }\n}\n```\n\nThe game calls your function every turn. `hero` has `hp`, `maxHp`, `potions` and `energy`. `enemy` has `name`, `hp`, `maxHp` and `charging`. `hero.hp` reads one value from an object. `<=` means \"less than or equal\"."
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    # If Kai's hp is 14 or less, heal. Otherwise attack.\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  // If Kai's hp is 14 or less, heal. Otherwise attack.\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    if hero[\"hp\"] <= 14:\n        return \"heal\"\n    else:\n        return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (hero.hp <= 14) {\n    return \"heal\";\n  } else {\n    return \"attack\";\n  }\n}"
+   },
+   "hint": {
+    "python": "Check hero[\"hp\"] <= 14 first.",
+    "javascript": "Check hero.hp <= 14 first."
+   }
+  },
+  {
+   "id": "duel-3",
+   "track": "duel",
+   "n": 3,
+   "title": "Dodge the Wind-up",
+   "concept": "Booleans",
+   "story": "The Ice Golem raises its fist before every third swing. A smart ninja steps aside.",
+   "goal": "Dodge the big hit. Attack the rest of the time.",
+   "cfg": {
+    "mode": "action",
+    "hero": {
+     "hp": 30
+    },
+    "enemies": [
+     {
+      "name": "Ice Golem",
+      "sprite": "golem",
+      "hp": 42,
+      "atk": 3,
+      "period": 3
+     }
+    ],
+    "maxTurns": 14
+   },
+   "par": 8,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "A **boolean** is `True` or `False`. The enemy has a boolean field, `charging`, that is `True` on the turn it is winding up a huge hit (3x damage). An `if` can use a boolean directly, no comparison needed:\n\n```python\nif enemy[\"charging\"]:\n    return \"dodge\"\nreturn \"attack\"\n```\n\nDodging avoids all damage that turn and lets Kai counter for 3, but it skips a full attack, so only do it when it matters.",
+    "javascript": "A **boolean** is `true` or `false`. The enemy has a boolean field, `charging`, that is `true` on the turn it is winding up a huge hit (3x damage). An `if` can use a boolean directly, no comparison needed:\n\n```javascript\nif (enemy.charging) {\n  return \"dodge\";\n}\nreturn \"attack\";\n```\n\nDodging avoids all damage that turn and lets Kai counter for 3, but it skips a full attack, so only do it when it matters."
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    # Dodge when the enemy is charging, otherwise attack\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  // Dodge when the enemy is charging, otherwise attack\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    if enemy[\"charging\"]:\n        return \"dodge\"\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (enemy.charging) {\n    return \"dodge\";\n  }\n  return \"attack\";\n}"
+   },
+   "hint": {
+    "python": "enemy[\"charging\"] is already True or False.",
+    "javascript": "enemy.charging is already true or false."
+   }
+  },
+  {
+   "id": "duel-4",
+   "track": "duel",
+   "n": 4,
+   "title": "Save the Shuriken",
+   "concept": "elif chains & comparisons",
+   "story": "A frost wolf is too fast for plain slashes. Kai's shuriken hits much harder but needs energy.",
+   "goal": "Use the shuriken whenever Kai has the energy, attack otherwise.",
+   "cfg": {
+    "mode": "action",
+    "hero": {
+     "hp": 40
+    },
+    "enemies": [
+     {
+      "name": "Frost Wolf",
+      "sprite": "wolf",
+      "hp": 50,
+      "atk": 4
+     }
+    ],
+    "maxTurns": 7
+   },
+   "par": 6,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "Kai gains **1 energy every turn**, and a shuriken costs **2 energy** but deals 14 damage instead of 6. You can chain several decisions with `elif` (\"else if\"). Python checks them top to bottom and runs the first one that is true:\n\n```python\nif hero[\"energy\"] >= 2:\n    return \"shuriken\"\nelif hero[\"hp\"] <= 10:\n    return \"heal\"\nelse:\n    return \"attack\"\n```\n\nThrowing a shuriken without enough energy wastes the turn, so compare first!",
+    "javascript": "Kai gains **1 energy every turn**, and a shuriken costs **2 energy** but deals 14 damage instead of 6. You can chain several decisions with `else if`. JavaScript checks them top to bottom and runs the first one that is true:\n\n```javascript\nif (hero.energy >= 2) {\n  return \"shuriken\";\n} else if (hero.hp <= 10) {\n  return \"heal\";\n} else {\n  return \"attack\";\n}\n```\n\nThrowing a shuriken without enough energy wastes the turn, so compare first!"
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    # Shuriken when energy is 2 or more, otherwise attack\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  // Shuriken when energy is 2 or more, otherwise attack\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    if hero[\"energy\"] >= 2:\n        return \"shuriken\"\n    else:\n        return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (hero.energy >= 2) {\n    return \"shuriken\";\n  } else {\n    return \"attack\";\n  }\n}"
+   },
+   "hint": {
+    "python": "Compare hero[\"energy\"] >= 2.",
+    "javascript": "Compare hero.energy >= 2."
+   }
+  },
+  {
+   "id": "duel-5",
+   "track": "duel",
+   "n": 5,
+   "title": "Potion Budget",
+   "concept": "and / or",
+   "story": "The golem won't quit and Kai only packed one potion. Healing with an empty bag wastes a whole turn.",
+   "goal": "Heal only if Kai is hurt AND still has a potion. Use shurikens when you can.",
+   "cfg": {
+    "mode": "action",
+    "hero": {
+     "hp": 36,
+     "potions": 1
+    },
+    "enemies": [
+     {
+      "name": "Ice Golem",
+      "sprite": "golem",
+      "hp": 48,
+      "atk": 6
+     }
+    ],
+    "maxTurns": 12
+   },
+   "par": 7,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "Real decisions often depend on **more than one condition**. `and` is true only when both sides are true. `or` is true when at least one is:\n\n```python\nif hero[\"hp\"] <= 14 and hero[\"potions\"] > 0:\n    return \"heal\"\nelif hero[\"energy\"] >= 2:\n    return \"shuriken\"\nreturn \"attack\"\n```\n\nChecking that you have the resource before you spend it is a pattern you'll use in every program.",
+    "javascript": "Real decisions often depend on **more than one condition**. `&&` (and) is true only when both sides are true. `||` (or) is true when at least one is:\n\n```javascript\nif (hero.hp <= 14 && hero.potions > 0) {\n  return \"heal\";\n} else if (hero.energy >= 2) {\n  return \"shuriken\";\n}\nreturn \"attack\";\n```\n\nChecking that you have the resource before you spend it is a pattern you'll use in every program."
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    # Heal only when hp <= 14 AND there are potions left.\n    # Otherwise shuriken when energy >= 2, otherwise attack.\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  // Heal only when hp <= 14 AND there are potions left.\n  // Otherwise shuriken when energy >= 2, otherwise attack.\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    if hero[\"hp\"] <= 14 and hero[\"potions\"] > 0:\n        return \"heal\"\n    elif hero[\"energy\"] >= 2:\n        return \"shuriken\"\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (hero.hp <= 14 && hero.potions > 0) {\n    return \"heal\";\n  } else if (hero.energy >= 2) {\n    return \"shuriken\";\n  }\n  return \"attack\";\n}"
+   },
+   "hint": {
+    "python": "Join two conditions with \"and\".",
+    "javascript": "Join two conditions with &&."
+   },
+   "hpStar": 0.4
+  },
+  {
+   "id": "duel-6",
+   "track": "duel",
+   "n": 6,
+   "title": "Pick Your Target",
+   "concept": "Loops over lists",
+   "story": "Three slimes charge at once. They all hit Kai every turn, so who should fall first?",
+   "goal": "Return the position of the enemy with the LOWEST hp.",
+   "cfg": {
+    "mode": "target",
+    "hero": {
+     "hp": 34
+    },
+    "enemies": [
+     {
+      "name": "Big Slime",
+      "sprite": "slime",
+      "hp": 24,
+      "atk": 2
+     },
+     {
+      "name": "Fast Slime",
+      "sprite": "slime",
+      "hp": 8,
+      "atk": 5
+     },
+     {
+      "name": "Slime",
+      "sprite": "slime",
+      "hp": 16,
+      "atk": 3
+     }
+    ],
+    "maxTurns": 12
+   },
+   "par": 6,
+   "entry": {
+    "python": "pick_target",
+    "javascript": "pickTarget"
+   },
+   "lesson": {
+    "python": "A **list** holds many items, and a **loop** visits them one by one. This time your function is `pick_target(enemies)` and it gets the whole list of living enemies. Return the **index** (position, starting at 0) of the one Kai should hit.\n\n```python\ndef pick_target(enemies):\n    best = 0\n    for i in range(len(enemies)):\n        if enemies[i][\"hp\"] < enemies[best][\"hp\"]:\n            best = i\n    return best\n```\n\nKeep a \"best so far\" variable and update it whenever the loop finds a better one. That exact pattern finds the smallest, biggest or cheapest item in any list.",
+    "javascript": "An **array** holds many items, and a **loop** visits them one by one. This time your function is `pickTarget(enemies)` and it gets the whole array of living enemies. Return the **index** (position, starting at 0) of the one Kai should hit.\n\n```javascript\nfunction pickTarget(enemies) {\n  let best = 0;\n  for (let i = 0; i < enemies.length; i++) {\n    if (enemies[i].hp < enemies[best].hp) {\n      best = i;\n    }\n  }\n  return best;\n}\n```\n\nKeep a \"best so far\" variable and update it whenever the loop finds a better one. That exact pattern finds the smallest, biggest or cheapest item in any list."
+   },
+   "starter": {
+    "python": "def pick_target(enemies):\n    # enemies is a list like [{\"name\": \"Slime\", \"hp\": 8, ...}, ...]\n    # Return the index of the enemy with the lowest hp\n    return 0",
+    "javascript": "function pickTarget(enemies) {\n  // enemies is an array like [{ name: \"Slime\", hp: 8, ... }, ...]\n  // Return the index of the enemy with the lowest hp\n  return 0;\n}"
+   },
+   "solution": {
+    "python": "def pick_target(enemies):\n    best = 0\n    for i in range(len(enemies)):\n        if enemies[i][\"hp\"] < enemies[best][\"hp\"]:\n            best = i\n    return best",
+    "javascript": "function pickTarget(enemies) {\n  let best = 0;\n  for (let i = 0; i < enemies.length; i++) {\n    if (enemies[i].hp < enemies[best].hp) {\n      best = i;\n    }\n  }\n  return best;\n}"
+   },
+   "hint": {
+    "python": "Start best = 0, then loop and compare each enemy's hp with enemies[best].",
+    "javascript": "Start best = 0, then loop and compare each enemy's hp with enemies[best]."
+   }
+  },
+  {
+   "id": "duel-7",
+   "track": "duel",
+   "n": 7,
+   "title": "Boss: Shadow Oni",
+   "concept": "Everything together",
+   "story": "The Shadow Oni guards the dojo gate. It hits hard, winds up often, and has a mountain of HP.",
+   "goal": "Combine every rule: dodge wind-ups, heal when low, throw shurikens, attack the rest.",
+   "cfg": {
+    "mode": "action",
+    "hero": {
+     "hp": 40,
+     "potions": 2
+    },
+    "enemies": [
+     {
+      "name": "Shadow Oni",
+      "sprite": "oni",
+      "hp": 84,
+      "atk": 5,
+      "period": 3
+     }
+    ],
+    "maxTurns": 16
+   },
+   "par": 14,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "Great programs are small rules in the right **order**. Put the most urgent rule first:\n\n1. If the boss is charging, dodge.\n2. If Kai is low and has a potion, heal.\n3. If Kai has the energy, throw a shuriken.\n4. Otherwise attack.\n\nEach rule you've learned is one `if`. Now stack them. The first `return` that runs ends the function.",
+    "javascript": "Great programs are small rules in the right **order**. Put the most urgent rule first:\n\n1. If the boss is charging, dodge.\n2. If Kai is low and has a potion, heal.\n3. If Kai has the energy, throw a shuriken.\n4. Otherwise attack.\n\nEach rule you've learned is one `if`. Now stack them. The first `return` that runs ends the function."
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    # Rule 1: dodge when charging\n    # Rule 2: heal when hp <= 15 and potions left\n    # Rule 3: shuriken when energy >= 2\n    # Rule 4: attack\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  // Rule 1: dodge when charging\n  // Rule 2: heal when hp <= 15 and potions left\n  // Rule 3: shuriken when energy >= 2\n  // Rule 4: attack\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    if enemy[\"charging\"]:\n        return \"dodge\"\n    if hero[\"hp\"] <= 15 and hero[\"potions\"] > 0:\n        return \"heal\"\n    if hero[\"energy\"] >= 2:\n        return \"shuriken\"\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (enemy.charging) {\n    return \"dodge\";\n  }\n  if (hero.hp <= 15 && hero.potions > 0) {\n    return \"heal\";\n  }\n  if (hero.energy >= 2) {\n    return \"shuriken\";\n  }\n  return \"attack\";\n}"
+   },
+   "hint": {
+    "python": "Write four ifs in the order of the rules.",
+    "javascript": "Write four ifs in the order of the rules."
+   }
+  }
+ ],
+ "forge": [
+  {
+   "id": "forge-1",
+   "track": "forge",
+   "n": 1,
+   "title": "Scoring",
+   "concept": "Functions with if / elif",
+   "story": "Welcome to the Forge. Gem Dash is a game where Kai catches falling gems and dodges bombs. The game engine is ready, but it needs YOUR code for the rules, one piece at a time.",
+   "goal": "Write the scoring rule. The game will use it live.",
+   "entry": {
+    "python": "gem_points",
+    "javascript": "gemPoints"
+   },
+   "instructions": "Finish the function so a \"gem\" is worth 10 points, a \"ruby\" is worth 50, and anything else (like a \"bomb\") is worth 0.",
+   "tests": [
+    {
+     "d": "gem",
+     "py": {
+      "i": "\"gem\"",
+      "o": "10"
+     },
+     "js": {
+      "i": "\"gem\"",
+      "o": "10"
+     }
+    },
+    {
+     "d": "ruby",
+     "py": {
+      "i": "\"ruby\"",
+      "o": "50"
+     },
+     "js": {
+      "i": "\"ruby\"",
+      "o": "50"
+     }
+    },
+    {
+     "d": "bomb",
+     "py": {
+      "i": "\"bomb\"",
+      "o": "0"
+     },
+     "js": {
+      "i": "\"bomb\"",
+      "o": "0"
+     }
+    },
+    {
+     "d": "unknown",
+     "py": {
+      "i": "\"rock\"",
+      "o": "0"
+     },
+     "js": {
+      "i": "\"rock\"",
+      "o": "0"
+     }
+    }
+   ],
+   "effect": "points",
+   "lesson": {
+    "python": "Every game has **rules**, and rules are just functions. Gem Dash calls `gem_points(kind)` every time Kai catches something, and adds whatever you return to the score.\n\n```python\ndef gem_points(kind):\n    if kind == \"gem\":\n        return 10\n    elif kind == \"ruby\":\n        return 50\n    return 0\n```\n\nChange a number, and the game changes. That is how real games are tuned.",
+    "javascript": "Every game has **rules**, and rules are just functions. Gem Dash calls `gemPoints(kind)` every time Kai catches something, and adds whatever you return to the score.\n\n```javascript\nfunction gemPoints(kind) {\n  if (kind === \"gem\") {\n    return 10;\n  } else if (kind === \"ruby\") {\n    return 50;\n  }\n  return 0;\n}\n```\n\nChange a number, and the game changes. That is how real games are tuned."
+   },
+   "starter": {
+    "python": "def gem_points(kind):\n    # \"gem\" -> 10, \"ruby\" -> 50, anything else -> 0\n    return 0",
+    "javascript": "function gemPoints(kind) {\n  // \"gem\" -> 10, \"ruby\" -> 50, anything else -> 0\n  return 0;\n}"
+   },
+   "solution": {
+    "python": "def gem_points(kind):\n    if kind == \"gem\":\n        return 10\n    elif kind == \"ruby\":\n        return 50\n    return 0",
+    "javascript": "function gemPoints(kind) {\n  if (kind === \"gem\") {\n    return 10;\n  } else if (kind === \"ruby\") {\n    return 50;\n  }\n  return 0;\n}"
+   },
+   "hint": [
+    "Compare kind == \"gem\" first, then \"ruby\".",
+    "Return 0 at the end for everything else."
+   ]
+  },
+  {
+   "id": "forge-2",
+   "track": "forge",
+   "n": 2,
+   "title": "Collisions",
+   "concept": "Booleans & comparisons",
+   "story": "Right now nothing can touch anything. The game needs to know when Kai and a falling item overlap.",
+   "goal": "Write the collision check. Catch gems with your own code.",
+   "entry": {
+    "python": "is_hit",
+    "javascript": "isHit"
+   },
+   "instructions": "Return True when Kai at (px, py) and an item at (ix, iy) are closer than 1 tile on BOTH axes (the difference in x is less than 1 and the difference in y is less than 1).",
+   "tests": [
+    {
+     "d": "same spot",
+     "py": {
+      "i": "3, 9, 3, 8.5",
+      "o": "True"
+     },
+     "js": {
+      "i": "3, 9, 3, 8.5",
+      "o": "true"
+     }
+    },
+    {
+     "d": "1 column apart is a miss",
+     "py": {
+      "i": "3, 9, 4, 9",
+      "o": "False"
+     },
+     "js": {
+      "i": "3, 9, 4, 9",
+      "o": "false"
+     }
+    },
+    {
+     "d": "close on both axes",
+     "py": {
+      "i": "2, 9, 2.4, 9.6",
+      "o": "True"
+     },
+     "js": {
+      "i": "2, 9, 2.4, 9.6",
+      "o": "true"
+     }
+    },
+    {
+     "d": "far above",
+     "py": {
+      "i": "2, 9, 2, 5",
+      "o": "False"
+     },
+     "js": {
+      "i": "2, 9, 2, 5",
+      "o": "false"
+     }
+    },
+    {
+     "d": "far to the side",
+     "py": {
+      "i": "0, 9, 5, 9",
+      "o": "False"
+     },
+     "js": {
+      "i": "0, 9, 5, 9",
+      "o": "false"
+     }
+    }
+   ],
+   "effect": "collision",
+   "lesson": {
+    "python": "A **collision** is just a comparison. Two things overlap when they are close on the x axis **and** close on the y axis. The distance between two numbers is `abs(a - b)`:\n\n```python\ndef is_hit(px, py, ix, iy):\n    return abs(px - ix) < 1 and abs(py - iy) < 1\n```\n\nNotice there's no `if`. A comparison already produces `True` or `False`, so you can return it directly.",
+    "javascript": "A **collision** is just a comparison. Two things overlap when they are close on the x axis **and** close on the y axis. The distance between two numbers is `Math.abs(a - b)`:\n\n```javascript\nfunction isHit(px, py, ix, iy) {\n  return Math.abs(px - ix) < 1 && Math.abs(py - iy) < 1;\n}\n```\n\nNotice there's no `if`. A comparison already produces `true` or `false`, so you can return it directly."
+   },
+   "starter": {
+    "python": "def is_hit(px, py, ix, iy):\n    # True when both |px - ix| and |py - iy| are less than 1\n    return False",
+    "javascript": "function isHit(px, py, ix, iy) {\n  // true when both |px - ix| and |py - iy| are less than 1\n  return false;\n}"
+   },
+   "solution": {
+    "python": "def is_hit(px, py, ix, iy):\n    return abs(px - ix) < 1 and abs(py - iy) < 1",
+    "javascript": "function isHit(px, py, ix, iy) {\n  return Math.abs(px - ix) < 1 && Math.abs(py - iy) < 1;\n}"
+   },
+   "hint": [
+    "abs(a - b) is the distance between a and b.",
+    "Combine the two checks with and."
+   ]
+  },
+  {
+   "id": "forge-3",
+   "track": "forge",
+   "n": 3,
+   "title": "Speed",
+   "concept": "Math & min / max",
+   "story": "Easy mode forever is boring. The game should get faster as your score grows, but not impossibly fast.",
+   "goal": "Write the speed curve.",
+   "entry": {
+    "python": "fall_speed",
+    "javascript": "fallSpeed"
+   },
+   "instructions": "Items fall at 2 tiles per second at the start, plus 1 more for every 50 points of score, but never faster than 8.",
+   "tests": [
+    {
+     "d": "start",
+     "py": {
+      "i": "0",
+      "o": "2"
+     },
+     "js": {
+      "i": "0",
+      "o": "2"
+     }
+    },
+    {
+     "d": "just under 50",
+     "py": {
+      "i": "49",
+      "o": "2"
+     },
+     "js": {
+      "i": "49",
+      "o": "2"
+     }
+    },
+    {
+     "d": "exactly 50",
+     "py": {
+      "i": "50",
+      "o": "3"
+     },
+     "js": {
+      "i": "50",
+      "o": "3"
+     }
+    },
+    {
+     "d": "120 points",
+     "py": {
+      "i": "120",
+      "o": "4"
+     },
+     "js": {
+      "i": "120",
+      "o": "4"
+     }
+    },
+    {
+     "d": "capped at 8",
+     "py": {
+      "i": "1000",
+      "o": "8"
+     },
+     "js": {
+      "i": "1000",
+      "o": "8"
+     }
+    }
+   ],
+   "effect": "speed",
+   "lesson": {
+    "python": "Game difficulty is **math**. Whole-number division `//` counts how many times 50 fits into the score, and `min(a, b)` picks the smaller number, so it works as a cap:\n\n```python\ndef fall_speed(score):\n    return min(2 + score // 50, 8)\n```\n\nAt score 120, `120 // 50` is 2, so the speed is 4.",
+    "javascript": "Game difficulty is **math**. `Math.floor(score / 50)` counts how many times 50 fits into the score, and `Math.min(a, b)` picks the smaller number, so it works as a cap:\n\n```javascript\nfunction fallSpeed(score) {\n  return Math.min(2 + Math.floor(score / 50), 8);\n}\n```\n\nAt score 120, `Math.floor(120 / 50)` is 2, so the speed is 4."
+   },
+   "starter": {
+    "python": "def fall_speed(score):\n    # 2 + (score // 50), but never more than 8\n    return 2",
+    "javascript": "function fallSpeed(score) {\n  // 2 + Math.floor(score / 50), but never more than 8\n  return 2;\n}"
+   },
+   "solution": {
+    "python": "def fall_speed(score):\n    return min(2 + score // 50, 8)",
+    "javascript": "function fallSpeed(score) {\n  return Math.min(2 + Math.floor(score / 50), 8);\n}"
+   },
+   "hint": [
+    "Use // (or Math.floor) to count whole 50s.",
+    "min(..., 8) puts a cap on the speed."
+   ]
+  },
+  {
+   "id": "forge-4",
+   "track": "forge",
+   "n": 4,
+   "title": "Lives",
+   "concept": "State & clamping",
+   "story": "Bombs have to hurt. Kai starts with 3 lives, and the game needs a rule for losing them.",
+   "goal": "Write the lives rule.",
+   "entry": {
+    "python": "lives_after",
+    "javascript": "livesAfter"
+   },
+   "instructions": "Return the number of lives left after catching an item. Catching a \"bomb\" costs 1 life (but never go below 0). Anything else changes nothing.",
+   "tests": [
+    {
+     "d": "bomb costs a life",
+     "py": {
+      "i": "3, \"bomb\"",
+      "o": "2"
+     },
+     "js": {
+      "i": "3, \"bomb\"",
+      "o": "2"
+     }
+    },
+    {
+     "d": "gem is safe",
+     "py": {
+      "i": "3, \"gem\"",
+      "o": "3"
+     },
+     "js": {
+      "i": "3, \"gem\"",
+      "o": "3"
+     }
+    },
+    {
+     "d": "last life",
+     "py": {
+      "i": "1, \"bomb\"",
+      "o": "0"
+     },
+     "js": {
+      "i": "1, \"bomb\"",
+      "o": "0"
+     }
+    },
+    {
+     "d": "never below zero",
+     "py": {
+      "i": "0, \"bomb\"",
+      "o": "0"
+     },
+     "js": {
+      "i": "0, \"bomb\"",
+      "o": "0"
+     }
+    }
+   ],
+   "effect": "lives",
+   "lesson": {
+    "python": "A game keeps **state** (like `lives`) and rules that compute the **next** state. This function takes the old number and returns the new one. It doesn't change anything outside itself, which makes it easy to test:\n\n```python\ndef lives_after(lives, kind):\n    if kind == \"bomb\":\n        return max(lives - 1, 0)\n    return lives\n```\n\n`max(x, 0)` is a handy trick to stop a number going negative.",
+    "javascript": "A game keeps **state** (like `lives`) and rules that compute the **next** state. This function takes the old number and returns the new one. It doesn't change anything outside itself, which makes it easy to test:\n\n```javascript\nfunction livesAfter(lives, kind) {\n  if (kind === \"bomb\") {\n    return Math.max(lives - 1, 0);\n  }\n  return lives;\n}\n```\n\n`Math.max(x, 0)` is a handy trick to stop a number going negative."
+   },
+   "starter": {
+    "python": "def lives_after(lives, kind):\n    # A bomb costs 1 life (never below 0). Anything else: no change.\n    return lives",
+    "javascript": "function livesAfter(lives, kind) {\n  // A bomb costs 1 life (never below 0). Anything else: no change.\n  return lives;\n}"
+   },
+   "solution": {
+    "python": "def lives_after(lives, kind):\n    if kind == \"bomb\":\n        return max(lives - 1, 0)\n    return lives",
+    "javascript": "function livesAfter(lives, kind) {\n  if (kind === \"bomb\") {\n    return Math.max(lives - 1, 0);\n  }\n  return lives;\n}"
+   },
+   "hint": [
+    "Only when kind == \"bomb\" do you subtract 1.",
+    "max(lives - 1, 0) keeps it from going negative."
+   ]
+  },
+  {
+   "id": "forge-5",
+   "track": "forge",
+   "n": 5,
+   "title": "Spawner",
+   "concept": "Modulo patterns",
+   "story": "Items have to appear in a pattern: mostly gems, sometimes a ruby, and a bomb now and then.",
+   "goal": "Write the item spawner.",
+   "entry": {
+    "python": "next_item",
+    "javascript": "nextItem"
+   },
+   "instructions": "The game calls this with tick = 1, 2, 3 ... and spawns what you return. Every 7th tick is a \"bomb\", otherwise every 5th tick is a \"ruby\", otherwise a \"gem\". (Check bomb first, so tick 35 is a bomb.)",
+   "tests": [
+    {
+     "d": "plain gem",
+     "py": {
+      "i": "1",
+      "o": "gem"
+     },
+     "js": {
+      "i": "1",
+      "o": "gem"
+     }
+    },
+    {
+     "d": "tick 5 is a ruby",
+     "py": {
+      "i": "5",
+      "o": "ruby"
+     },
+     "js": {
+      "i": "5",
+      "o": "ruby"
+     }
+    },
+    {
+     "d": "tick 7 is a bomb",
+     "py": {
+      "i": "7",
+      "o": "bomb"
+     },
+     "js": {
+      "i": "7",
+      "o": "bomb"
+     }
+    },
+    {
+     "d": "tick 10 is a ruby",
+     "py": {
+      "i": "10",
+      "o": "ruby"
+     },
+     "js": {
+      "i": "10",
+      "o": "ruby"
+     }
+    },
+    {
+     "d": "tick 35 is a bomb",
+     "py": {
+      "i": "35",
+      "o": "bomb"
+     },
+     "js": {
+      "i": "35",
+      "o": "bomb"
+     }
+    },
+    {
+     "d": "tick 14 is a bomb",
+     "py": {
+      "i": "14",
+      "o": "bomb"
+     },
+     "js": {
+      "i": "14",
+      "o": "bomb"
+     }
+    }
+   ],
+   "effect": "spawn",
+   "lesson": {
+    "python": "The **remainder** operator `%` is the secret behind every \"every Nth time\" rule. `tick % 5 == 0` is true on ticks 5, 10, 15... Order matters when rules overlap: check the rarest rule first.\n\n```python\ndef next_item(tick):\n    if tick % 7 == 0:\n        return \"bomb\"\n    if tick % 5 == 0:\n        return \"ruby\"\n    return \"gem\"\n```",
+    "javascript": "The **remainder** operator `%` is the secret behind every \"every Nth time\" rule. `tick % 5 === 0` is true on ticks 5, 10, 15... Order matters when rules overlap: check the rarest rule first.\n\n```javascript\nfunction nextItem(tick) {\n  if (tick % 7 === 0) {\n    return \"bomb\";\n  }\n  if (tick % 5 === 0) {\n    return \"ruby\";\n  }\n  return \"gem\";\n}\n```"
+   },
+   "starter": {
+    "python": "def next_item(tick):\n    # every 7th tick: \"bomb\", else every 5th tick: \"ruby\", else \"gem\"\n    return \"gem\"",
+    "javascript": "function nextItem(tick) {\n  // every 7th tick: \"bomb\", else every 5th tick: \"ruby\", else \"gem\"\n  return \"gem\";\n}"
+   },
+   "solution": {
+    "python": "def next_item(tick):\n    if tick % 7 == 0:\n        return \"bomb\"\n    if tick % 5 == 0:\n        return \"ruby\"\n    return \"gem\"",
+    "javascript": "function nextItem(tick) {\n  if (tick % 7 === 0) {\n    return \"bomb\";\n  }\n  if (tick % 5 === 0) {\n    return \"ruby\";\n  }\n  return \"gem\";\n}"
+   },
+   "hint": [
+    "tick % 7 == 0 means tick is a multiple of 7.",
+    "Check the bomb rule before the ruby rule."
+   ]
+  },
+  {
+   "id": "forge-6",
+   "track": "forge",
+   "n": 6,
+   "title": "Ship It",
+   "concept": "Putting a game together",
+   "story": "Last piece. Items need a column to fall in, then your whole game is live. Play it, beat your high score, and show a friend.",
+   "goal": "Write the column picker, then play the finished game.",
+   "entry": {
+    "python": "spawn_column",
+    "javascript": "spawnColumn"
+   },
+   "instructions": "Pick which of the 6 columns (0 to 5) an item falls in: (tick * 5) % 6.",
+   "tests": [
+    {
+     "d": "tick 1",
+     "py": {
+      "i": "1",
+      "o": "5"
+     },
+     "js": {
+      "i": "1",
+      "o": "5"
+     }
+    },
+    {
+     "d": "tick 4",
+     "py": {
+      "i": "4",
+      "o": "2"
+     },
+     "js": {
+      "i": "4",
+      "o": "2"
+     }
+    },
+    {
+     "d": "tick 6",
+     "py": {
+      "i": "6",
+      "o": "0"
+     },
+     "js": {
+      "i": "6",
+      "o": "0"
+     }
+    },
+    {
+     "d": "tick 7",
+     "py": {
+      "i": "7",
+      "o": "5"
+     },
+     "js": {
+      "i": "7",
+      "o": "5"
+     }
+    },
+    {
+     "d": "tick 13",
+     "py": {
+      "i": "13",
+      "o": "5"
+     },
+     "js": {
+      "i": "13",
+      "o": "5"
+     }
+    }
+   ],
+   "effect": "column",
+   "lesson": {
+    "python": "`%` also makes **cycles**: `(tick * 5) % 6` always lands on 0 to 5, so items hop around every column in a repeating, hard-to-guess pattern, with no random numbers at all:\n\n```python\ndef spawn_column(tick):\n    return (tick * 5) % 6\n```\n\nWhen this passes, your five other functions plus this one **are** the game. You built it.",
+    "javascript": "`%` also makes **cycles**: `(tick * 5) % 6` always lands on 0 to 5, so items hop around every column in a repeating, hard-to-guess pattern, with no random numbers at all:\n\n```javascript\nfunction spawnColumn(tick) {\n  return (tick * 5) % 6;\n}\n```\n\nWhen this passes, your five other functions plus this one **are** the game. You built it."
+   },
+   "starter": {
+    "python": "def spawn_column(tick):\n    # return (tick * 5) % 6\n    return 0",
+    "javascript": "function spawnColumn(tick) {\n  // return (tick * 5) % 6\n  return 0;\n}"
+   },
+   "solution": {
+    "python": "def spawn_column(tick):\n    return (tick * 5) % 6",
+    "javascript": "function spawnColumn(tick) {\n  return (tick * 5) % 6;\n}"
+   },
+   "hint": [
+    "Multiply the tick by 5, then take % 6."
+   ]
+  }
+ ],
+ "shop": [
+  {
+   "id": "shop-1",
+   "track": "shop",
+   "n": 1,
+   "title": "Tip Calculator",
+   "concept": "Math & rounding",
+   "story": "A restaurant app needs to show customers the final total with tip.",
+   "goal": "Compute the bill plus tip, rounded to a whole number.",
+   "usedIn": "Checkout screens, invoicing tools, expense apps",
+   "entry": {
+    "python": "total_with_tip",
+    "javascript": "totalWithTip"
+   },
+   "instructions": "total_with_tip(bill, tip_percent) returns bill plus the tip, rounded to the nearest whole number. A 20% tip on 50 gives 60.",
+   "tests": [
+    {
+     "d": "20% on 50",
+     "py": {
+      "i": "50, 20",
+      "o": "60"
+     },
+     "js": {
+      "i": "50, 20",
+      "o": "60"
+     }
+    },
+    {
+     "d": "15% on 80",
+     "py": {
+      "i": "80, 15",
+      "o": "92"
+     },
+     "js": {
+      "i": "80, 15",
+      "o": "92"
+     }
+    },
+    {
+     "d": "20% on 45",
+     "py": {
+      "i": "45, 20",
+      "o": "54"
+     },
+     "js": {
+      "i": "45, 20",
+      "o": "54"
+     }
+    },
+    {
+     "d": "10% on 30",
+     "py": {
+      "i": "30, 10",
+      "o": "33"
+     },
+     "js": {
+      "i": "30, 10",
+      "o": "33"
+     }
+    }
+   ],
+   "lesson": {
+    "python": "Percentages are everywhere in real software: discounts, tax, tips, growth rates. To add a percentage, multiply by `(100 + percent) / 100`, then `round()` to a whole number:\n\n```python\nprice = 50\nprice * (100 + 20) / 100     # 60.0\nround(60.0)                  # 60\n```",
+    "javascript": "Percentages are everywhere in real software: discounts, tax, tips, growth rates. To add a percentage, multiply by `(100 + percent) / 100`, then `Math.round()` to a whole number:\n\n```javascript\nconst price = 50;\nprice * (100 + 20) / 100;    // 60\nMath.round(60);              // 60\n```"
+   },
+   "starter": {
+    "python": "def total_with_tip(bill, tip_percent):\n    # bill plus the tip, rounded to a whole number\n    return 0",
+    "javascript": "function totalWithTip(bill, tipPercent) {\n  // bill plus the tip, rounded to a whole number\n  return 0;\n}"
+   },
+   "solution": {
+    "python": "def total_with_tip(bill, tip_percent):\n    return round(bill * (100 + tip_percent) / 100)",
+    "javascript": "function totalWithTip(bill, tipPercent) {\n  return Math.round(bill * (100 + tipPercent) / 100);\n}"
+   },
+   "hint": [
+    "bill * (100 + tip_percent) / 100 adds the tip.",
+    "Wrap it in round()."
+   ]
+  },
+  {
+   "id": "shop-2",
+   "track": "shop",
+   "n": 2,
+   "title": "Email Cleaner",
+   "concept": "String methods",
+   "story": "Users type their email with stray spaces and random capitals. The database wants it clean.",
+   "goal": "Trim the spaces and lowercase everything.",
+   "usedIn": "Sign-up forms, login systems, CRM imports",
+   "entry": {
+    "python": "clean_email",
+    "javascript": "cleanEmail"
+   },
+   "instructions": "clean_email(raw) returns the email with the spaces around it removed and all letters lowercase.",
+   "tests": [
+    {
+     "d": "messy",
+     "py": {
+      "i": "\"  Kai@Mail.COM \"",
+      "o": "kai@mail.com"
+     },
+     "js": {
+      "i": "\"  Kai@Mail.COM \"",
+      "o": "kai@mail.com"
+     }
+    },
+    {
+     "d": "already clean",
+     "py": {
+      "i": "\"mia@pursuit.org\"",
+      "o": "mia@pursuit.org"
+     },
+     "js": {
+      "i": "\"mia@pursuit.org\"",
+      "o": "mia@pursuit.org"
+     }
+    },
+    {
+     "d": "tabs and caps",
+     "py": {
+      "i": "\"\\tREX@Example.com  \"",
+      "o": "rex@example.com"
+     },
+     "js": {
+      "i": "\"\\tREX@Example.com  \"",
+      "o": "rex@example.com"
+     }
+    }
+   ],
+   "lesson": {
+    "python": "Messy user input is the #1 reason real programs break. Two string methods fix most of it: `.strip()` removes whitespace at both ends and `.lower()` makes letters lowercase. Methods **chain** left to right:\n\n```python\n\"  Kai@Mail.COM \".strip().lower()   # \"kai@mail.com\"\n```",
+    "javascript": "Messy user input is the #1 reason real programs break. Two string methods fix most of it: `.trim()` removes whitespace at both ends and `.toLowerCase()` makes letters lowercase. Methods **chain** left to right:\n\n```javascript\n\"  Kai@Mail.COM \".trim().toLowerCase();   // \"kai@mail.com\"\n```"
+   },
+   "starter": {
+    "python": "def clean_email(raw):\n    # remove spaces around it and make it lowercase\n    return raw",
+    "javascript": "function cleanEmail(raw) {\n  // remove spaces around it and make it lowercase\n  return raw;\n}"
+   },
+   "solution": {
+    "python": "def clean_email(raw):\n    return raw.strip().lower()",
+    "javascript": "function cleanEmail(raw) {\n  return raw.trim().toLowerCase();\n}"
+   },
+   "hint": [
+    "Use .strip() and .lower() together.",
+    "Chain them: raw.strip().lower()"
+   ]
+  },
+  {
+   "id": "shop-3",
+   "track": "shop",
+   "n": 3,
+   "title": "Form Validator",
+   "concept": "Booleans & membership",
+   "story": "Before you save an email address, check it at least looks like one.",
+   "goal": "Return True only when the text contains an @ and a dot after it.",
+   "usedIn": "Every web form, API input checks, data pipelines",
+   "entry": {
+    "python": "is_valid_email",
+    "javascript": "isValidEmail"
+   },
+   "instructions": "is_valid_email(email) returns True when the text contains \"@\" and there is a \".\" somewhere after the \"@\". Otherwise False.",
+   "tests": [
+    {
+     "d": "valid",
+     "py": {
+      "i": "\"kai@mail.com\"",
+      "o": "True"
+     },
+     "js": {
+      "i": "\"kai@mail.com\"",
+      "o": "true"
+     }
+    },
+    {
+     "d": "no @",
+     "py": {
+      "i": "\"kai.mail.com\"",
+      "o": "False"
+     },
+     "js": {
+      "i": "\"kai.mail.com\"",
+      "o": "false"
+     }
+    },
+    {
+     "d": "dot before the @",
+     "py": {
+      "i": "\"ka.i@mail\"",
+      "o": "False"
+     },
+     "js": {
+      "i": "\"ka.i@mail\"",
+      "o": "false"
+     }
+    },
+    {
+     "d": "no dot at all",
+     "py": {
+      "i": "\"kai@mail\"",
+      "o": "False"
+     },
+     "js": {
+      "i": "\"kai@mail\"",
+      "o": "false"
+     }
+    }
+   ],
+   "lesson": {
+    "python": "`in` checks whether a piece of text is inside another. To look only **after** a certain spot, slice the string: `text[start:]`. `.find(\"@\")` returns the position of the first `@` (or -1 if missing):\n\n```python\nemail = \"kai@mail.com\"\n\"@\" in email                       # True\nat = email.find(\"@\")               # 3\n\".\" in email[at:]                  # True (looks only after the @)\n```",
+    "javascript": "`.includes()` checks whether a piece of text is inside another. To look only **after** a certain spot, slice the string: `text.slice(start)`. `.indexOf(\"@\")` returns the position of the first `@` (or -1 if missing):\n\n```javascript\nconst email = \"kai@mail.com\";\nemail.includes(\"@\");                   // true\nconst at = email.indexOf(\"@\");         // 3\nemail.slice(at).includes(\".\");         // true (looks only after the @)\n```"
+   },
+   "starter": {
+    "python": "def is_valid_email(email):\n    # needs an \"@\" AND a \".\" somewhere after it\n    return False",
+    "javascript": "function isValidEmail(email) {\n  // needs an \"@\" AND a \".\" somewhere after it\n  return false;\n}"
+   },
+   "solution": {
+    "python": "def is_valid_email(email):\n    at = email.find(\"@\")\n    return at != -1 and \".\" in email[at:]",
+    "javascript": "function isValidEmail(email) {\n  const at = email.indexOf(\"@\");\n  return at !== -1 && email.slice(at).includes(\".\");\n}"
+   },
+   "hint": [
+    "Find the \"@\" position first, then look only after it.",
+    "find() gives -1 when there is no @."
+   ]
+  },
+  {
+   "id": "shop-4",
+   "track": "shop",
+   "n": 4,
+   "title": "Expense Report",
+   "concept": "Loops & accumulators",
+   "story": "A budgeting app needs a quick summary of someone's spending.",
+   "goal": "Return the total and the biggest expense in one sentence.",
+   "usedIn": "Budgeting apps, dashboards, accounting scripts",
+   "entry": {
+    "python": "expense_report",
+    "javascript": "expenseReport"
+   },
+   "instructions": "expense_report(expenses) takes a list of numbers and returns a string like \"total: 45, biggest: 20\".",
+   "tests": [
+    {
+     "d": "three expenses",
+     "py": {
+      "i": "[12, 20, 13]",
+      "o": "total: 45, biggest: 20"
+     },
+     "js": {
+      "i": "[12, 20, 13]",
+      "o": "total: 45, biggest: 20"
+     }
+    },
+    {
+     "d": "single expense",
+     "py": {
+      "i": "[5]",
+      "o": "total: 5, biggest: 5"
+     },
+     "js": {
+      "i": "[5]",
+      "o": "total: 5, biggest: 5"
+     }
+    },
+    {
+     "d": "big one first",
+     "py": {
+      "i": "[100, 1, 2, 3]",
+      "o": "total: 106, biggest: 100"
+     },
+     "js": {
+      "i": "[100, 1, 2, 3]",
+      "o": "total: 106, biggest: 100"
+     }
+    }
+   ],
+   "lesson": {
+    "python": "Summarizing a list is the most common data task. Use an **accumulator** (a variable you add to inside a loop) for the total, and a built-in for the biggest:\n\n```python\ntotal = 0\nfor amount in [12, 20, 13]:\n    total += amount\nbiggest = max([12, 20, 13])\nprint(f\"total: {total}, biggest: {biggest}\")\n```",
+    "javascript": "Summarizing an array is the most common data task. Use an **accumulator** (a variable you add to inside a loop) for the total, and `Math.max(...list)` for the biggest:\n\n```javascript\nlet total = 0;\nfor (const amount of [12, 20, 13]) {\n  total += amount;\n}\nconst biggest = Math.max(...[12, 20, 13]);\nconsole.log(`total: ${total}, biggest: ${biggest}`);\n```"
+   },
+   "starter": {
+    "python": "def expense_report(expenses):\n    # return a string like \"total: 45, biggest: 20\"\n    return \"\"",
+    "javascript": "function expenseReport(expenses) {\n  // return a string like \"total: 45, biggest: 20\"\n  return \"\";\n}"
+   },
+   "solution": {
+    "python": "def expense_report(expenses):\n    total = 0\n    for amount in expenses:\n        total += amount\n    return f\"total: {total}, biggest: {max(expenses)}\"",
+    "javascript": "function expenseReport(expenses) {\n  let total = 0;\n  for (const amount of expenses) {\n    total += amount;\n  }\n  return `total: ${total}, biggest: ${Math.max(...expenses)}`;\n}"
+   },
+   "hint": [
+    "Loop once to add everything up.",
+    "max(expenses) gives the biggest."
+   ]
+  },
+  {
+   "id": "shop-5",
+   "track": "shop",
+   "n": 5,
+   "title": "Remove Duplicates",
+   "concept": "Lists & membership",
+   "story": "A mailing list has the same people twice. Nobody likes getting two emails.",
+   "goal": "Keep the first copy of each item, in the original order.",
+   "usedIn": "Data cleaning, mailing lists, search results, analytics",
+   "entry": {
+    "python": "remove_duplicates",
+    "javascript": "removeDuplicates"
+   },
+   "instructions": "remove_duplicates(items) returns a new list with repeats removed, keeping the original order.",
+   "tests": [
+    {
+     "d": "numbers",
+     "py": {
+      "i": "[1, 2, 2, 3, 1]",
+      "o": "[1, 2, 3]"
+     },
+     "js": {
+      "i": "[1, 2, 2, 3, 1]",
+      "o": "[1,2,3]"
+     }
+    },
+    {
+     "d": "words",
+     "py": {
+      "i": "[\"a\", \"b\", \"a\", \"c\", \"b\"]",
+      "o": "['a', 'b', 'c']"
+     },
+     "js": {
+      "i": "[\"a\", \"b\", \"a\", \"c\", \"b\"]",
+      "o": "[\"a\",\"b\",\"c\"]"
+     }
+    },
+    {
+     "d": "no repeats",
+     "py": {
+      "i": "[5, 6, 7]",
+      "o": "[5, 6, 7]"
+     },
+     "js": {
+      "i": "[5, 6, 7]",
+      "o": "[5,6,7]"
+     }
+    },
+    {
+     "d": "empty",
+     "py": {
+      "i": "[]",
+      "o": "[]"
+     },
+     "js": {
+      "i": "[]",
+      "o": "[]"
+     }
+    }
+   ],
+   "lesson": {
+    "python": "Build a **new list** and only add an item if it isn't already in it. `in` checks membership, and `append` adds to the end:\n\n```python\nseen = []\nfor item in [1, 2, 2, 3]:\n    if item not in seen:\n        seen.append(item)\n# seen is [1, 2, 3]\n```",
+    "javascript": "Build a **new array** and only add an item if it isn't already in it. `includes` checks membership, and `push` adds to the end:\n\n```javascript\nconst seen = [];\nfor (const item of [1, 2, 2, 3]) {\n  if (!seen.includes(item)) {\n    seen.push(item);\n  }\n}\n// seen is [1, 2, 3]\n```"
+   },
+   "starter": {
+    "python": "def remove_duplicates(items):\n    result = []\n    # add each item only if it is not already in result\n    return result",
+    "javascript": "function removeDuplicates(items) {\n  const result = [];\n  // add each item only if it is not already in result\n  return result;\n}"
+   },
+   "solution": {
+    "python": "def remove_duplicates(items):\n    result = []\n    for item in items:\n        if item not in result:\n            result.append(item)\n    return result",
+    "javascript": "function removeDuplicates(items) {\n  const result = [];\n  for (const item of items) {\n    if (!result.includes(item)) {\n      result.push(item);\n    }\n  }\n  return result;\n}"
+   },
+   "hint": [
+    "Loop through items, check `item not in result`.",
+    "Append only the new ones."
+   ]
+  },
+  {
+   "id": "shop-6",
+   "track": "shop",
+   "n": 6,
+   "title": "Low Stock Alert",
+   "concept": "Dictionaries & filtering",
+   "story": "A shop owner wants a daily list of products that are running out.",
+   "goal": "Return the names of products with stock below the limit.",
+   "usedIn": "Inventory dashboards, e-commerce back offices, warehouse tools",
+   "entry": {
+    "python": "low_stock",
+    "javascript": "lowStock"
+   },
+   "instructions": "low_stock(stock, limit) takes a dictionary of product -> quantity and returns a list of the products whose quantity is below the limit, in their original order.",
+   "tests": [
+    {
+     "d": "two low items",
+     "py": {
+      "i": "{\"pens\": 3, \"ink\": 12, \"tape\": 1}, 5",
+      "o": "['pens', 'tape']"
+     },
+     "js": {
+      "i": "{\"pens\": 3, \"ink\": 12, \"tape\": 1}, 5",
+      "o": "[\"pens\",\"tape\"]"
+     }
+    },
+    {
+     "d": "nothing low",
+     "py": {
+      "i": "{\"a\": 10, \"b\": 20}, 5",
+      "o": "[]"
+     },
+     "js": {
+      "i": "{\"a\": 10, \"b\": 20}, 5",
+      "o": "[]"
+     }
+    },
+    {
+     "d": "exactly at the limit is fine",
+     "py": {
+      "i": "{\"x\": 5, \"y\": 4}, 5",
+      "o": "['y']"
+     },
+     "js": {
+      "i": "{\"x\": 5, \"y\": 4}, 5",
+      "o": "[\"y\"]"
+     }
+    }
+   ],
+   "lesson": {
+    "python": "A **dictionary** maps names to values, perfect for inventory. Loop over `.items()` to get each name and quantity, and build a result list:\n\n```python\nstock = {\"pens\": 3, \"ink\": 12}\nfor name, qty in stock.items():\n    print(name, qty)\n```",
+    "javascript": "An **object** maps names to values, perfect for inventory. Loop over `Object.entries()` to get each name and quantity, and build a result array:\n\n```javascript\nconst stock = { pens: 3, ink: 12 };\nfor (const [name, qty] of Object.entries(stock)) {\n  console.log(name, qty);\n}\n```"
+   },
+   "starter": {
+    "python": "def low_stock(stock, limit):\n    low = []\n    # add the name of every product whose quantity is below limit\n    return low",
+    "javascript": "function lowStock(stock, limit) {\n  const low = [];\n  // add the name of every product whose quantity is below limit\n  return low;\n}"
+   },
+   "solution": {
+    "python": "def low_stock(stock, limit):\n    low = []\n    for name, qty in stock.items():\n        if qty < limit:\n            low.append(name)\n    return low",
+    "javascript": "function lowStock(stock, limit) {\n  const low = [];\n  for (const [name, qty] of Object.entries(stock)) {\n    if (qty < limit) {\n      low.push(name);\n    }\n  }\n  return low;\n}"
+   },
+   "hint": [
+    "Loop over stock.items() to get name and qty.",
+    "Append the name when qty < limit."
+   ]
+  }
+ ]
+}

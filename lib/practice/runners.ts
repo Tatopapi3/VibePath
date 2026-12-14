@@ -153,7 +153,7 @@ export function loadPyodideOnce(): Promise<PyodideAPI> {
   return pyodidePromise;
 }
 
-const PY_GUARD = `
+export const PY_GUARD_SRC = `
 import sys
 class _TooLong(Exception):
     pass
@@ -197,7 +197,7 @@ export async function runPython(
 
   try {
     // Line budget so `while True:` can't freeze the tab (Pyodide runs on the main thread).
-    await py.runPythonAsync(PY_GUARD);
+    await py.runPythonAsync(PY_GUARD_SRC);
     await py.runPythonAsync(code);
     const entry = opts.entry || "solution";
     if (opts.inputs?.length) {

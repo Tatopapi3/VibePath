@@ -4,7 +4,7 @@
 // printed output matches the marked answer).
 import raw from "./chests.json";
 import type { ChallengeContent } from "@/lib/content/types";
-import type { Lang } from "./levels";
+import type { Lang } from "./quest";
 
 export type ChestTier = "wood" | "silver" | "gold" | "crystal";
 
@@ -37,8 +37,6 @@ export interface Chest {
   title: string;
   concept: string;
   tier: ChestTier;
-  /** Unlocks once this Code Quest level has a star in the same language. */
-  after: number;
   teaser: string;
   tests: ChestTest[];
   python: ChestLang;
@@ -48,7 +46,8 @@ export interface Chest {
 export const CHESTS = raw as Chest[];
 
 export const chestById = (id: number) => CHESTS.find((c) => c.id === id);
-export const chestsAfter = (levelId: number) => CHESTS.filter((c) => c.after === levelId);
+/** Chest N unlocks after N-1 quest levels are cleared in the same language (the first one is free). */
+export const chestNeeds = (c: Chest) => c.id - 1;
 
 export const TIER_LABEL: Record<ChestTier, string> = { wood: "Wooden", silver: "Silver", gold: "Golden", crystal: "Crystal" };
 
