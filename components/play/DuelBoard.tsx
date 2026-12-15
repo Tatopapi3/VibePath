@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MONSTERS, NINJA, drawSprite } from "./sprites";
-import type { DuelCfg, DuelResult, DuelSnapshot, DuelStep } from "@/lib/play/duel";
+import type { Biome, DuelCfg, DuelResult, DuelSnapshot, DuelStep } from "@/lib/play/duel";
 
 const W = 640;
 const H = 320;
@@ -39,17 +39,69 @@ function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, co
   ctx.fillText(s, x, y);
 }
 
-function draw(ctx: CanvasRenderingContext2D, snap: DuelSnapshot, step: DuelStep | null, t: number) {
-  // background: dusk sky, snowy arena floor
+const BG: Record<Biome, { sky: [string, string]; ground: [string, string]; speck: string }> = {
+  snow: { sky: ["#27325e", "#5c74b5"], ground: ["#dbe8f7", "#bcd0ea"], speck: "rgba(255,255,255,0.8)" },
+  forest: { sky: ["#0f2a1e", "#2f7a4d"], ground: ["#92d17c", "#6fb35c"], speck: "rgba(190,255,170,0.6)" },
+  cave: { sky: ["#150d2b", "#3a2766"], ground: ["#6a6896", "#45446f"], speck: "rgba(200,170,255,0.7)" },
+};
+
+function scenery(ctx: CanvasRenderingContext2D, biome: Biome) {
+  const horizon = Math.round(H * 0.55);
+  if (biome === "forest") {
+    for (let i = 0; i < 9; i++) {
+      const x = i * 80 - 10 + (i % 2) * 18;
+      const h = 70 + (i % 3) * 22;
+      ctx.fillStyle = i % 2 ? "#14402a" : "#0f3321";
+      ctx.beginPath();
+      ctx.moveTo(x, horizon + 4);
+      ctx.lineTo(x + 36, horizon + 4 - h);
+      ctx.lineTo(x + 72, horizon + 4);
+      ctx.fill();
+    }
+  } else if (biome === "cave") {
+    ctx.fillStyle = "#0c0820";
+    for (let i = 0; i < 10; i++) {
+      const x = i * 68 + (i % 3) * 9;
+      const h = 34 + (i % 4) * 16;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + 40, 0);
+      ctx.lineTo(x + 20, h);
+      ctx.fill();
+    }
+    for (let i = 0; i < 6; i++) {
+      const x = 40 + i * 110 + (i % 2) * 30;
+      ctx.fillStyle = i % 2 ? "#a78bfa" : "#67e8f9";
+      ctx.beginPath();
+      ctx.moveTo(x, horizon + 2);
+      ctx.lineTo(x + 8, horizon - 26 - (i % 3) * 8);
+      ctx.lineTo(x + 16, horizon + 2);
+      ctx.fill();
+    }
+  } else {
+    ctx.fillStyle = "rgba(255,255,255,0.18)";
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.moveTo(i * 120 - 20, horizon);
+      ctx.lineTo(i * 120 + 40, horizon - 60 - (i % 2) * 24);
+      ctx.lineTo(i * 120 + 100, horizon);
+      ctx.fill();
+    }
+  }
+}
+
+function draw(ctx: CanvasRenderingContext2D, snap: DuelSnapshot, step: DuelStep | null, t: number, biome: Biome) {
+  const pal = BG[biome];
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#27325e");
-  g.addColorStop(0.55, "#5c74b5");
-  g.addColorStop(0.56, "#dbe8f7");
-  g.addColorStop(1, "#bcd0ea");
+  g.addColorStop(0, pal.sky[0]);
+  g.addColorStop(0.55, pal.sky[1]);
+  g.addColorStop(0.56, pal.ground[0]);
+  g.addColorStop(1, pal.ground[1]);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "rgba(255,255,255,0.8)";
-  for (let i = 0; i < 18; i++) ctx.fillRect((i * 83) % W, (i * 37) % 120, 3, 3); // stars
+  ctx.fillStyle = pal.speck;
+  for (let i = 0; i < 18; i++) ctx.fillRect((i * 83) % W, (i * 37) % 120, 3, 3);
+  scenery(ctx, biome);
   ctx.fillStyle = "rgba(0,0,0,0.08)";
   ctx.fillRect(0, 232, W, 3);
 
@@ -73,8 +125,15 @@ function draw(ctx: CanvasRenderingContext2D, snap: DuelSnapshot, step: DuelStep 
   drawSprite(ctx, NINJA, hx, hy, 96);
   ctx.globalAlpha = 1;
   if ((kind === "enemy-hit" || kind === "enemy-heavy") && t < 260) {
-    ctx.fillStyle = "rgba(255,60,90,0.35)";
+    ctx.fillStyle = step?.blocked ? "rgba(103,232,249,0.4)" : "rgba(255,60,90,0.35)";
     ctx.fillRect(hx, hy, 96, 96);
+  }
+  if (kind === "block" || (step?.blocked && (kind === "enemy-hit" || kind === "enemy-heavy"))) {
+    ctx.strokeStyle = "rgba(103,232,249,0.9)";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(hx + 52, hy + 52, 62, -Math.PI * 0.45, Math.PI * 0.45);
+    ctx.stroke();
   }
   bar(ctx, 60, 128, 100, snap.hero.hp, snap.hero.maxHp, snap.hero.hp / snap.hero.maxHp > 0.5 ? "#34d399" : snap.hero.hp / snap.hero.maxHp > 0.25 ? "#fbbf24" : "#ef4444");
   text(ctx, `${snap.hero.hp}/${snap.hero.maxHp}`, 110, 120, "#fff", 12);
@@ -88,13 +147,28 @@ function draw(ctx: CanvasRenderingContext2D, snap: DuelSnapshot, step: DuelStep 
     let ey = pos.y;
     const involved = step?.enemy === e.id;
     if (involved && (kind === "enemy-hit" || kind === "enemy-heavy" || kind === "enemy-miss")) ex -= lunge * (kind === "enemy-heavy" ? 160 : 110);
-    if (involved && (kind === "attack" || kind === "shuriken" || kind === "dodge")) ex += shake(5);
+    if (involved && (kind === "attack" || kind === "shuriken" || kind === "dodge" || kind === "poison-tick")) ex += shake(5);
+    if (involved && kind === "spawn") ex += (1 - Math.min(1, t / 450)) * 200;
     if (e.sprite === "oni") ey -= 20;
     ctx.globalAlpha = e.hp <= 0 ? 0.2 : 1;
     ctx.fillStyle = "rgba(0,0,0,0.12)";
     ctx.fillRect(pos.x, 236, size, 8);
     drawSprite(ctx, MONSTERS[e.sprite], ex, ey, size, true);
     ctx.globalAlpha = 1;
+    if ((e.poison ?? 0) > 0 && e.hp > 0) {
+      ctx.fillStyle = "rgba(74,222,128,0.28)";
+      ctx.fillRect(ex, ey, size, size);
+      ctx.fillStyle = "#4ade80";
+      for (let i = 0; i < 3; i++) ctx.fillRect(ex + 14 + i * 28, ey + size - 10 - ((t / 40 + i * 9) % 22), 5, 5);
+    }
+    if (involved && kind === "parry" && t < 500) {
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(ex + 20, ey + 20); ctx.lineTo(ex + size - 20, ey + size - 20);
+      ctx.moveTo(ex + size - 20, ey + 20); ctx.lineTo(ex + 20, ey + size - 20);
+      ctx.stroke();
+    }
     if (involved && (kind === "attack" || kind === "shuriken" || kind === "dodge") && t > 200 && t < 420) {
       ctx.fillStyle = "rgba(255,255,255,0.55)";
       ctx.fillRect(ex, ey, size, size);
@@ -106,6 +180,9 @@ function draw(ctx: CanvasRenderingContext2D, snap: DuelSnapshot, step: DuelStep 
     // wind-up warning
     if (step?.charging && step.enemy === e.id && e.hp > 0 && (kind === "attack" || kind === "shuriken" || kind === "heal" || kind === "fizzle" || kind === "dodge")) text(ctx, "!!", pos.x + size / 2, ey - 28, "#fbbf24", 22);
     // floaters
+    if (step?.enemy === e.id && kind === "poison-tick" && step.amount) text(ctx, `-${step.amount}`, pos.x + size / 2, ey + 20 - (t / 700) * 30, "#4ade80", 22);
+    if (step?.enemy === e.id && kind === "poison") text(ctx, "poisoned!", pos.x + size / 2, ey + 20 - (t / 700) * 26, "#4ade80", 16);
+    if (step?.enemy === e.id && kind === "parry") text(ctx, "parried!", pos.x + size / 2, ey + 20 - (t / 700) * 26, "#fff", 18);
     if (step?.amount && step.enemy === e.id && t > 150 && (kind === "attack" || kind === "shuriken" || kind === "dodge")) {
       text(ctx, `-${step.amount}`, pos.x + size / 2, ey + 20 - ((t - 150) / 600) * 36, kind === "shuriken" ? "#a78bfa" : "#fff", 22);
     }
@@ -131,6 +208,8 @@ function draw(ctx: CanvasRenderingContext2D, snap: DuelSnapshot, step: DuelStep 
   if ((kind === "enemy-hit" || kind === "enemy-heavy") && step?.amount) text(ctx, `-${step.amount}`, 110, 110 - (t / 700) * 30, kind === "enemy-heavy" ? "#fb7185" : "#fca5a5", kind === "enemy-heavy" ? 28 : 22);
   if (kind === "enemy-miss") text(ctx, "dodged!", 110, 106 - (t / 700) * 24, "#67e8f9", 18);
   if (kind === "fizzle") text(ctx, "?", 110, 108 - (t / 700) * 20, "#fbbf24", 24);
+  if (kind === "block") text(ctx, "guard!", 110, 106 - (t / 700) * 20, "#67e8f9", 18);
+  if (kind === "spawn" && step) text(ctx, step.text, W / 2, 40, "#fde047", 20);
   if (kind === "heal" && t < 500) {
     ctx.fillStyle = "#34d399";
     for (let i = 0; i < 6; i++) ctx.fillRect(80 + ((i * 37) % 60), 170 - ((t / 500) * 50 + i * 9), 4, 4);
@@ -192,12 +271,12 @@ export default function DuelBoard({
     let raf = 0;
     const loop = (now: number) => {
       const t = now - started;
-      draw(ctx, snap, step, t);
+      draw(ctx, snap, step, t, cfg.biome ?? "snow");
       if (t < 1100) raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [snap, step]);
+  }, [snap, step, cfg.biome]);
 
   const skip = useCallback(() => { setIdx(Math.max(0, steps.length - 1)); }, [steps.length]);
 

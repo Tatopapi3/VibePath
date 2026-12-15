@@ -131,7 +131,100 @@ export const ONI: Sprite = {
   palette: { p: "#5b3a8c", h: "#e8e0ff", r: "#ff3b5c", w: "#ffffff", m: "#1a0f2b", b: "#d4a017", k: "#2a1a45" },
 };
 
-export const MONSTERS = { slime: SLIME, wolf: WOLF, golem: GOLEM, oni: ONI } as const;
+export const BAT: Sprite = {
+  rows: [
+    "b..b....b..b",
+    "bb.bb..bb.bb",
+    "bbbbbbbbbbbb",
+    "bbbybbbbybbb",
+    ".bbbkbbkbbb.",
+    "..bbbbbbbb..",
+    "...bbfbfbb..",
+    "....bbbbb...",
+    ".....bbb....",
+    "............",
+    "............",
+    "............",
+  ],
+  palette: { b: "#8e6bd1", y: "#ffe066", k: "#2a1a45", f: "#ffffff" },
+};
+
+export const TREANT: Sprite = {
+  rows: [
+    "..gggggggg..",
+    ".gggGgggggg.",
+    "gggggggGgggg",
+    ".gggggggggg.",
+    "..tttttttt..",
+    "..tyttttyt..",
+    "..tttttttt..",
+    "..tttmmttt..",
+    "..tttttttt..",
+    ".tttt..tttt.",
+    "tt.t....t.tt",
+    "............",
+  ],
+  palette: { g: "#3fae4f", G: "#2b8a3a", t: "#7a5230", y: "#ffe066", m: "#2a1a10" },
+};
+
+export const MUSHROOM: Sprite = {
+  rows: [
+    "............",
+    "...rrrrrr...",
+    "..rrwrrrrr..",
+    ".rrrrrrwrrr.",
+    ".rwrrrrrrrr.",
+    "rrrrrrrrrrrr",
+    "..cccccccc..",
+    "..ckcccckc..",
+    "..cccccccc..",
+    "..cccmmccc..",
+    "...cccccc...",
+    "............",
+  ],
+  palette: { r: "#d94a4a", w: "#ffffff", c: "#f3e2c0", k: "#2a1a10", m: "#a14a3a" },
+};
+
+export const CRYSTAL: Sprite = { rows: GOLEM.rows, palette: { i: "#b184f2", c: "#e6d0ff", e: "#ff4fd8", d: "#7a4fb8" } };
+
+export const DRAGON: Sprite = {
+  rows: [
+    "h..........h",
+    "hh.dddddd.hh",
+    ".hddddddddh.",
+    "..dyddddyd..",
+    "..dddddddd..",
+    ".dddddddddd.",
+    ".dddwddwddd.",
+    "..dddddddd..",
+    "..ddmmmmdd..",
+    "...dddddd...",
+    "..d..dd..d..",
+    "............",
+  ],
+  palette: { d: "#d6455d", h: "#f2e3b3", y: "#ffe066", w: "#ffffff", m: "#4a0f1c" },
+};
+
+export const SENSEI: Sprite = {
+  rows: [
+    "....hhhh....",
+    "..hhhhhhhh..",
+    ".hhhhhhhhhh.",
+    "hhhhhhhhhhhh",
+    "..ssssssss..",
+    "..sesssses..",
+    "..ssssssss..",
+    ".wwwwwwwwww.",
+    ".wwwwwwwwww.",
+    "..wwwwwwww..",
+    "...wwwwww...",
+    "............",
+  ],
+  palette: { h: "#d9b25f", s: "#f1c9a0", e: "#2a1a10", w: "#f4f4f8" },
+};
+
+export const MONSTERS = { slime: SLIME, wolf: WOLF, golem: GOLEM, oni: ONI, bat: BAT, treant: TREANT, mushroom: MUSHROOM, crystal: CRYSTAL, dragon: DRAGON } as const;
+export type MonsterSpriteKey = keyof typeof MONSTERS;
 
 export function drawSprite(ctx: CanvasRenderingContext2D, s: Sprite, x: number, y: number, size: number, flip = false) {
   const u = size / 12;

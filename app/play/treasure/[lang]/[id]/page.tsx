@@ -7,8 +7,10 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 import PixelChest from "@/components/play/PixelChest";
 import RichText from "@/components/play/RichText";
 import CodePlayground from "@/components/practice/CodePlayground";
-import { CHESTS, CHEST_PASS_SCORE, TIER_LABEL, chestById, chestChallenge, chestNeeds } from "@/lib/play/chests";
-import { questsCleared, type Lang } from "@/lib/play/quest";
+import { CHESTS, TIER_LABEL, chestById, chestChallenge, chestPassScore, chestStarsFor } from "@/lib/play/chests";
+import { DIFFICULTY_CLASS, DIFFICULTY_EMOJI, DIFFICULTY_LABEL } from "@/lib/play/difficulty";
+import { chestLock } from "@/lib/play/path";
+import type { Lang } from "@/lib/play/quest";
 import { chestKey, usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 
@@ -64,10 +66,11 @@ export default function TreasurePage() {
   }
 
   const L = chest[lang];
-  const cleared = questsCleared(progress.stars, lang);
-  const unlocked = ready && cleared >= chestNeeds(chest);
+  const blockers = chestLock(progress, lang, chest);
+  const unlocked = ready && blockers.length === 0;
   const best = progress.chests[chestKey(lang, chest.id)] ?? 0;
-  const nextChest = CHESTS.find((c) => c.id === chest.id + 1);
+  const nextChest = CHESTS[CHESTS.findIndex((c) => c.id === chest.id) + 1];
+  const needScore = chestPassScore(L.quiz.length);
 
   if (ready && !unlocked) {
     return (
@@ -76,8 +79,15 @@ export default function TreasurePage() {
           <PixelChest tier={chest.tier} locked className="w-40 mx-auto" />
           <h1 className="text-2xl font-black mt-6 text-gray-900 dark:text-white">{chest.title} is locked</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-            Clear {chestNeeds(chest) - cleared} more quest level{chestNeeds(chest) - cleared === 1 ? "" : "s"} in {lang === "python" ? "Python" : "JavaScript"} to find the key.
+            This one builds on a lesson you haven&apos;t opened yet in {lang === "python" ? "Python" : "JavaScript"}. Open {blockers.length === 1 ? "this chest" : "these chests"} first:
           </p>
+          <div className="mt-3 flex flex-col items-center gap-2">
+            {blockers.map((b) => (
+              <Link key={b.id} href={`/play/treasure/${lang}/${b.id}`} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-black text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20">
+                <PixelChest tier={b.tier} className="w-6" /> {b.title}
+              </Link>
+            ))}
+          </div>
           <Link href="/play" className="inline-block mt-5 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600">Back to the map</Link>
         </div>
       </Shell>
@@ -100,14 +110,15 @@ export default function TreasurePage() {
       setQIndex(qIndex + 1); setPicked(null);
     } else {
       const score = correct; // `correct` already includes the last answer
-      if (score >= CHEST_PASS_SCORE) setXpGained(completeChest(lang, chest.id, score));
+      if (score >= needScore) setXpGained(completeChest(lang, chest.id, chestStarsFor(score, L.quiz.length)));
       setStage("loot");
     }
   };
   const retryQuiz = () => { setQIndex(0); setPicked(null); setCorrect(0); setXpGained(null); setStage("quiz"); };
 
   const stepIdx = STEPS.findIndex((s) => s.id === (stage === "opening" ? "closed" : stage));
-  const passed = correct >= CHEST_PASS_SCORE;
+  const passed = correct >= needScore;
+  const earned = chestStarsFor(correct, L.quiz.length);
   const langLabel = lang === "python" ? "Python" : "JavaScript";
 
   return (
@@ -133,6 +144,7 @@ export default function TreasurePage() {
           <section className="text-center pt-10">
             <div className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{TIER_LABEL[chest.tier]} chest · {langLabel}</div>
             <h1 className="text-3xl font-black text-gray-900 dark:text-white mt-1">{chest.title}</h1>
+            <span className={`inline-block mt-2 px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-widest ${DIFFICULTY_CLASS[chest.level]}`}>{DIFFICULTY_EMOJI[chest.level]} {DIFFICULTY_LABEL[chest.level]} · {L.quiz.length}-question quiz</span>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 max-w-md mx-auto">{chest.teaser}</p>
             <div className="relative w-56 mx-auto mt-8">
               <PixelChest tier={chest.tier} open={stage === "opening"} className={`w-full drop-shadow-2xl ${stage === "opening" ? "vp-chest-shake" : "vp-chest-bob"}`} />
@@ -251,8 +263,8 @@ export default function TreasurePage() {
                   </div>
                 </div>
                 <h1 className="text-3xl font-black text-gray-900 dark:text-white mt-6">Treasure claimed!</h1>
-                <div className="text-3xl tracking-widest mt-2" aria-label={`${correct} of 3 stars`}>
-                  {[1, 2, 3].map((n) => <span key={n} className={n <= correct ? "text-amber-400" : "text-gray-300 dark:text-gray-700"}>★</span>)}
+                <div className="text-3xl tracking-widest mt-2" aria-label={`${earned} of 3 stars`}>
+                  {[1, 2, 3].map((n) => <span key={n} className={n <= earned ? "text-amber-400" : "text-gray-300 dark:text-gray-700"}>★</span>)}
                 </div>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
                   {correct} of {L.quiz.length} quiz answers right · {chest.concept} mastered
@@ -263,13 +275,13 @@ export default function TreasurePage() {
               <>
                 <PixelChest tier={chest.tier} locked className="w-40 mx-auto" />
                 <h1 className="text-2xl font-black text-gray-900 dark:text-white mt-6">So close!</h1>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 max-w-sm mx-auto">You got {correct} of {L.quiz.length}. You need {CHEST_PASS_SCORE} to open the last lock. Re-read the lesson and try again.</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 max-w-sm mx-auto">You got {correct} of {L.quiz.length}. You need {needScore} to open the last lock (you can miss one). Re-read the lesson and try again.</p>
               </>
             )}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               {!passed && <button onClick={retryQuiz} className="px-5 py-2.5 rounded-xl font-black text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600">Retry the quiz</button>}
               {!passed && <button onClick={() => setStage("lesson")} className="px-5 py-2.5 rounded-xl font-bold text-sm border border-black/10 dark:border-white/15 text-gray-700 dark:text-gray-200">Re-read the lesson</button>}
-              {passed && nextChest && cleared >= chestNeeds(nextChest) && (
+              {passed && nextChest && chestLock({ ...progress, chests: { ...progress.chests, [chestKey(lang, chest.id)]: 2 } }, lang, nextChest).length === 0 && (
                 <Link href={`/play/treasure/${lang}/${nextChest.id}`} className="px-5 py-2.5 rounded-xl font-black text-sm text-white bg-gradient-to-r from-amber-500 to-orange-500">Next chest: {nextChest.title} →</Link>
               )}
               <Link href="/play" className="px-5 py-2.5 rounded-xl font-bold text-sm border border-black/10 dark:border-white/15 text-gray-700 dark:text-gray-200">Back to the map</Link>

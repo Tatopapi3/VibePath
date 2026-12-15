@@ -5,7 +5,8 @@
 // Content lives in quest.json (generated and execution-verified, see tests/quest.test.ts).
 import raw from "./quest.json";
 import type { ChallengeContent } from "@/lib/content/types";
-import type { DuelCfg } from "./duel";
+import type { Biome, DuelCfg, MonsterKey } from "./duel";
+import type { Difficulty } from "./difficulty";
 
 export type Lang = "python" | "javascript";
 export type Track = "duel" | "forge" | "shop";
@@ -17,10 +18,32 @@ export interface PerLang<T> {
 
 export const XP_PER_STAR = 10;
 
+export interface Act {
+  id: number;
+  title: string;
+  biome: Biome;
+  blurb: string;
+  level: Difficulty;
+}
+
+export const ACTS: Act[] = [
+  { id: 1, title: "Snow Trail", biome: "snow", blurb: "Return values, decisions and your first boss", level: "beginner" },
+  { id: 2, title: "Frozen Forest", biome: "forest", blurb: "Constants, state, lists, loops and helpers", level: "medium" },
+  { id: 3, title: "Crystal Caves", biome: "cave", blurb: "Dictionaries, memory and classes", level: "hard" },
+];
+
 export interface QuestTest {
   d: string;
   py: { i: string; o: string };
   js: { i: string; o: string };
+}
+
+export interface DialogueLine {
+  /** Who is speaking: Kai, the sensei, or a monster (shown with its sprite). */
+  who: "kai" | "sensei" | MonsterKey;
+  text: string;
+  /** Display name for monsters (defaults to a capitalised `who`). */
+  name?: string;
 }
 
 interface QuestBase {
@@ -37,6 +60,16 @@ interface QuestBase {
   starter: PerLang<string>;
   solution: PerLang<string>;
   hint: PerLang<string> | string[];
+  /** Beginner, medium or hard. */
+  level: Difficulty;
+  /** Lesson chests that must be opened before this level (see lib/play/path.ts). */
+  needs: number[];
+  /** Duel Arena act (1-3). */
+  act?: number;
+  /** Short story scene shown beside the lesson. */
+  dialogue?: DialogueLine[];
+  /** A concrete experiment for the student to run ("change X and watch the log"). */
+  tryIt?: string;
 }
 
 export interface DuelLevel extends QuestBase {

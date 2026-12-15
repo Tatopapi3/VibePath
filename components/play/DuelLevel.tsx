@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DuelBoard from "./DuelBoard";
+import CodeEditor from "./CodeEditor";
 import { duelStars, runDuel, type DuelResult } from "@/lib/play/duel";
 import type { DuelLevel as DuelLevelData, Lang } from "@/lib/play/quest";
 
@@ -76,24 +77,14 @@ export default function DuelLevel({
       return;
     }
     setFails((n) => n + 1);
+    const endText = r.steps[r.steps.length - 1]?.text ?? "";
     setMessage(r.outcome === "timeout"
-      ? "The fight took too long. Find a way to deal damage faster."
+      ? (endText.startsWith("The plan") ? endText : "The fight took too long. Find a way to deal damage faster.")
       : "Kai was defeated. Read the battle log, find the turn where things went wrong, and change a rule.");
   }, [stars]);
 
-  const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); void run(); return; }
-    if (e.key === "Tab") {
-      e.preventDefault();
-      const ta = e.currentTarget;
-      const { selectionStart: s, selectionEnd: end } = ta;
-      const next = code.slice(0, s) + "  " + code.slice(end);
-      setCode(next);
-      requestAnimationFrame(() => { ta.selectionStart = ta.selectionEnd = s + 2; });
-    }
-  };
-
   const fileName = lang === "python" ? "brain.py" : "brain.js";
+  const errorLine = message ? Number(/^Line (\d+):/.exec(message)?.[1]) || null : null;
   const info = useMemo(() => level.cfg, [level]);
 
   return (
@@ -117,14 +108,7 @@ export default function DuelLevel({
             <span>{fileName}</span>
             <span>Kai&apos;s brain · {level.entry[lang]}()</span>
           </div>
-          <textarea
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            onKeyDown={onKey}
-            spellCheck={false}
-            aria-label="Your code"
-            className="w-full min-h-[260px] bg-transparent p-4 font-mono text-[13px] leading-relaxed text-gray-800 dark:text-gray-200 resize-y focus:outline-none"
-          />
+          <CodeEditor value={code} onChange={setCode} onRun={() => void run()} errorLine={errorLine} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button onClick={run} disabled={running} className="px-5 py-2.5 rounded-xl font-black text-sm text-white bg-gradient-to-r from-rose-500 to-orange-500 shadow-lg shadow-rose-500/20 hover:brightness-110 disabled:opacity-60">
