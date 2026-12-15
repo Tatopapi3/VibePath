@@ -4,13 +4,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import PixelChest from "@/components/play/PixelChest";
-import { CHESTS, chestNeeds } from "@/lib/play/chests";
-import { ALL_LEVELS, REALMS, isLevelUnlocked, levelsOf, questsCleared, type Lang } from "@/lib/play/quest";
+import { CHESTS } from "@/lib/play/chests";
+import { DIFFICULTIES, DIFFICULTY_CLASS, DIFFICULTY_EMOJI, DIFFICULTY_LABEL } from "@/lib/play/difficulty";
+import { chestLock, levelLock, nextStep } from "@/lib/play/path";
+import { Fragment } from "react";
+import { ACTS, ALL_LEVELS, REALMS, levelsOf, questsCleared, type Lang } from "@/lib/play/quest";
 import { chestKey, usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 
 export default function PlayHome() {
-  const { progress, ready } = usePlayProgress();
+  const { progress, ready, setSkipBasics } = usePlayProgress();
   const [lang, setLang] = useState<Lang>("python");
   useTutorContext("play", "Code Quest map");
 
@@ -24,9 +27,9 @@ export default function PlayHome() {
   const cleared = ready ? questsCleared(progress.stars, lang) : 0;
   const chestStars = (id: number) => progress.chests[chestKey(lang, id)] ?? 0;
   const chestsOpened = CHESTS.filter((c) => chestStars(c.id) > 0).length;
-  const chestOpen = (c: (typeof CHESTS)[number]) => ready && cleared >= chestNeeds(c);
+  const chestOpen = (c: (typeof CHESTS)[number]) => ready && chestLock(progress, lang, c).length === 0;
+  const step = ready ? nextStep(progress, lang) : null;
   const nextChest = CHESTS.find((c) => chestOpen(c) && chestStars(c.id) === 0);
-  const nextLevel = REALMS.flatMap((r) => levelsOf(r.track)).find((l) => starsOf(l.id) === 0 && isLevelUnlocked(progress.stars, lang, l));
   const allDone = cleared === ALL_LEVELS.length;
   const langName = lang === "python" ? "Python" : "JavaScript";
 
@@ -69,13 +72,21 @@ export default function PlayHome() {
           <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm max-w-md mx-auto">
             Fight monsters, build a game, and solve real problems with real {langName}. Three realms, one ninja.
           </p>
-          {ready && nextLevel && (
-            <Link href={`/play/quest/${lang}/${nextLevel.id}`} className="inline-block mt-5 px-6 py-3 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/25 hover:brightness-110 transition">
-              {cleared === 0 ? "▶ Start the adventure" : `▶ Continue: ${nextLevel.title}`}
+          {step?.kind === "level" && (
+            <Link href={`/play/quest/${lang}/${step.level.id}`} className="inline-block mt-5 px-6 py-3 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/25 hover:brightness-110 transition">
+              {cleared === 0 ? "▶ Start the adventure" : `▶ Continue: ${step.level.title}`}
             </Link>
           )}
+          {step?.kind === "chest" && (
+            <>
+              <Link href={`/play/treasure/${lang}/${step.chest.id}`} className="inline-block mt-5 px-6 py-3 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/25 hover:brightness-110 transition">
+                {chestsOpened === 0 && cleared === 0 ? "▶ Start here: learn the basics" : `▶ Next lesson: ${step.chest.concept}`}
+              </Link>
+              <p className="mt-2 text-[11px] text-gray-500 dark:text-gray-400">Lessons come first, then the game puts them to work.</p>
+            </>
+          )}
           {ready && allDone && <p className="mt-5 text-sm font-black text-amber-500">🏆 Every realm cleared! Replay any level for more stars.</p>}
-          {ready && nextChest && (
+          {ready && nextChest && step?.kind !== "chest" && (
             <div className="mt-3">
               <Link href={`/play/treasure/${lang}/${nextChest.id}`} className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-black text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition">
                 <PixelChest tier={nextChest.tier} className="w-6" /> A chest is waiting: {nextChest.title}
@@ -83,6 +94,15 @@ export default function PlayHome() {
             </div>
           )}
         </header>
+
+        {ready && (
+          <div className="mt-2 flex items-center justify-center gap-2 text-[11px] text-gray-500 dark:text-gray-400">
+            <span>🌱 → 🔥 → 💀 The path gets harder as you level up.</span>
+            <button onClick={() => setSkipBasics(!progress.skipBasics)} className="underline underline-offset-2 hover:text-gray-900 dark:hover:text-white">
+              {progress.skipBasics ? "Lessons are optional (turn lock back on)" : "Already coding? Unlock everything"}
+            </button>
+          </div>
+        )}
 
         {/* treasure room */}
         <section className="mt-4 rounded-3xl bg-gradient-to-b from-amber-500/10 to-transparent border border-black/5 dark:border-white/10 p-5" aria-label="Treasure room">
@@ -94,31 +114,36 @@ export default function PlayHome() {
             </div>
             <div className="text-xs font-bold text-pink-500">{chestsOpened}/{CHESTS.length}</div>
           </div>
-          <ul className="mt-4 grid grid-cols-5 gap-3">
-            {CHESTS.map((c) => {
-              const open = chestOpen(c);
-              const got = chestStars(c.id);
-              const need = Math.max(0, chestNeeds(c) - cleared);
-              const inner = (
-                <div className="flex flex-col items-center gap-1">
-                  <div className={`relative ${open && got === 0 ? "vp-chest-bob" : ""}`}>
-                    <PixelChest tier={c.tier} open={got > 0} locked={!open} className="w-14 drop-shadow-lg" />
-                    {!open && <span className="absolute -bottom-1 -right-1 text-xs">🔒</span>}
-                    {got > 0 && <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-white text-[9px] flex items-center justify-center shadow">✓</span>}
-                  </div>
-                  <div className="text-[10px] font-bold text-gray-700 dark:text-gray-200 text-center leading-tight">{c.concept}</div>
-                  <div className="text-[10px] tracking-widest" aria-label={`${got} of 3 stars`}>
-                    {open ? [1, 2, 3].map((n) => <span key={n} className={n <= got ? "text-amber-400" : "text-gray-300 dark:text-gray-700"}>★</span>) : <span className="text-gray-400 tracking-normal">{need} more</span>}
-                  </div>
-                </div>
-              );
-              return (
-                <li key={c.id}>
-                  {open ? <Link href={`/play/treasure/${lang}/${c.id}`} className="block hover:scale-105 transition-transform" aria-label={`Open ${c.title}`}>{inner}</Link> : <div className="opacity-60 cursor-not-allowed" title={`Clear ${need} more quest level${need === 1 ? "" : "s"} to unlock`}>{inner}</div>}
-                </li>
-              );
-            })}
-          </ul>
+          {DIFFICULTIES.map((d) => (
+            <div key={d} className="mt-4">
+              <div className={`inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-widest ${DIFFICULTY_CLASS[d]}`}>{DIFFICULTY_EMOJI[d]} {DIFFICULTY_LABEL[d]}</div>
+              <ul className="mt-3 grid grid-cols-5 gap-3">
+                {CHESTS.filter((c) => c.level === d).map((c) => {
+                  const blockers = ready ? chestLock(progress, lang, c) : [];
+                  const open = ready && blockers.length === 0;
+                  const got = chestStars(c.id);
+                  const inner = (
+                    <div className="flex flex-col items-center gap-1">
+                      <div className={`relative ${open && got === 0 ? "vp-chest-bob" : ""}`}>
+                        <PixelChest tier={c.tier} open={got > 0} locked={!open} className="w-14 drop-shadow-lg" />
+                        {!open && <span className="absolute -bottom-1 -right-1 text-xs">🔒</span>}
+                        {got > 0 && <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-white text-[9px] flex items-center justify-center shadow">✓</span>}
+                      </div>
+                      <div className="text-[10px] font-bold text-gray-700 dark:text-gray-200 text-center leading-tight">{c.concept}</div>
+                      <div className="text-[10px] tracking-widest" aria-label={`${got} of 3 stars`}>
+                        {open ? [1, 2, 3].map((n) => <span key={n} className={n <= got ? "text-amber-400" : "text-gray-300 dark:text-gray-700"}>★</span>) : <span className="text-gray-400 tracking-normal text-center block leading-tight">after {blockers[0]?.concept}</span>}
+                      </div>
+                    </div>
+                  );
+                  return (
+                    <li key={c.id}>
+                      {open ? <Link href={`/play/treasure/${lang}/${c.id}`} className="block hover:scale-105 transition-transform" aria-label={`Open ${c.title}`}>{inner}</Link> : <div className="opacity-60 cursor-not-allowed" title={`Open ${blockers.map((b) => b.title).join(" and ")} first`}>{inner}</div>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </section>
 
         {/* realms */}
@@ -140,7 +165,9 @@ export default function PlayHome() {
               <ol className="mt-5 space-y-5">
                 {levels.map((l, i) => {
                   const stars = starsOf(l.id);
-                  const unlocked = ready && isLevelUnlocked(progress.stars, lang, l);
+                  const lock = ready ? levelLock(progress, lang, l) : ({ kind: "level" } as const);
+                  const unlocked = lock.kind === "none";
+                  const learnFirst = lock.kind === "chests" ? lock.missing[0] : null;
                   const offset = [0, 56, 0, -56][i % 4];
                   const node = (
                     <div className="flex flex-col items-center gap-1.5" style={{ transform: `translateX(${offset}px)` }}>
@@ -150,15 +177,32 @@ export default function PlayHome() {
                       </div>
                       <div className="text-xs font-bold text-gray-800 dark:text-gray-100 text-center max-w-[140px]">{l.title}</div>
                       <div className="text-[10px] text-gray-500 dark:text-gray-400">{l.concept}</div>
+                      <span className={`px-1.5 py-px rounded-full border text-[9px] font-black uppercase tracking-wider ${DIFFICULTY_CLASS[l.level]}`}>{DIFFICULTY_EMOJI[l.level]} {DIFFICULTY_LABEL[l.level]}</span>
+                      {learnFirst && <div className="text-[10px] font-bold text-amber-600 dark:text-amber-400 text-center">📖 Learn first: {learnFirst.concept}</div>}
                       <div className="text-sm tracking-widest" aria-label={`${stars} of 3 stars`}>
                         {[1, 2, 3].map((n) => <span key={n} className={n <= stars ? "text-amber-400" : "text-gray-300 dark:text-gray-700"}>★</span>)}
                       </div>
                     </div>
                   );
+                  const act = l.act ? ACTS.find((a) => a.id === l.act) : undefined;
+                  const actStart = !!act && !levels.some((x) => x.act === l.act && x.n < l.n);
                   return (
-                    <li key={l.id} className="flex justify-center">
-                      {unlocked ? <Link href={`/play/quest/${lang}/${l.id}`} className="hover:scale-105 transition-transform" aria-label={`${r.title} level ${l.n}: ${l.title}`}>{node}</Link> : <div className="opacity-60 cursor-not-allowed" title="Finish the previous level first">{node}</div>}
-                    </li>
+                    <Fragment key={l.id}>
+                      {actStart && act && (
+                        <li className="pt-2" aria-label={`Act ${act.id}: ${act.title}`}>
+                          <div className="mx-auto max-w-xs text-center rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] px-3 py-2">
+                            <div className="text-[10px] font-bold uppercase tracking-widest text-violet-500">Act {act.id} · {DIFFICULTY_EMOJI[act.level]} {DIFFICULTY_LABEL[act.level]}</div>
+                            <div className="text-sm font-black text-gray-900 dark:text-white">{act.title}</div>
+                            <div className="text-[11px] text-gray-500 dark:text-gray-400">{act.blurb}</div>
+                          </div>
+                        </li>
+                      )}
+                      <li className="flex justify-center">
+                        {unlocked ? <Link href={`/play/quest/${lang}/${l.id}`} className="hover:scale-105 transition-transform" aria-label={`${r.title} level ${l.n}: ${l.title}`}>{node}</Link>
+                          : learnFirst ? <Link href={`/play/quest/${lang}/${l.id}`} className="opacity-80 hover:opacity-100 transition" aria-label={`${l.title} is locked: learn ${learnFirst.concept} first`}>{node}</Link>
+                          : <div className="opacity-60 cursor-not-allowed" title="Finish the previous level first">{node}</div>}
+                      </li>
+                    </Fragment>
                   );
                 })}
                 <li className="flex justify-center">

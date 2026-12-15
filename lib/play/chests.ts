@@ -5,6 +5,7 @@
 import raw from "./chests.json";
 import type { ChallengeContent } from "@/lib/content/types";
 import type { Lang } from "./quest";
+import type { Difficulty } from "./difficulty";
 
 export type ChestTier = "wood" | "silver" | "gold" | "crystal";
 
@@ -37,22 +38,27 @@ export interface Chest {
   title: string;
   concept: string;
   tier: ChestTier;
+  /** Beginner, medium or hard: lessons, tests and quizzes get tougher with the level. */
+  level: Difficulty;
+  /** Chests that must be opened first. */
+  needs: number[];
+  /** Position on the learning path. */
+  order: number;
   teaser: string;
   tests: ChestTest[];
   python: ChestLang;
   javascript: ChestLang;
 }
 
-export const CHESTS = raw as Chest[];
+export const CHESTS = (raw as Chest[]).slice().sort((a, b) => a.order - b.order);
 
 export const chestById = (id: number) => CHESTS.find((c) => c.id === id);
-/** Chest N unlocks after N-1 quest levels are cleared in the same language (the first one is free). */
-export const chestNeeds = (c: Chest) => c.id - 1;
 
 export const TIER_LABEL: Record<ChestTier, string> = { wood: "Wooden", silver: "Silver", gold: "Golden", crystal: "Crystal" };
 
-/** Stars: 3 right = 3, 2 right = 2, otherwise the chest stays locked. */
-export const CHEST_PASS_SCORE = 2;
+/** You may miss one question: 3 of 3, 3 of 4 or 4 of 5 passes. A perfect quiz is 3 stars, a pass is 2. */
+export const chestPassScore = (questions: number) => Math.max(1, questions - 1);
+export const chestStarsFor = (correct: number, questions: number) => (correct >= questions ? 3 : correct >= chestPassScore(questions) ? 2 : 0);
 export const XP_PER_CHEST_STAR = 15;
 
 /** Builds the ChallengeContent the shared CodePlayground/grader understands. */

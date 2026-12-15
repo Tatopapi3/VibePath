@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ALL_LEVELS, DUEL_LEVELS, FORGE_LEVELS, SHOP_LEVELS, isLevelUnlocked, questChallenge, questsCleared, type DuelLevel, type GradedLevel, type Lang } from "@/lib/play/quest";
 import { duelStars, loadDuelEngine, toPyLiteral, type DuelResult } from "@/lib/play/duel";
+import { MONSTERS } from "@/components/play/sprites";
 import { canAutoGrade, detectEntry, gradableCases } from "@/lib/practice/grade";
 
 const simulate = loadDuelEngine();
@@ -55,7 +56,7 @@ async function playPy(level: DuelLevel, code: string): Promise<DuelResult> {
 
 describe("quest content", () => {
   it("has three realms with the expected number of levels", () => {
-    expect(DUEL_LEVELS).toHaveLength(7);
+    expect(DUEL_LEVELS).toHaveLength(20);
     expect(FORGE_LEVELS).toHaveLength(6);
     expect(SHOP_LEVELS).toHaveLength(6);
     expect(new Set(ALL_LEVELS.map((l) => l.id)).size).toBe(ALL_LEVELS.length);
@@ -107,9 +108,46 @@ describe("duel arena", () => {
     }
   });
 
-  it("picking the wrong target loses the pack fight", async () => {
-    const l = DUEL_LEVELS.find((x) => x.cfg.mode === "target")!;
-    expect((await simulate(l.cfg, () => 0, true)).outcome).not.toBe("win");
+  it("picking the first enemy loses every pack fight; a plain attack-only plan loses the plan fight", async () => {
+    for (const l of DUEL_LEVELS.filter((x) => x.cfg.mode === "target")) expect((await simulate(l.cfg, () => 0, true)).outcome, l.id).not.toBe("win");
+    for (const l of DUEL_LEVELS.filter((x) => x.cfg.mode === "plan")) expect((await simulate(l.cfg, () => Array(30).fill("attack"), true)).outcome, l.id).not.toBe("win");
+  });
+
+  it("every level has a story scene, a try-it experiment, an act and a biome", () => {
+    for (const l of DUEL_LEVELS) {
+      expect(l.dialogue?.length, l.id).toBeGreaterThanOrEqual(2);
+      for (const line of l.dialogue ?? []) expect(["kai", "sensei", ...Object.keys(MONSTERS)], `${l.id}: ${line.who}`).toContain(line.who);
+      expect(l.tryIt?.length, l.id).toBeGreaterThan(20);
+      expect([1, 2, 3], l.id).toContain(l.act);
+      expect(["snow", "forest", "cave"], l.id).toContain(l.cfg.biome);
+    }
+    expect(DUEL_LEVELS.map((l) => l.n)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+  });
+
+  it("new moves behave: block halves damage and charges energy, poison ticks, weak spots double, repeats get parried", async () => {
+    const base = { hero: { hp: 40, potions: 0 }, maxTurns: 6, mode: "action" as const };
+    const blocked = await simulate({ ...base, enemies: [{ name: "T", sprite: "slime", hp: 99, atk: 6 }] }, () => "block", true);
+    expect(blocked.steps.find((s) => s.kind === "enemy-hit")?.amount).toBe(3);
+    expect(blocked.steps.filter((s) => s.kind === "block")[1].hero.energy).toBe(2);
+    const poisoned = await simulate({ ...base, hero: { hp: 40, energy: 2 }, enemies: [{ name: "T", sprite: "slime", hp: 99, atk: 1, armor: "both" }] }, (_h: unknown, e: unknown) => ((e as { poisoned: number }).poisoned === 0 ? "poison" : "block"), true);
+    const ticks = poisoned.steps.filter((s) => s.kind === "poison-tick");
+    expect(ticks.length).toBeGreaterThanOrEqual(3);
+    expect(ticks[0].amount).toBe(5);
+    const weak = await simulate({ ...base, enemies: [{ name: "T", sprite: "bat", hp: 99, atk: 1, weak: "attack" }] }, () => "attack", true);
+    expect(weak.steps.find((s) => s.kind === "attack")?.amount).toBe(12);
+    const parry = await simulate({ ...base, parry: true, enemies: [{ name: "T", sprite: "slime", hp: 99, atk: 1 }] }, () => "attack", true);
+    expect(parry.steps.filter((s) => s.kind === "parry").length).toBeGreaterThan(0);
+  });
+
+  it("enemy waves appear one at a time and the plan mode runs a returned list", async () => {
+    const waves = await simulate({ mode: "action", hero: { hp: 99 }, maxTurns: 30, enemies: [{ name: "A", sprite: "slime", hp: 6, atk: 1 }, { name: "B", sprite: "bat", hp: 6, atk: 1 }] }, () => "attack", true);
+    expect(waves.outcome).toBe("win");
+    expect(waves.steps.some((s) => s.kind === "spawn" && s.text.startsWith("B"))).toBe(true);
+    expect(waves.steps.every((s) => s.enemies.length === 1)).toBe(true);
+    const plan = await simulate({ mode: "plan", hero: { hp: 99 }, maxTurns: 30, enemies: [{ name: "A", sprite: "slime", hp: 12, atk: 1 }] }, () => ["attack", "attack"], true);
+    expect(plan.outcome).toBe("win");
+    const bad = await simulate({ mode: "plan", hero: { hp: 99 }, maxTurns: 30, enemies: [{ name: "A", sprite: "slime", hp: 12, atk: 1 }] }, () => "attack", true);
+    expect(bad.outcome).toBe("error");
   });
 
   it("reports a friendly step for unknown moves and survives errors in student code", async () => {

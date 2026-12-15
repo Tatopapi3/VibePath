@@ -21,7 +21,8 @@
       "atk": 3
      }
     ],
-    "maxTurns": 10
+    "maxTurns": 10,
+    "biome": "snow"
    },
    "par": 3,
    "entry": {
@@ -43,7 +44,29 @@
    "hint": {
     "python": "Return the word \"attack\" (with the quotes).",
     "javascript": "Return the word \"attack\" (with the quotes)."
-   }
+   },
+   "act": 1,
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "Every ninja needs a brain, Kai. Today you write yours."
+    },
+    {
+     "who": "kai",
+     "text": "You mean I tell the game what to do each turn?"
+    },
+    {
+     "who": "sensei",
+     "text": "Exactly. Your function answers one question: what should Kai do right now? Return the move as a word."
+    }
+   ],
+   "tryIt": "Change \"attack\" to \"wait\" and press Fight. What does Kai do when he is told a move he does not know?",
+   "level": "beginner",
+   "needs": [
+    11,
+    1,
+    2
+   ]
   },
   {
    "id": "duel-2",
@@ -67,7 +90,8 @@
       "atk": 5
      }
     ],
-    "maxTurns": 14
+    "maxTurns": 14,
+    "biome": "snow"
    },
    "par": 9,
    "entry": {
@@ -89,7 +113,27 @@
    "hint": {
     "python": "Check hero[\"hp\"] <= 14 first.",
     "javascript": "Check hero.hp <= 14 first."
-   }
+   },
+   "act": 1,
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "A wolf bites harder than a slime. Keep an eye on Kai's health."
+    },
+    {
+     "who": "kai",
+     "text": "So I should heal before it is too late?"
+    },
+    {
+     "who": "sensei",
+     "text": "A good ninja decides with if and else."
+    }
+   ],
+   "tryIt": "Change the health number in your if (14) to 5, then to 25. Which one leaves Kai with more HP at the end? The battle log tells you.",
+   "level": "beginner",
+   "needs": [
+    4
+   ]
   },
   {
    "id": "duel-3",
@@ -113,7 +157,8 @@
       "period": 3
      }
     ],
-    "maxTurns": 14
+    "maxTurns": 14,
+    "biome": "snow"
    },
    "par": 8,
    "entry": {
@@ -135,7 +180,28 @@
    "hint": {
     "python": "enemy[\"charging\"] is already True or False.",
     "javascript": "enemy.charging is already true or false."
-   }
+   },
+   "act": 1,
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "The Ice Golem raises its fist before every third swing. Watch the log."
+    },
+    {
+     "who": "kai",
+     "text": "I can step aside, right?"
+    },
+    {
+     "who": "golem",
+     "text": "GRRRRR...",
+     "name": "Ice Golem"
+    }
+   ],
+   "tryIt": "Delete the dodge rule and run the fight. Which turn hurts the most in the battle log?",
+   "level": "beginner",
+   "needs": [
+    5
+   ]
   },
   {
    "id": "duel-4",
@@ -158,7 +224,8 @@
       "atk": 4
      }
     ],
-    "maxTurns": 7
+    "maxTurns": 7,
+    "biome": "snow"
    },
    "par": 6,
    "entry": {
@@ -180,7 +247,28 @@
    "hint": {
     "python": "Compare hero[\"energy\"] >= 2.",
     "javascript": "Compare hero.energy >= 2."
-   }
+   },
+   "act": 1,
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "Shurikens hit hard but cost energy. Spend wisely."
+    },
+    {
+     "who": "kai",
+     "text": "How do I know when I have enough?"
+    },
+    {
+     "who": "sensei",
+     "text": "Ask: hero energy. Compare it with the cost."
+    }
+   ],
+   "tryIt": "Change the energy check from 2 to 4. How often does Kai throw now? Count the shurikens in the log.",
+   "level": "beginner",
+   "needs": [
+    4,
+    14
+   ]
   },
   {
    "id": "duel-5",
@@ -204,7 +292,8 @@
       "atk": 6
      }
     ],
-    "maxTurns": 12
+    "maxTurns": 12,
+    "biome": "snow"
    },
    "par": 7,
    "entry": {
@@ -227,7 +316,24 @@
     "python": "Join two conditions with \"and\".",
     "javascript": "Join two conditions with &&."
    },
-   "hpStar": 0.4
+   "hpStar": 0.4,
+   "act": 1,
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "Only one potion in the bag. Healing with an empty bag wastes the whole turn."
+    },
+    {
+     "who": "kai",
+     "text": "So I need two conditions at once."
+    }
+   ],
+   "tryIt": "Remove the potion check and keep only the health check. Does the log show a wasted turn?",
+   "level": "beginner",
+   "needs": [
+    5,
+    6
+   ]
   },
   {
    "id": "duel-6",
@@ -262,7 +368,8 @@
       "atk": 3
      }
     ],
-    "maxTurns": 12
+    "maxTurns": 12,
+    "biome": "snow"
    },
    "par": 6,
    "entry": {
@@ -284,7 +391,28 @@
    "hint": {
     "python": "Start best = 0, then loop and compare each enemy's hp with enemies[best].",
     "javascript": "Start best = 0, then loop and compare each enemy's hp with enemies[best]."
-   }
+   },
+   "act": 1,
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "Three slimes at once! They all strike every turn."
+    },
+    {
+     "who": "kai",
+     "text": "Which one do I hit first?"
+    },
+    {
+     "who": "sensei",
+     "text": "Search the whole list, keep the best so far, return its position."
+    }
+   ],
+   "tryIt": "Flip the < in your loop to > and run it. Which enemy does Kai chase now?",
+   "level": "medium",
+   "needs": [
+    7,
+    8
+   ]
   },
   {
    "id": "duel-7",
@@ -309,7 +437,8 @@
       "period": 3
      }
     ],
-    "maxTurns": 16
+    "maxTurns": 16,
+    "biome": "snow"
    },
    "par": 14,
    "entry": {
@@ -331,7 +460,962 @@
    "hint": {
     "python": "Write four ifs in the order of the rules.",
     "javascript": "Write four ifs in the order of the rules."
-   }
+   },
+   "act": 1,
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "The Shadow Oni guards the dojo gate. Everything you learned, in the right order."
+    },
+    {
+     "who": "oni",
+     "text": "You dare enter my gate, little ninja?",
+     "name": "Shadow Oni"
+    },
+    {
+     "who": "kai",
+     "text": "Rule one: dodge the wind-up. I'm ready."
+    }
+   ],
+   "tryIt": "Swap the order of your first two rules. Does the fight still go the same way? Order matters.",
+   "level": "medium",
+   "needs": [
+    8
+   ]
+  },
+  {
+   "id": "duel-8",
+   "track": "duel",
+   "n": 8,
+   "act": 2,
+   "title": "Name Your Numbers",
+   "concept": "Variables & constants",
+   "story": "The Frozen Forest. Timber wolves hunt in these woods, and they do not tire.",
+   "goal": "Tune LOW_HP so Kai heals at the right moment, then win.",
+   "cfg": {
+    "mode": "action",
+    "biome": "forest",
+    "hero": {
+     "hp": 30,
+     "potions": 2
+    },
+    "enemies": [
+     {
+      "name": "Timber Wolf",
+      "sprite": "wolf",
+      "hp": 56,
+      "atk": 5
+     }
+    ],
+    "maxTurns": 16
+   },
+   "par": 7,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "A number with no name is a mystery. If `14` appears in three places, nobody knows what it means. Give it a **name** and store it in a **variable**. By convention, a value that never changes is written in CAPITALS:\n\n```python\nLOW_HP = 14\n```\n\nDefine it at the top of the file, outside any function, and every function can use it.\n\n---\n\nNow your rules read like sentences, and tuning one number changes it everywhere at once:\n\n```python\nLOW_HP = 14\n\ndef choose_action(hero, enemy):\n    if hero[\"hp\"] <= LOW_HP and hero[\"potions\"] > 0:\n        return \"heal\"\n    return \"attack\"\n```\n\nThe starter code never heals because `LOW_HP` is 0. Find a better number.",
+    "javascript": "A number with no name is a mystery. If `14` appears in three places, nobody knows what it means. Give it a **name** and store it in a **variable**. By convention, a value that never changes is written in CAPITALS and declared with `const`:\n\n```javascript\nconst LOW_HP = 14;\n```\n\nDefine it at the top of the file, outside any function, and every function can use it.\n\n---\n\nNow your rules read like sentences, and tuning one number changes it everywhere at once:\n\n```javascript\nconst LOW_HP = 14;\n\nfunction chooseAction(hero, enemy) {\n  if (hero.hp <= LOW_HP && hero.potions > 0) {\n    return \"heal\";\n  }\n  return \"attack\";\n}\n```\n\nThe starter code never heals because `LOW_HP` is 0. Find a better number."
+   },
+   "starter": {
+    "python": "LOW_HP = 0   # tune me: heal when hp is at or below this number\n\ndef choose_action(hero, enemy):\n    if hero[\"hp\"] <= LOW_HP and hero[\"potions\"] > 0:\n        return \"heal\"\n    if hero[\"energy\"] >= 2:\n        return \"shuriken\"\n    return \"attack\"",
+    "javascript": "const LOW_HP = 0; // tune me: heal when hp is at or below this number\n\nfunction chooseAction(hero, enemy) {\n  if (hero.hp <= LOW_HP && hero.potions > 0) {\n    return \"heal\";\n  }\n  if (hero.energy >= 2) {\n    return \"shuriken\";\n  }\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "LOW_HP = 14\n\ndef choose_action(hero, enemy):\n    if hero[\"hp\"] <= LOW_HP and hero[\"potions\"] > 0:\n        return \"heal\"\n    if hero[\"energy\"] >= 2:\n        return \"shuriken\"\n    return \"attack\"",
+    "javascript": "const LOW_HP = 14;\n\nfunction chooseAction(hero, enemy) {\n  if (hero.hp <= LOW_HP && hero.potions > 0) {\n    return \"heal\";\n  }\n  if (hero.energy >= 2) {\n    return \"shuriken\";\n  }\n  return \"attack\";\n}"
+   },
+   "hint": {
+    "python": "Try a number between 8 and 20.",
+    "javascript": "Try a number between 8 and 20."
+   },
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "The forest ahead is thick with wolves. No more guessing numbers."
+    },
+    {
+     "who": "kai",
+     "text": "How do I know when to heal?"
+    },
+    {
+     "who": "sensei",
+     "text": "Name the number, then tune it until the fight feels right."
+    }
+   ],
+   "tryIt": "Try LOW_HP = 5, then 14, then 25. Which one finishes the fight with the most HP left?",
+   "level": "medium",
+   "needs": [
+    3
+   ]
+  },
+  {
+   "id": "duel-9",
+   "track": "duel",
+   "n": 9,
+   "act": 2,
+   "title": "Block and Breathe",
+   "concept": "Choosing between moves",
+   "story": "The Dire Wolf never runs out of strength. But you can use its rhythm.",
+   "goal": "Throw shurikens when you can. Block to recharge when you can't.",
+   "cfg": {
+    "mode": "action",
+    "biome": "forest",
+    "hero": {
+     "hp": 30
+    },
+    "enemies": [
+     {
+      "name": "Dire Wolf",
+      "sprite": "wolf",
+      "hp": 56,
+      "atk": 5
+     }
+    ],
+    "maxTurns": 14
+   },
+   "par": 7,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "New move: **block**. Kai raises his guard, so the next hit does **half damage**, and he recharges **2 energy** instead of 1. A shuriken costs 2 energy, so blocking sets up the next throw.\n\n---\n\nGood programs spend a resource when they have it and recover it when they don't. That is an `if` with an `else`:\n\n```python\nif hero[\"energy\"] >= 2:\n    return \"shuriken\"\nelse:\n    return \"block\"\n```",
+    "javascript": "New move: **block**. Kai raises his guard, so the next hit does **half damage**, and he recharges **2 energy** instead of 1. A shuriken costs 2 energy, so blocking sets up the next throw.\n\n---\n\nGood programs spend a resource when they have it and recover it when they don't. That is an `if` with an `else`:\n\n```javascript\nif (hero.energy >= 2) {\n  return \"shuriken\";\n} else {\n  return \"block\";\n}\n```"
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    # Throw a shuriken when Kai has the energy.\n    # Otherwise block to recharge.\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  // Throw a shuriken when Kai has the energy.\n  // Otherwise block to recharge.\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    if hero[\"energy\"] >= 2:\n        return \"shuriken\"\n    else:\n        return \"block\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (hero.energy >= 2) {\n    return \"shuriken\";\n  } else {\n    return \"block\";\n  }\n}"
+   },
+   "hint": {
+    "python": "Block gives +2 energy, so you can throw a shuriken every other turn.",
+    "javascript": "Block gives +2 energy, so you can throw a shuriken every other turn."
+   },
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "Your sword alone will not beat the Dire Wolf. Use your guard."
+    },
+    {
+     "who": "kai",
+     "text": "Blocking is not attacking, though."
+    },
+    {
+     "who": "sensei",
+     "text": "A block is an investment: half the damage now, a shuriken next turn."
+    }
+   ],
+   "tryIt": "Replace \"block\" with \"attack\" in the else branch. Does Kai still win? Compare the HP left at the end.",
+   "hpStar": 0.3,
+   "level": "medium",
+   "needs": []
+  },
+  {
+   "id": "duel-10",
+   "track": "duel",
+   "n": 10,
+   "act": 2,
+   "title": "Poison Dart",
+   "concept": "Checking state with ==",
+   "story": "Toadstool Brutes wear spore armor. Blades glance off, but poison goes straight through.",
+   "goal": "Poison the Brute, but only when it is not already poisoned.",
+   "cfg": {
+    "mode": "action",
+    "biome": "forest",
+    "hero": {
+     "hp": 40,
+     "potions": 1
+    },
+    "enemies": [
+     {
+      "name": "Toadstool Brute",
+      "sprite": "mushroom",
+      "hp": 64,
+      "atk": 4,
+      "armor": "both"
+     }
+    ],
+    "maxTurns": 16
+   },
+   "par": 11,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "New move: **poison**. It costs 2 energy, then deals **5 damage every turn for 3 turns**, and it ignores armor. The Toadstool Brute halves slashes and shurikens, so poison is your best weapon here.\n\n---\n\nThe enemy tells you how many poison turns it has left in `enemy[\"poisoned\"]`. `0` means clean. Check state with `==` (\"is equal to\") so you never waste a dart:\n\n```python\nif enemy[\"poisoned\"] == 0 and hero[\"energy\"] >= 2:\n    return \"poison\"\n```\n\n`!=` means \"is not equal to\". `==` compares, a single `=` stores.",
+    "javascript": "New move: **poison**. It costs 2 energy, then deals **5 damage every turn for 3 turns**, and it ignores armor. The Toadstool Brute halves slashes and shurikens, so poison is your best weapon here.\n\n---\n\nThe enemy tells you how many poison turns it has left in `enemy.poisoned`. `0` means clean. Check state with `===` (\"is strictly equal to\") so you never waste a dart:\n\n```javascript\nif (enemy.poisoned === 0 && hero.energy >= 2) {\n  return \"poison\";\n}\n```\n\n`!==` means \"is not equal to\". `===` compares, a single `=` stores."
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    if hero[\"hp\"] <= 12 and hero[\"potions\"] > 0:\n        return \"heal\"\n    # Poison the enemy when it is NOT poisoned and Kai has 2+ energy\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (hero.hp <= 12 && hero.potions > 0) {\n    return \"heal\";\n  }\n  // Poison the enemy when it is NOT poisoned and Kai has 2+ energy\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    if hero[\"hp\"] <= 12 and hero[\"potions\"] > 0:\n        return \"heal\"\n    if enemy[\"poisoned\"] == 0 and hero[\"energy\"] >= 2:\n        return \"poison\"\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (hero.hp <= 12 && hero.potions > 0) {\n    return \"heal\";\n  }\n  if (enemy.poisoned === 0 && hero.energy >= 2) {\n    return \"poison\";\n  }\n  return \"attack\";\n}"
+   },
+   "hint": {
+    "python": "enemy[\"poisoned\"] == 0 means it is clean right now.",
+    "javascript": "enemy.poisoned === 0 means it is clean right now."
+   },
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "Spore armor turns blades aside. But poison does not care about armor."
+    },
+    {
+     "who": "kai",
+     "text": "I just keep throwing darts?"
+    },
+    {
+     "who": "sensei",
+     "text": "No. Ask the enemy whether it is already poisoned, then decide."
+    }
+   ],
+   "tryIt": "Remove the poisoned == 0 check so Kai poisons every time he can. What happens to the fight?",
+   "hpStar": 0.25,
+   "level": "medium",
+   "needs": []
+  },
+  {
+   "id": "duel-11",
+   "track": "duel",
+   "n": 11,
+   "act": 2,
+   "title": "Count the Turns",
+   "concept": "State that lasts",
+   "story": "The Old Treant hides its wind-up. Your eyes can't see it, but a counter can.",
+   "goal": "Count turns and dodge on every 4th one.",
+   "cfg": {
+    "mode": "action",
+    "biome": "forest",
+    "hero": {
+     "hp": 40,
+     "potions": 1
+    },
+    "enemies": [
+     {
+      "name": "Old Treant",
+      "sprite": "treant",
+      "hp": 60,
+      "atk": 4,
+      "period": 4,
+      "hideCharging": true
+     }
+    ],
+    "maxTurns": 18
+   },
+   "par": 7,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "The Treant never shows you `charging`. But watch the battle log: its big hit lands on **every 4th turn**. Your function runs fresh every turn, so a normal variable inside it forgets. A variable defined **outside** the function remembers.\n\n```python\nturn = 0\n\ndef choose_action(hero, enemy):\n    global turn\n    turn += 1\n```\n\nIn Python, `global turn` tells the function you mean the outside variable.\n\n---\n\n\"Every 4th\" is a job for the **remainder** operator. `turn % 4 == 0` is true on turns 4, 8, 12...\n\n```python\nif turn % 4 == 0:\n    return \"dodge\"\n```\n\nThis idea, a variable that survives between calls, is called **state**.",
+    "javascript": "The Treant never shows you `charging`. But watch the battle log: its big hit lands on **every 4th turn**. Your function runs fresh every turn, so a variable declared inside it forgets. A variable declared **outside** the function remembers.\n\n```javascript\nlet turn = 0;\n\nfunction chooseAction(hero, enemy) {\n  turn += 1;\n}\n```\n\nNote `let`, not `const`: a constant can't change.\n\n---\n\n\"Every 4th\" is a job for the **remainder** operator. `turn % 4 === 0` is true on turns 4, 8, 12...\n\n```javascript\nif (turn % 4 === 0) {\n  return \"dodge\";\n}\n```\n\nThis idea, a variable that survives between calls, is called **state**."
+   },
+   "starter": {
+    "python": "turn = 0\n\ndef choose_action(hero, enemy):\n    # Count the turns, then dodge on every 4th one.\n    return \"attack\"",
+    "javascript": "let turn = 0;\n\nfunction chooseAction(hero, enemy) {\n  // Count the turns, then dodge on every 4th one.\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "turn = 0\n\ndef choose_action(hero, enemy):\n    global turn\n    turn += 1\n    if turn % 4 == 0:\n        return \"dodge\"\n    if hero[\"energy\"] >= 2:\n        return \"shuriken\"\n    return \"attack\"",
+    "javascript": "let turn = 0;\n\nfunction chooseAction(hero, enemy) {\n  turn += 1;\n  if (turn % 4 === 0) {\n    return \"dodge\";\n  }\n  if (hero.energy >= 2) {\n    return \"shuriken\";\n  }\n  return \"attack\";\n}"
+   },
+   "hint": {
+    "python": "In Python write \"global turn\" before changing turn. Then check turn % 4 == 0.",
+    "javascript": "Add 1 to turn each call, then check turn % 4 === 0."
+   },
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "The Old Treant is clever. It hides its wind-up."
+    },
+    {
+     "who": "kai",
+     "text": "Then how do I know when to dodge?"
+    },
+    {
+     "who": "sensei",
+     "text": "A variable outside the function remembers for you. Count the turns."
+    }
+   ],
+   "tryIt": "Change 4 to 3 and watch which turns hurt. The pattern you read in the log is the rule you write in code.",
+   "level": "medium",
+   "needs": [
+    6
+   ]
+  },
+  {
+   "id": "duel-12",
+   "track": "duel",
+   "n": 12,
+   "act": 2,
+   "title": "Focus Fire",
+   "concept": "Loops with a best-so-far",
+   "story": "A wolf pack closes in. Each member bites differently. Who must fall first?",
+   "goal": "Return the position of the enemy that deals the MOST damage (atk).",
+   "cfg": {
+    "mode": "target",
+    "biome": "forest",
+    "hero": {
+     "hp": 34
+    },
+    "enemies": [
+     {
+      "name": "Pup",
+      "sprite": "wolf",
+      "hp": 16,
+      "atk": 2
+     },
+     {
+      "name": "Fang",
+      "sprite": "wolf",
+      "hp": 16,
+      "atk": 8
+     },
+     {
+      "name": "Slimeling",
+      "sprite": "slime",
+      "hp": 8,
+      "atk": 3
+     }
+    ],
+    "maxTurns": 14
+   },
+   "par": 5,
+   "entry": {
+    "python": "pick_target",
+    "javascript": "pickTarget"
+   },
+   "lesson": {
+    "python": "Last time you chased the **lowest hp**. Now each enemy also has `atk`: the damage it deals **every turn**. Stopping the biggest hitter first saves the most HP.\n\n---\n\nIt is the same \"best so far\" loop. Only two things change: the field you read and the comparison:\n\n```python\ndef pick_target(enemies):\n    best = 0\n    for i in range(len(enemies)):\n        if enemies[i][\"atk\"] > enemies[best][\"atk\"]:\n            best = i\n    return best\n```\n\nSearching for the **biggest** uses `>`. Searching for the smallest uses `<`.",
+    "javascript": "Last time you chased the **lowest hp**. Now each enemy also has `atk`: the damage it deals **every turn**. Stopping the biggest hitter first saves the most HP.\n\n---\n\nIt is the same \"best so far\" loop. Only two things change: the field you read and the comparison:\n\n```javascript\nfunction pickTarget(enemies) {\n  let best = 0;\n  for (let i = 0; i < enemies.length; i++) {\n    if (enemies[i].atk > enemies[best].atk) {\n      best = i;\n    }\n  }\n  return best;\n}\n```\n\nSearching for the **biggest** uses `>`. Searching for the smallest uses `<`."
+   },
+   "starter": {
+    "python": "def pick_target(enemies):\n    # Return the index of the enemy with the highest atk\n    return 0",
+    "javascript": "function pickTarget(enemies) {\n  // Return the index of the enemy with the highest atk\n  return 0;\n}"
+   },
+   "solution": {
+    "python": "def pick_target(enemies):\n    best = 0\n    for i in range(len(enemies)):\n        if enemies[i][\"atk\"] > enemies[best][\"atk\"]:\n            best = i\n    return best",
+    "javascript": "function pickTarget(enemies) {\n  let best = 0;\n  for (let i = 0; i < enemies.length; i++) {\n    if (enemies[i].atk > enemies[best].atk) {\n      best = i;\n    }\n  }\n  return best;\n}"
+   },
+   "hint": {
+    "python": "Start best = 0 and compare enemies[i][\"atk\"] with enemies[best][\"atk\"].",
+    "javascript": "Start best = 0 and compare enemies[i].atk with enemies[best].atk."
+   },
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "Not every pack member is equal. Kill the one that hurts most."
+    },
+    {
+     "who": "kai",
+     "text": "Even if it has more HP than the others?"
+    },
+    {
+     "who": "sensei",
+     "text": "Even then. The damage you stop is the damage you do not take."
+    }
+   ],
+   "tryIt": "Run it with hp instead of atk, like in the last pack fight. Does Kai still win? Why or why not?",
+   "hpStar": 0.35,
+   "level": "medium",
+   "needs": [
+    8
+   ]
+  },
+  {
+   "id": "duel-13",
+   "track": "duel",
+   "n": 13,
+   "act": 2,
+   "title": "Helper Functions",
+   "concept": "Functions calling functions",
+   "story": "A Frost Giant. Your rules are getting long, so it is time to give each idea its own name.",
+   "goal": "Finish the two helpers. choose_action already uses them.",
+   "cfg": {
+    "mode": "action",
+    "biome": "forest",
+    "hero": {
+     "hp": 36,
+     "potions": 2
+    },
+    "enemies": [
+     {
+      "name": "Frost Giant",
+      "sprite": "golem",
+      "hp": 72,
+      "atk": 6
+     }
+    ],
+    "maxTurns": 16
+   },
+   "par": 9,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "A long function is hard to read. Split it into small **helper functions**, each answering one question with `True` or `False`:\n\n```python\ndef should_heal(hero):\n    return hero[\"hp\"] <= 14 and hero[\"potions\"] > 0\n```\n\nA comparison already produces `True` or `False`, so you can return it directly.\n\n---\n\nNow the main function reads like English. It calls the helpers by name:\n\n```python\ndef choose_action(hero, enemy):\n    if should_heal(hero):\n        return \"heal\"\n    if can_throw(hero):\n        return \"shuriken\"\n    return \"attack\"\n```\n\nChange a rule in one helper and every place that uses it gets the update.",
+    "javascript": "A long function is hard to read. Split it into small **helper functions**, each answering one question with `true` or `false`:\n\n```javascript\nfunction shouldHeal(hero) {\n  return hero.hp <= 14 && hero.potions > 0;\n}\n```\n\nA comparison already produces `true` or `false`, so you can return it directly.\n\n---\n\nNow the main function reads like English. It calls the helpers by name:\n\n```javascript\nfunction chooseAction(hero, enemy) {\n  if (shouldHeal(hero)) {\n    return \"heal\";\n  }\n  if (canThrow(hero)) {\n    return \"shuriken\";\n  }\n  return \"attack\";\n}\n```\n\nChange a rule in one helper and every place that uses it gets the update."
+   },
+   "starter": {
+    "python": "def should_heal(hero):\n    # True when hp is 14 or less AND a potion is left\n    return False\n\ndef can_throw(hero):\n    # True when Kai has 2 or more energy\n    return False\n\ndef choose_action(hero, enemy):\n    if should_heal(hero):\n        return \"heal\"\n    if can_throw(hero):\n        return \"shuriken\"\n    return \"attack\"",
+    "javascript": "function shouldHeal(hero) {\n  // true when hp is 14 or less AND a potion is left\n  return false;\n}\n\nfunction canThrow(hero) {\n  // true when Kai has 2 or more energy\n  return false;\n}\n\nfunction chooseAction(hero, enemy) {\n  if (shouldHeal(hero)) {\n    return \"heal\";\n  }\n  if (canThrow(hero)) {\n    return \"shuriken\";\n  }\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def should_heal(hero):\n    return hero[\"hp\"] <= 14 and hero[\"potions\"] > 0\n\ndef can_throw(hero):\n    return hero[\"energy\"] >= 2\n\ndef choose_action(hero, enemy):\n    if should_heal(hero):\n        return \"heal\"\n    if can_throw(hero):\n        return \"shuriken\"\n    return \"attack\"",
+    "javascript": "function shouldHeal(hero) {\n  return hero.hp <= 14 && hero.potions > 0;\n}\n\nfunction canThrow(hero) {\n  return hero.energy >= 2;\n}\n\nfunction chooseAction(hero, enemy) {\n  if (shouldHeal(hero)) {\n    return \"heal\";\n  }\n  if (canThrow(hero)) {\n    return \"shuriken\";\n  }\n  return \"attack\";\n}"
+   },
+   "hint": {
+    "python": "Return the comparison directly: return hero[\"energy\"] >= 2",
+    "javascript": "Return the comparison directly: return hero.energy >= 2;"
+   },
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "A long function is hard to read. Give each idea its own name."
+    },
+    {
+     "who": "kai",
+     "text": "Like should_heal?"
+    },
+    {
+     "who": "sensei",
+     "text": "Exactly. A small question with a True or False answer."
+    }
+   ],
+   "tryIt": "Change the 14 inside should_heal only. Notice you edit one place, even though choose_action uses it.",
+   "level": "medium",
+   "needs": [
+    6
+   ]
+  },
+  {
+   "id": "duel-14",
+   "track": "duel",
+   "n": 14,
+   "act": 2,
+   "title": "Battle Plan",
+   "concept": "Lists and loops",
+   "story": "A Cave Troll fights by a fixed pattern. This time there is no reacting: you plan every move ahead.",
+   "goal": "Return a plan: dodge on every 3rd turn and attack on all the others.",
+   "cfg": {
+    "mode": "plan",
+    "biome": "forest",
+    "hero": {
+     "hp": 28
+    },
+    "enemies": [
+     {
+      "name": "Cave Troll",
+      "sprite": "golem",
+      "hp": 36,
+      "atk": 4,
+      "period": 3
+     }
+    ],
+    "maxTurns": 16
+   },
+   "par": 7,
+   "entry": {
+    "python": "battle_plan",
+    "javascript": "battlePlan"
+   },
+   "lesson": {
+    "python": "This time your function runs **once** and returns a whole **list** of moves, one for each turn:\n\n```python\nplan = [\"attack\", \"attack\", \"dodge\"]\n```\n\nYou can grow a list with `append`:\n\n```python\nplan = []\nplan.append(\"attack\")\n```\n\n---\n\nTyping 12 moves by hand is tedious. Let a **loop** build the plan. `range(1, 13)` counts 1 to 12, and `%` spots every 3rd turn:\n\n```python\ndef battle_plan():\n    plan = []\n    for turn in range(1, 13):\n        if turn % 3 == 0:\n            plan.append(\"dodge\")\n        else:\n            plan.append(\"attack\")\n    return plan\n```",
+    "javascript": "This time your function runs **once** and returns a whole **array** of moves, one for each turn:\n\n```javascript\nconst plan = [\"attack\", \"attack\", \"dodge\"];\n```\n\nYou can grow an array with `push`:\n\n```javascript\nconst plan = [];\nplan.push(\"attack\");\n```\n\n---\n\nTyping 12 moves by hand is tedious. Let a **loop** build the plan. The loop counts 1 to 12, and `%` spots every 3rd turn:\n\n```javascript\nfunction battlePlan() {\n  const plan = [];\n  for (let turn = 1; turn <= 12; turn++) {\n    if (turn % 3 === 0) {\n      plan.push(\"dodge\");\n    } else {\n      plan.push(\"attack\");\n    }\n  }\n  return plan;\n}\n```"
+   },
+   "starter": {
+    "python": "def battle_plan():\n    plan = []\n    # Build 12 moves: dodge on every 3rd turn, attack on the others\n    return plan",
+    "javascript": "function battlePlan() {\n  const plan = [];\n  // Build 12 moves: dodge on every 3rd turn, attack on the others\n  return plan;\n}"
+   },
+   "solution": {
+    "python": "def battle_plan():\n    plan = []\n    for turn in range(1, 13):\n        if turn % 3 == 0:\n            plan.append(\"dodge\")\n        else:\n            plan.append(\"attack\")\n    return plan",
+    "javascript": "function battlePlan() {\n  const plan = [];\n  for (let turn = 1; turn <= 12; turn++) {\n    if (turn % 3 === 0) {\n      plan.push(\"dodge\");\n    } else {\n      plan.push(\"attack\");\n    }\n  }\n  return plan;\n}"
+   },
+   "hint": {
+    "python": "Loop turn from 1 to 12 and add to the plan each time.",
+    "javascript": "Loop turn from 1 to 12 and push to the plan each time."
+   },
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "The troll's pattern never changes. So do not react. Plan."
+    },
+    {
+     "who": "kai",
+     "text": "Like writing a script before the fight?"
+    },
+    {
+     "who": "sensei",
+     "text": "A list of moves, built by a loop. That is a plan."
+    }
+   ],
+   "tryIt": "Make the plan shorter (change 13 to 4 in Python, or 12 to 3 in JavaScript). What does the log say when the plan runs out?",
+   "hpStar": 0.4,
+   "level": "medium",
+   "needs": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "duel-15",
+   "track": "duel",
+   "n": 15,
+   "act": 2,
+   "title": "Boss: Forest Warden",
+   "concept": "Everything together",
+   "story": "The Forest Warden guards the way to the caves. Bark armor, heavy swings, and a mountain of HP.",
+   "goal": "Dodge the wind-up, heal when low, poison, throw shurikens, attack the rest.",
+   "cfg": {
+    "mode": "action",
+    "biome": "forest",
+    "hero": {
+     "hp": 44,
+     "potions": 2
+    },
+    "enemies": [
+     {
+      "name": "Forest Warden",
+      "sprite": "treant",
+      "hp": 90,
+      "atk": 5,
+      "period": 4,
+      "armor": "both"
+     }
+    ],
+    "maxTurns": 24
+   },
+   "par": 15,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "The Warden halves both slashes and shurikens, so **poison** does the heavy lifting. Put the rules in priority order, most urgent first:\n\n1. Warden is charging: dodge.\n2. Kai is low and has a potion: heal.\n3. Warden is clean and Kai has energy: poison.\n4. Kai has energy: shuriken.\n5. Otherwise: attack.",
+    "javascript": "The Warden halves both slashes and shurikens, so **poison** does the heavy lifting. Put the rules in priority order, most urgent first:\n\n1. Warden is charging: dodge.\n2. Kai is low and has a potion: heal.\n3. Warden is clean and Kai has energy: poison.\n4. Kai has energy: shuriken.\n5. Otherwise: attack."
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    # 1. dodge when the Warden is charging\n    # 2. heal when hp <= 15 and a potion is left\n    # 3. poison when it is not poisoned and Kai has 2+ energy\n    # 4. shuriken when energy >= 2\n    # 5. otherwise attack\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  // 1. dodge when the Warden is charging\n  // 2. heal when hp <= 15 and a potion is left\n  // 3. poison when it is not poisoned and Kai has 2+ energy\n  // 4. shuriken when energy >= 2\n  // 5. otherwise attack\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    if enemy[\"charging\"]:\n        return \"dodge\"\n    if hero[\"hp\"] <= 15 and hero[\"potions\"] > 0:\n        return \"heal\"\n    if enemy[\"poisoned\"] == 0 and hero[\"energy\"] >= 2:\n        return \"poison\"\n    if hero[\"energy\"] >= 2:\n        return \"shuriken\"\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (enemy.charging) {\n    return \"dodge\";\n  }\n  if (hero.hp <= 15 && hero.potions > 0) {\n    return \"heal\";\n  }\n  if (enemy.poisoned === 0 && hero.energy >= 2) {\n    return \"poison\";\n  }\n  if (hero.energy >= 2) {\n    return \"shuriken\";\n  }\n  return \"attack\";\n}"
+   },
+   "hint": {
+    "python": "Five ifs, in the order of the list.",
+    "javascript": "Five ifs, in the order of the list."
+   },
+   "dialogue": [
+    {
+     "who": "treant",
+     "text": "Turn back, little ninja. These woods are mine.",
+     "name": "Forest Warden"
+    },
+    {
+     "who": "sensei",
+     "text": "Its bark armor halves blades. Poison ignores armor."
+    },
+    {
+     "who": "kai",
+     "text": "Rules in the right order. I've got this."
+    }
+   ],
+   "tryIt": "Move the poison rule below the shuriken rule. How does the fight change?",
+   "hpStar": 0.3,
+   "level": "medium",
+   "needs": []
+  },
+  {
+   "id": "duel-16",
+   "track": "duel",
+   "n": 16,
+   "act": 3,
+   "title": "Know Your Enemy",
+   "concept": "Dictionaries",
+   "story": "The Crystal Caves. Every creature here has a weak spot, and a smart ninja knows them all.",
+   "goal": "Fill in the BEST_MOVE table, then look up each enemy by name.",
+   "cfg": {
+    "mode": "action",
+    "biome": "cave",
+    "hero": {
+     "hp": 30,
+     "energy": 3
+    },
+    "enemies": [
+     {
+      "name": "Crystal Bat",
+      "sprite": "bat",
+      "hp": 20,
+      "atk": 4,
+      "weak": "shuriken"
+     },
+     {
+      "name": "Rock Golem",
+      "sprite": "golem",
+      "hp": 42,
+      "atk": 4,
+      "armor": "shuriken",
+      "weak": "attack"
+     },
+     {
+      "name": "Glow Slime",
+      "sprite": "slime",
+      "hp": 28,
+      "atk": 3,
+      "weak": "shuriken"
+     }
+    ],
+    "maxTurns": 20
+   },
+   "par": 6,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "Three enemies, three different answers. A **dictionary** stores pairs: a **key** you look up and the **value** you get back.\n\n```python\nBEST_MOVE = {\n    \"Crystal Bat\": \"shuriken\",\n    \"Rock Golem\": \"attack\",\n}\nBEST_MOVE[\"Rock Golem\"]            # \"attack\"\nBEST_MOVE.get(\"Mystery\", \"attack\") # \"attack\" (a default when the key is missing)\n```\n\n---\n\n**The bestiary.** Weak spots take **double** damage, armor takes **half**:\n\n- **Crystal Bat:** weak to shuriken.\n- **Rock Golem:** armored against shuriken, weak to slashes.\n- **Glow Slime:** weak to shuriken.\n\nA shuriken needs 2 energy, so fall back to `\"attack\"` when Kai has less.",
+    "javascript": "Three enemies, three different answers. An **object** stores pairs: a **key** you look up and the **value** you get back.\n\n```javascript\nconst BEST_MOVE = {\n  \"Crystal Bat\": \"shuriken\",\n  \"Rock Golem\": \"attack\",\n};\nBEST_MOVE[\"Rock Golem\"];        // \"attack\"\nBEST_MOVE[\"Mystery\"] || \"attack\"; // \"attack\" (a default when the key is missing)\n```\n\n---\n\n**The bestiary.** Weak spots take **double** damage, armor takes **half**:\n\n- **Crystal Bat:** weak to shuriken.\n- **Rock Golem:** armored against shuriken, weak to slashes.\n- **Glow Slime:** weak to shuriken.\n\nA shuriken needs 2 energy, so fall back to `\"attack\"` when Kai has less."
+   },
+   "starter": {
+    "python": "BEST_MOVE = {\n    # \"Enemy Name\": \"move\",\n}\n\ndef choose_action(hero, enemy):\n    move = BEST_MOVE.get(enemy[\"name\"], \"attack\")\n    # A shuriken needs 2 energy: attack instead when Kai has less.\n    return move",
+    "javascript": "const BEST_MOVE = {\n  // \"Enemy Name\": \"move\",\n};\n\nfunction chooseAction(hero, enemy) {\n  const move = BEST_MOVE[enemy.name] || \"attack\";\n  // A shuriken needs 2 energy: attack instead when Kai has less.\n  return move;\n}"
+   },
+   "solution": {
+    "python": "BEST_MOVE = {\n    \"Crystal Bat\": \"shuriken\",\n    \"Rock Golem\": \"attack\",\n    \"Glow Slime\": \"shuriken\",\n}\n\ndef choose_action(hero, enemy):\n    move = BEST_MOVE.get(enemy[\"name\"], \"attack\")\n    if move == \"shuriken\" and hero[\"energy\"] < 2:\n        return \"attack\"\n    return move",
+    "javascript": "const BEST_MOVE = {\n  \"Crystal Bat\": \"shuriken\",\n  \"Rock Golem\": \"attack\",\n  \"Glow Slime\": \"shuriken\",\n};\n\nfunction chooseAction(hero, enemy) {\n  const move = BEST_MOVE[enemy.name] || \"attack\";\n  if (move === \"shuriken\" && hero.energy < 2) {\n    return \"attack\";\n  }\n  return move;\n}"
+   },
+   "hint": {
+    "python": "Bat: shuriken. Golem: attack. Slime: shuriken. Then check the energy.",
+    "javascript": "Bat: shuriken. Golem: attack. Slime: shuriken. Then check the energy."
+   },
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "The Crystal Caves. Creatures here have weak spots."
+    },
+    {
+     "who": "kai",
+     "text": "How do I remember them all?"
+    },
+    {
+     "who": "sensei",
+     "text": "You don't. You write them in a dictionary: a lookup table from name to answer."
+    }
+   ],
+   "tryIt": "Change the Rock Golem entry to \"shuriken\". Look for \"(armored)\" in the battle log.",
+   "hpStar": 0.5,
+   "level": "hard",
+   "needs": [
+    9
+   ]
+  },
+  {
+   "id": "duel-17",
+   "track": "duel",
+   "n": 17,
+   "act": 3,
+   "title": "Remember Me",
+   "concept": "Remembering the last move",
+   "story": "The Mirror Wraith copies every trick it sees twice. Repeat a move and it simply parries.",
+   "goal": "Never repeat last turn's move.",
+   "cfg": {
+    "mode": "action",
+    "biome": "cave",
+    "hero": {
+     "hp": 40,
+     "potions": 1
+    },
+    "enemies": [
+     {
+      "name": "Mirror Wraith",
+      "sprite": "crystal",
+      "hp": 60,
+      "atk": 4
+     }
+    ],
+    "maxTurns": 20,
+    "parry": true
+   },
+   "par": 8,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "Look closely at the log: when Kai attacks twice in a row, the Wraith **parries** the second one, and nothing lands. To avoid repeating a move, your code has to **remember** the last one. That means state again:\n\n```python\nlast = \"\"\n\ndef choose_action(hero, enemy):\n    global last\n    move = \"attack\"\n    last = move      # remember for next turn\n    return move\n```\n\n---\n\nPick a move that is different from `last`, in order of preference: shuriken (if Kai has the energy), then attack, then block as a safe filler:\n\n```python\nif last != \"shuriken\" and hero[\"energy\"] >= 2:\n    move = \"shuriken\"\nelif last != \"attack\":\n    move = \"attack\"\nelse:\n    move = \"block\"\n```\n\nBlocking is never parried, so it is a useful filler.",
+    "javascript": "Look closely at the log: when Kai attacks twice in a row, the Wraith **parries** the second one, and nothing lands. To avoid repeating a move, your code has to **remember** the last one. That means state again:\n\n```javascript\nlet last = \"\";\n\nfunction chooseAction(hero, enemy) {\n  const move = \"attack\";\n  last = move;      // remember for next turn\n  return move;\n}\n```\n\n---\n\nPick a move that is different from `last`, in order of preference: shuriken (if Kai has the energy), then attack, then block as a safe filler:\n\n```javascript\nif (last !== \"shuriken\" && hero.energy >= 2) {\n  move = \"shuriken\";\n} else if (last !== \"attack\") {\n  move = \"attack\";\n} else {\n  move = \"block\";\n}\n```\n\nBlocking is never parried, so it is a useful filler."
+   },
+   "starter": {
+    "python": "last = \"\"\n\ndef choose_action(hero, enemy):\n    global last\n    # Never repeat last turn's move.\n    # Prefer shuriken (if Kai has energy), then attack, then block.\n    move = \"attack\"\n    last = move\n    return move",
+    "javascript": "let last = \"\";\n\nfunction chooseAction(hero, enemy) {\n  // Never repeat last turn's move.\n  // Prefer shuriken (if Kai has energy), then attack, then block.\n  const move = \"attack\";\n  last = move;\n  return move;\n}"
+   },
+   "solution": {
+    "python": "last = \"\"\n\ndef choose_action(hero, enemy):\n    global last\n    if last != \"shuriken\" and hero[\"energy\"] >= 2:\n        move = \"shuriken\"\n    elif last != \"attack\":\n        move = \"attack\"\n    else:\n        move = \"block\"\n    last = move\n    return move",
+    "javascript": "let last = \"\";\n\nfunction chooseAction(hero, enemy) {\n  let move;\n  if (last !== \"shuriken\" && hero.energy >= 2) {\n    move = \"shuriken\";\n  } else if (last !== \"attack\") {\n    move = \"attack\";\n  } else {\n    move = \"block\";\n  }\n  last = move;\n  return move;\n}"
+   },
+   "hint": {
+    "python": "Compare last with each move before you choose it. Do not forget to update last.",
+    "javascript": "Compare last with each move before you choose it. Do not forget to update last."
+   },
+   "dialogue": [
+    {
+     "who": "crystal",
+     "text": "I copy every trick I see... twice.",
+     "name": "Mirror Wraith"
+    },
+    {
+     "who": "sensei",
+     "text": "Repeat a move and it will parry. Never use the same move two turns in a row."
+    },
+    {
+     "who": "kai",
+     "text": "So I need to remember what I did last turn."
+    }
+   ],
+   "tryIt": "Delete the line that updates last and read the battle log. What does the Wraith do now?",
+   "hpStar": 0.3,
+   "level": "hard",
+   "needs": [
+    6
+   ]
+  },
+  {
+   "id": "duel-18",
+   "track": "duel",
+   "n": 18,
+   "act": 3,
+   "title": "Kai the Class",
+   "concept": "Classes and objects",
+   "story": "A Crystal Golem fights in a pattern you can't see. Time to give Kai a real memory.",
+   "goal": "Finish the Brain class: count turns, dodge on every 3rd, heal when low, shuriken, then attack.",
+   "cfg": {
+    "mode": "action",
+    "biome": "cave",
+    "hero": {
+     "hp": 40,
+     "potions": 2
+    },
+    "enemies": [
+     {
+      "name": "Crystal Golem",
+      "sprite": "crystal",
+      "hp": 56,
+      "atk": 4,
+      "period": 3,
+      "hideCharging": true
+     }
+    ],
+    "maxTurns": 20
+   },
+   "par": 7,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "A **class** bundles **data** and the **functions** that use it into one thing. `Brain` will hold the turn counter and a method that decides:\n\n```python\nclass Brain:\n    def __init__(self):\n        self.turn = 0          # data this brain remembers\n\n    def choose(self, hero, enemy):\n        self.turn += 1         # a method that uses and updates it\n        return \"attack\"\n```\n\n`__init__` runs when you create one. `self` means \"this particular brain\".\n\n---\n\nCreate **one** brain outside the function, then let `choose_action` hand over the decision:\n\n```python\nbrain = Brain()\n\ndef choose_action(hero, enemy):\n    return brain.choose(hero, enemy)\n```\n\nThis is how real game characters are built: one object per character, each with its own memory.",
+    "javascript": "A **class** bundles **data** and the **functions** that use it into one thing. `Brain` will hold the turn counter and a method that decides:\n\n```javascript\nclass Brain {\n  constructor() {\n    this.turn = 0;           // data this brain remembers\n  }\n\n  choose(hero, enemy) {\n    this.turn += 1;          // a method that uses and updates it\n    return \"attack\";\n  }\n}\n```\n\n`constructor` runs when you create one. `this` means \"this particular brain\".\n\n---\n\nCreate **one** brain outside the function, then let `chooseAction` hand over the decision:\n\n```javascript\nconst brain = new Brain();\n\nfunction chooseAction(hero, enemy) {\n  return brain.choose(hero, enemy);\n}\n```\n\nThis is how real game characters are built: one object per character, each with its own memory."
+   },
+   "starter": {
+    "python": "class Brain:\n    def __init__(self):\n        self.turn = 0\n\n    def choose(self, hero, enemy):\n        self.turn += 1\n        # dodge on every 3rd turn\n        # heal when hp <= 15 and a potion is left\n        # shuriken when energy >= 2\n        # otherwise attack\n        return \"attack\"\n\nbrain = Brain()\n\ndef choose_action(hero, enemy):\n    return brain.choose(hero, enemy)",
+    "javascript": "class Brain {\n  constructor() {\n    this.turn = 0;\n  }\n\n  choose(hero, enemy) {\n    this.turn += 1;\n    // dodge on every 3rd turn\n    // heal when hp <= 15 and a potion is left\n    // shuriken when energy >= 2\n    // otherwise attack\n    return \"attack\";\n  }\n}\n\nconst brain = new Brain();\n\nfunction chooseAction(hero, enemy) {\n  return brain.choose(hero, enemy);\n}"
+   },
+   "solution": {
+    "python": "class Brain:\n    def __init__(self):\n        self.turn = 0\n\n    def choose(self, hero, enemy):\n        self.turn += 1\n        if self.turn % 3 == 0:\n            return \"dodge\"\n        if hero[\"hp\"] <= 15 and hero[\"potions\"] > 0:\n            return \"heal\"\n        if hero[\"energy\"] >= 2:\n            return \"shuriken\"\n        return \"attack\"\n\nbrain = Brain()\n\ndef choose_action(hero, enemy):\n    return brain.choose(hero, enemy)",
+    "javascript": "class Brain {\n  constructor() {\n    this.turn = 0;\n  }\n\n  choose(hero, enemy) {\n    this.turn += 1;\n    if (this.turn % 3 === 0) {\n      return \"dodge\";\n    }\n    if (hero.hp <= 15 && hero.potions > 0) {\n      return \"heal\";\n    }\n    if (hero.energy >= 2) {\n      return \"shuriken\";\n    }\n    return \"attack\";\n  }\n}\n\nconst brain = new Brain();\n\nfunction chooseAction(hero, enemy) {\n  return brain.choose(hero, enemy);\n}"
+   },
+   "hint": {
+    "python": "Write the rules inside choose, and use self.turn for the counter.",
+    "javascript": "Write the rules inside choose, and use this.turn for the counter."
+   },
+   "dialogue": [
+    {
+     "who": "golem",
+     "text": "Your ninja forgets everything between turns. Mine does not.",
+     "name": "Crystal Golem"
+    },
+    {
+     "who": "sensei",
+     "text": "Then give Kai a memory he cannot lose."
+    },
+    {
+     "who": "kai",
+     "text": "A class that holds my state and my rules together."
+    }
+   ],
+   "tryIt": "Add a second fact to the Brain: remember Kai's last move in self.last (this.last in JavaScript). Objects can hold as many facts as you need.",
+   "level": "hard",
+   "needs": [
+    17
+   ]
+  },
+  {
+   "id": "duel-19",
+   "track": "duel",
+   "n": 19,
+   "act": 3,
+   "title": "The Gauntlet",
+   "concept": "Combining dictionaries and rules",
+   "story": "Three creatures in a row, no rest between fights. Use everything you know.",
+   "goal": "Dodge the golem's wind-ups, heal when low, and use the best move for each enemy.",
+   "cfg": {
+    "mode": "action",
+    "biome": "cave",
+    "hero": {
+     "hp": 44,
+     "potions": 2,
+     "energy": 2
+    },
+    "enemies": [
+     {
+      "name": "Crystal Bat",
+      "sprite": "bat",
+      "hp": 20,
+      "atk": 4,
+      "weak": "shuriken"
+     },
+     {
+      "name": "Rock Golem",
+      "sprite": "golem",
+      "hp": 42,
+      "atk": 4,
+      "armor": "shuriken",
+      "weak": "attack",
+      "period": 3
+     },
+     {
+      "name": "Glow Slime",
+      "sprite": "slime",
+      "hp": 24,
+      "atk": 5,
+      "weak": "shuriken"
+     }
+    ],
+    "maxTurns": 24
+   },
+   "par": 7,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "You now have every tool. A gauntlet is just a fight where the enemy **changes**, so a function that reads `enemy[\"name\"]` still works for all three. The table is ready for you:\n\n```python\nBEST_MOVE = {\n    \"Crystal Bat\": \"shuriken\",\n    \"Rock Golem\": \"attack\",\n    \"Glow Slime\": \"shuriken\",\n}\n```\n\n---\n\nOrder the rules by urgency:\n\n1. The enemy is charging: dodge.\n2. Kai is low and has a potion: heal.\n3. Otherwise use the table. If the table says \"shuriken\" but Kai has less than 2 energy, attack.",
+    "javascript": "You now have every tool. A gauntlet is just a fight where the enemy **changes**, so a function that reads `enemy.name` still works for all three. The table is ready for you:\n\n```javascript\nconst BEST_MOVE = {\n  \"Crystal Bat\": \"shuriken\",\n  \"Rock Golem\": \"attack\",\n  \"Glow Slime\": \"shuriken\",\n};\n```\n\n---\n\nOrder the rules by urgency:\n\n1. The enemy is charging: dodge.\n2. Kai is low and has a potion: heal.\n3. Otherwise use the table. If the table says \"shuriken\" but Kai has less than 2 energy, attack."
+   },
+   "starter": {
+    "python": "BEST_MOVE = {\n    \"Crystal Bat\": \"shuriken\",\n    \"Rock Golem\": \"attack\",\n    \"Glow Slime\": \"shuriken\",\n}\n\ndef choose_action(hero, enemy):\n    # 1. dodge when charging\n    # 2. heal when hp <= 15 and potions are left\n    # 3. use BEST_MOVE for this enemy (attack when a shuriken has no energy)\n    return \"attack\"",
+    "javascript": "const BEST_MOVE = {\n  \"Crystal Bat\": \"shuriken\",\n  \"Rock Golem\": \"attack\",\n  \"Glow Slime\": \"shuriken\",\n};\n\nfunction chooseAction(hero, enemy) {\n  // 1. dodge when charging\n  // 2. heal when hp <= 15 and potions are left\n  // 3. use BEST_MOVE for this enemy (attack when a shuriken has no energy)\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "BEST_MOVE = {\n    \"Crystal Bat\": \"shuriken\",\n    \"Rock Golem\": \"attack\",\n    \"Glow Slime\": \"shuriken\",\n}\n\ndef choose_action(hero, enemy):\n    if enemy[\"charging\"]:\n        return \"dodge\"\n    if hero[\"hp\"] <= 15 and hero[\"potions\"] > 0:\n        return \"heal\"\n    move = BEST_MOVE.get(enemy[\"name\"], \"attack\")\n    if move == \"shuriken\" and hero[\"energy\"] < 2:\n        return \"attack\"\n    return move",
+    "javascript": "const BEST_MOVE = {\n  \"Crystal Bat\": \"shuriken\",\n  \"Rock Golem\": \"attack\",\n  \"Glow Slime\": \"shuriken\",\n};\n\nfunction chooseAction(hero, enemy) {\n  if (enemy.charging) {\n    return \"dodge\";\n  }\n  if (hero.hp <= 15 && hero.potions > 0) {\n    return \"heal\";\n  }\n  const move = BEST_MOVE[enemy.name] || \"attack\";\n  if (move === \"shuriken\" && hero.energy < 2) {\n    return \"attack\";\n  }\n  return move;\n}"
+   },
+   "hint": {
+    "python": "Dodge first, heal second, then look up the move.",
+    "javascript": "Dodge first, heal second, then look up the move."
+   },
+   "dialogue": [
+    {
+     "who": "sensei",
+     "text": "Three in a row. No rest between fights."
+    },
+    {
+     "who": "kai",
+     "text": "And a different weak spot every time."
+    },
+    {
+     "who": "sensei",
+     "text": "Your dictionary remembers them. Your ifs keep you alive."
+    }
+   ],
+   "tryIt": "Take the dodge rule out. Which enemy punishes it?",
+   "level": "hard",
+   "needs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "duel-20",
+   "track": "duel",
+   "n": 20,
+   "act": 3,
+   "title": "Final Boss: Crystal Dragon",
+   "concept": "Everything together",
+   "story": "The Crystal Dragon sleeps at the heart of the caves. Its scales shrug off blades. Shurikens are its weakness.",
+   "goal": "Win with everything you know.",
+   "cfg": {
+    "mode": "action",
+    "biome": "cave",
+    "hero": {
+     "hp": 50,
+     "potions": 3,
+     "energy": 2
+    },
+    "enemies": [
+     {
+      "name": "Crystal Dragon",
+      "sprite": "dragon",
+      "hp": 120,
+      "atk": 5,
+      "period": 4,
+      "armor": "attack",
+      "weak": "shuriken"
+     }
+    ],
+    "maxTurns": 28
+   },
+   "par": 9,
+   "entry": {
+    "python": "choose_action",
+    "javascript": "chooseAction"
+   },
+   "lesson": {
+    "python": "The Dragon takes **half** from slashes but **double** from shurikens, so Kai's best loop is: block to charge up (+2 energy), then throw a shuriken, again and again. Wrap it with the rules you already trust:\n\n1. The Dragon is charging: dodge.\n2. Kai is low and has a potion: heal.\n3. Kai has energy: shuriken.\n4. Otherwise: block to recharge.",
+    "javascript": "The Dragon takes **half** from slashes but **double** from shurikens, so Kai's best loop is: block to charge up (+2 energy), then throw a shuriken, again and again. Wrap it with the rules you already trust:\n\n1. The Dragon is charging: dodge.\n2. Kai is low and has a potion: heal.\n3. Kai has energy: shuriken.\n4. Otherwise: block to recharge."
+   },
+   "starter": {
+    "python": "def choose_action(hero, enemy):\n    # 1. dodge when charging\n    # 2. heal when hp <= 16 and a potion is left\n    # 3. shuriken when energy >= 2\n    # 4. otherwise block\n    return \"attack\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  // 1. dodge when charging\n  // 2. heal when hp <= 16 and a potion is left\n  // 3. shuriken when energy >= 2\n  // 4. otherwise block\n  return \"attack\";\n}"
+   },
+   "solution": {
+    "python": "def choose_action(hero, enemy):\n    if enemy[\"charging\"]:\n        return \"dodge\"\n    if hero[\"hp\"] <= 16 and hero[\"potions\"] > 0:\n        return \"heal\"\n    if hero[\"energy\"] >= 2:\n        return \"shuriken\"\n    return \"block\"",
+    "javascript": "function chooseAction(hero, enemy) {\n  if (enemy.charging) {\n    return \"dodge\";\n  }\n  if (hero.hp <= 16 && hero.potions > 0) {\n    return \"heal\";\n  }\n  if (hero.energy >= 2) {\n    return \"shuriken\";\n  }\n  return \"block\";\n}"
+   },
+   "hint": {
+    "python": "Four ifs in order. The last move should be block.",
+    "javascript": "Four ifs in order. The last move should be block."
+   },
+   "dialogue": [
+    {
+     "who": "dragon",
+     "text": "None have passed my caves. None ever will.",
+     "name": "Crystal Dragon"
+    },
+    {
+     "who": "sensei",
+     "text": "You are not the ninja who entered the snow, Kai. You write the rules now."
+    },
+    {
+     "who": "kai",
+     "text": "Then let's write the last one."
+    }
+   ],
+   "tryIt": "Swap block for attack in the final rule. How much slower does the fight get?",
+   "level": "hard",
+   "needs": [
+    10
+   ]
   }
  ],
  "forge": [
@@ -410,6 +1494,10 @@
    "hint": [
     "Compare kind == \"gem\" first, then \"ruby\".",
     "Return 0 at the end for everything else."
+   ],
+   "level": "medium",
+   "needs": [
+    4
    ]
   },
   {
@@ -498,6 +1586,10 @@
    "hint": [
     "abs(a - b) is the distance between a and b.",
     "Combine the two checks with and."
+   ],
+   "level": "medium",
+   "needs": [
+    5
    ]
   },
   {
@@ -586,6 +1678,10 @@
    "hint": [
     "Use // (or Math.floor) to count whole 50s.",
     "min(..., 8) puts a cap on the speed."
+   ],
+   "level": "medium",
+   "needs": [
+    3
    ]
   },
   {
@@ -663,6 +1759,10 @@
    "hint": [
     "Only when kind == \"bomb\" do you subtract 1.",
     "max(lives - 1, 0) keeps it from going negative."
+   ],
+   "level": "hard",
+   "needs": [
+    6
    ]
   },
   {
@@ -762,6 +1862,10 @@
    "hint": [
     "tick % 7 == 0 means tick is a multiple of 7.",
     "Check the bomb rule before the ruby rule."
+   ],
+   "level": "hard",
+   "needs": [
+    3
    ]
   },
   {
@@ -849,6 +1953,10 @@
    },
    "hint": [
     "Multiply the tick by 5, then take % 6."
+   ],
+   "level": "hard",
+   "needs": [
+    6
    ]
   }
  ],
@@ -928,6 +2036,11 @@
    "hint": [
     "bill * (100 + tip_percent) / 100 adds the tip.",
     "Wrap it in round()."
+   ],
+   "level": "beginner",
+   "needs": [
+    3,
+    12
    ]
   },
   {
@@ -994,6 +2107,11 @@
    "hint": [
     "Use .strip() and .lower() together.",
     "Chain them: raw.strip().lower()"
+   ],
+   "level": "beginner",
+   "needs": [
+    2,
+    13
    ]
   },
   {
@@ -1071,6 +2189,10 @@
    "hint": [
     "Find the \"@\" position first, then look only after it.",
     "find() gives -1 when there is no @."
+   ],
+   "level": "medium",
+   "needs": [
+    5
    ]
   },
   {
@@ -1137,6 +2259,10 @@
    "hint": [
     "Loop once to add everything up.",
     "max(expenses) gives the biggest."
+   ],
+   "level": "medium",
+   "needs": [
+    8
    ]
   },
   {
@@ -1214,6 +2340,10 @@
    "hint": [
     "Loop through items, check `item not in result`.",
     "Append only the new ones."
+   ],
+   "level": "medium",
+   "needs": [
+    7
    ]
   },
   {
@@ -1280,6 +2410,11 @@
    "hint": [
     "Loop over stock.items() to get name and qty.",
     "Append the name when qty < limit."
+   ],
+   "level": "hard",
+   "needs": [
+    9,
+    15
    ]
   }
  ]

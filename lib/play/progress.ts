@@ -13,9 +13,11 @@ export interface PlayProgress {
   labDone: string[];
   /** "python:3" -> 2..3 stars once a treasure chest is opened (lesson, code and quiz done). */
   chests: Record<string, number>;
+  /** "Already coding?" - ignores the lesson-chest prerequisites. */
+  skipBasics: boolean;
 }
 
-const EMPTY: PlayProgress = { stars: {}, xp: 0, streak: 0, lastDay: "", labDone: [], chests: {} };
+const EMPTY: PlayProgress = { stars: {}, xp: 0, streak: 0, lastDay: "", labDone: [], chests: {}, skipBasics: false };
 
 const today = () => new Date().toISOString().slice(0, 10);
 const yesterday = () => new Date(Date.now() - 86400000).toISOString().slice(0, 10);
@@ -90,5 +92,12 @@ export function usePlayProgress() {
     [save]
   );
 
-  return { progress, ready, complete, completeChest, markLab };
+  const setSkipBasics = useCallback(
+    (skip: boolean) => {
+      save({ ...read(), skipBasics: skip });
+    },
+    [save]
+  );
+
+  return { progress, ready, complete, completeChest, markLab, setSkipBasics };
 }
