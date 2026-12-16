@@ -31,6 +31,19 @@ const STEPS = [
 ];
 
 // A looping demo of the real game board on the landing page.
+const LAB_SHOWCASE = [
+  { emoji: "⭐", name: "Star Catcher" }, { emoji: "🐍", name: "Snake" }, { emoji: "🥷", name: "Flappy Ninja" }, { emoji: "🏓", name: "Pong" },
+  { emoji: "🧱", name: "Breakout" }, { emoji: "💎", name: "Gem Jumper" }, { emoji: "🛸", name: "Slime Blaster" }, { emoji: "🧪", name: "Sandbox" },
+];
+const LAB_CODE = `def update():
+    global x
+    if key_down("right"):
+        x += speed        # @slider 1 10
+
+def draw():
+    sprite("ninja", x, 140)
+    text("Score", 10, 8)`;
+
 const DEMO_LEVEL = DUEL_LEVELS[2];
 const DEMO_CODE = `def choose_action(hero, enemy):
     if enemy["charging"]:
@@ -157,12 +170,13 @@ export default function Home() {
           <div className="text-[10px] font-bold uppercase tracking-widest text-emerald-500 mb-2">Code Quest</div>
           <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">Write real code. Watch your ninja fight with it.</h2>
           <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
-            Three realms, one story. In the Duel Arena you write the decision function Kai fights with. In the Game Forge you build a playable game one rule at a time. In the Workshop you write functions that solve real-world problems. Stuck? Ask the built-in Claude tutor for a hint.
+            Three realms, one story. In the Duel Arena, a 20-level adventure in three acts, you write the code Kai fights with, from your first if/else to loops, state, dictionaries and classes. In the Game Forge you build a playable game one rule at a time, now with combo streaks and a high-score table. In the Workshop you write functions that solve real-world problems. Every level has a story, a stepped lesson and a Try-it, and the AI tutor is one click away.
           </p>
           <ul className="mt-5 space-y-2 text-sm text-gray-700 dark:text-gray-300">
-            <li>⚔️ Duel Arena: if/else, booleans and loops decide who wins the fight</li>
-            <li>🛠️ Game Forge: your own functions run a live, playable game</li>
-            <li>🧰 Workshop + 🎁 treasure chests: real tasks, lessons and quizzes in Python or JavaScript</li>
+            <li>⚔️ Duel Arena: 20 levels, three acts, new moves and enemy tricks as you climb</li>
+            <li>🛠️ Game Forge: your own functions run a live game (scoring, lives, combos, high scores)</li>
+            <li>🧰 Workshop: real tasks like tips, forms and inventory, in Python or JavaScript</li>
+            <li>🎁 19 lesson chests on a 🌱 beginner → 🔥 medium → 💀 hard path, so every level starts with something you have already learned</li>
           </ul>
           <Link href="/play" className="inline-block mt-6 px-6 py-3 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/25 hover:brightness-110 transition">Start the adventure →</Link>
         </div>
@@ -172,6 +186,39 @@ export default function Home() {
             <DuelBoard cfg={DEMO_LEVEL.cfg} result={demo} runId={runId} onFinished={() => {}} />
             <pre className="mt-3 text-[11px] leading-relaxed font-mono text-emerald-200 bg-black/40 rounded-xl p-3 overflow-x-auto">{DEMO_CODE}</pre>
           </div>
+        </div>
+      </section>
+
+      {/* Game Lab showcase */}
+      <section className="relative z-10 w-full max-w-5xl mx-auto px-4 mt-20 grid md:grid-cols-2 gap-8 items-center" aria-label="Game Lab">
+        <div className="order-2 md:order-1 relative">
+          <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-violet-500/25 via-fuchsia-500/15 to-sky-500/25 blur-2xl" aria-hidden />
+          <div className="relative rounded-3xl bg-gray-950 border border-white/10 p-4 shadow-2xl">
+            <div className="grid grid-cols-4 gap-2 text-center">
+              {LAB_SHOWCASE.map((g) => (
+                <div key={g.name} className="rounded-xl bg-white/5 border border-white/10 py-2">
+                  <div className="text-xl">{g.emoji}</div>
+                  <div className="text-[10px] font-bold text-gray-300 leading-tight">{g.name}</div>
+                </div>
+              ))}
+            </div>
+            <pre className="mt-3 text-[11px] leading-relaxed font-mono text-emerald-200 bg-black/40 rounded-xl p-3 overflow-x-auto">{LAB_CODE}</pre>
+            <p className="mt-2 text-[10px] text-gray-400">The same engine runs this in Python <i>and</i> JavaScript.</p>
+          </div>
+        </div>
+        <div className="order-1 md:order-2">
+          <div className="text-[10px] font-bold uppercase tracking-widest text-violet-500 mb-2">Game Lab</div>
+          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">Open a real game. Break it. Make it yours.</h2>
+          <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
+            Seven playable games, from Snake and Pong to a platformer and a space shooter, written in the same small engine in both Python and JavaScript. Edit the code in a roomy editor, drag a slider to change gravity or speed, and the game restarts as you type.
+          </p>
+          <ul className="mt-5 space-y-2 text-sm text-gray-700 dark:text-gray-300">
+            <li>🎚️ Tweak sliders, live reload and an error console that points at your line</li>
+            <li>🎯 Beginner, medium and hard missions, some that check themselves while you play</li>
+            <li>🔗 Save your own copy or share a remix as a link</li>
+            <li>📱 On-screen touch controls on phones</li>
+          </ul>
+          <Link href="/play/lab" className="inline-block mt-6 px-6 py-3 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600 shadow-lg shadow-violet-500/25 hover:brightness-110 transition">Open the Game Lab →</Link>
         </div>
       </section>
 
