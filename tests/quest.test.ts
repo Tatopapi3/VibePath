@@ -57,7 +57,7 @@ async function playPy(level: DuelLevel, code: string): Promise<DuelResult> {
 describe("quest content", () => {
   it("has three realms with the expected number of levels", () => {
     expect(DUEL_LEVELS).toHaveLength(20);
-    expect(FORGE_LEVELS).toHaveLength(6);
+    expect(FORGE_LEVELS).toHaveLength(8);
     expect(SHOP_LEVELS).toHaveLength(6);
     expect(new Set(ALL_LEVELS.map((l) => l.id)).size).toBe(ALL_LEVELS.length);
   });
@@ -187,6 +187,27 @@ describe("game forge and workshop", () => {
       for (const t of l.tests) expect(call(l.solution.javascript, t.js.i), `${l.id}: ${t.d}`).toBe(t.js.o);
       expect(l.tests.some((t) => call(l.starter.javascript, t.js.i) !== t.js.o), `${l.id} starter`).toBe(true);
     }
+  });
+
+  it.skipIf(!hasPython)("every Python starter fails at least one test, including the new combo and high-score levels", () => {
+    const run = (src: string) => { try { return execFileSync("python3", ["-I", "-c", src], { timeout: 15000 }).toString().trim(); } catch { return "ERROR"; } };
+    for (const l of graded) {
+      const entry = l.entry.python;
+      expect(l.tests.some((t) => run(`${l.starter.python}\nprint(str(${entry}(${t.py.i})))`) !== t.py.o), `${l.id} python starter`).toBe(true);
+    }
+  });
+
+  it("the Forge ends with Combos and the High Score Table, with real-life notes and the right prerequisites", () => {
+    const [combos, scores] = FORGE_LEVELS.slice(6) as GradedLevel[];
+    expect([combos.id, combos.entry.python, combos.entry.javascript, combos.effect]).toEqual(["forge-7", "combo_multiplier", "comboMultiplier", "combo"]);
+    expect([scores.id, scores.entry.python, scores.entry.javascript, scores.effect]).toEqual(["forge-8", "add_score", "addScore", "scores"]);
+    for (const l of [combos, scores]) {
+      expect(l.usedIn?.length, l.id).toBeGreaterThan(20);
+      expect(l.tests.length, l.id).toBeGreaterThanOrEqual(6);
+      expect(l.level, l.id).toBe("hard");
+      expect(l.hint.length, l.id).toBeGreaterThanOrEqual(2);
+    }
+    expect(scores.needs).toEqual([7, 19]);
   });
 
   it.skipIf(!hasPython)("Python solutions pass their tests", () => {

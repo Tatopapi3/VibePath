@@ -30,7 +30,21 @@ async function buildHooks(lang: Lang): Promise<{ hooks: GameHooks; mine: Record<
         await py.runPythonAsync(code);
         const proxy = py.globals.get(lv.entry.python) as ((...a: unknown[]) => unknown) | undefined;
         if (typeof proxy !== "function") continue;
-        (hooks as unknown as Record<string, unknown>)[name] = (...a: unknown[]) => proxy(...a);
+        // lists must become real Python lists on the way in, and come back as JS arrays
+        (hooks as unknown as Record<string, unknown>)[name] = (...a: unknown[]) => {
+          const args = a.map((x) => (Array.isArray(x) && py.toPy ? py.toPy(x) : x));
+          try {
+            const out = proxy(...args) as { toJs?: () => unknown; destroy?: () => void } | unknown;
+            if (out && typeof (out as { toJs?: unknown }).toJs === "function") {
+              const js = (out as { toJs: () => unknown }).toJs();
+              (out as { destroy?: () => void }).destroy?.();
+              return js;
+            }
+            return out;
+          } finally {
+            for (const x of args) (x as { destroy?: () => void } | null)?.destroy?.();
+          }
+        };
       }
       mine[name] = true;
     } catch { /* keep the built-in rule for this piece */ }

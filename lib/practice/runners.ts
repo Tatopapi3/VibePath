@@ -121,6 +121,8 @@ export interface PyodideAPI {
   runPythonAsync: (code: string) => Promise<unknown>;
   globals: { get: (k: string) => unknown; set: (k: string, v: unknown) => void };
   registerJsModule: (name: string, mod: object) => void;
+  /** Converts a JS array/object into a real Python list/dict (needed to hand lists to Python functions). */
+  toPy?: (x: unknown) => unknown;
 }
 
 declare global {

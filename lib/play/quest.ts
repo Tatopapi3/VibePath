@@ -88,8 +88,8 @@ export interface GradedLevel extends QuestBase {
   tests: QuestTest[];
   hint: string[];
   /** Forge only: which game rule this function drives. */
-  effect?: "points" | "collision" | "speed" | "lives" | "spawn" | "column";
-  /** Workshop only: where this shows up in real software. */
+  effect?: "points" | "collision" | "speed" | "lives" | "spawn" | "column" | "combo" | "scores";
+  /** Where this shows up in real software (Workshop and Forge). */
   usedIn?: string;
 }
 
