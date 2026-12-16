@@ -1,0 +1,37 @@
+{
+ "kind": "text",
+ "order": 13,
+ "title": "Treasure Hunt",
+ "emoji": "🗺️",
+ "blurb": "Lists of lists as a game map, a position, and a loop of moves.",
+ "skills": [
+  "lists of lists",
+  "loops",
+  "positions"
+ ],
+ "missions": {
+  "python": [
+   {
+    "text": "Fix the moves so the ninja N reaches the treasure T",
+    "level": "beginner",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Add another wall # to the map",
+    "level": "medium",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Make the map bigger",
+    "level": "medium",
+    "check": {
+     "kind": "manual"
+    }
+   }
+  ]
+ }
+}

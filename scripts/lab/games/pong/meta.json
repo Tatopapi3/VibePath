@@ -1,0 +1,26 @@
+{
+ "kind": "canvas",
+ "order": 4,
+ "title": "Pong",
+ "emoji": "🏓",
+ "blurb": "The classic: a paddle, a ball that speeds up, and an AI opponent whose skill you control.",
+ "skills": ["collisions", "velocity and bounce angles", "simple AI", "game state"],
+ "missions": {
+  "javascript": [
+   {"text": "Make your paddle taller (drag the paddleHeight slider to 100)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Score 3 points against the AI", "level": "beginner", "check": {"kind": "score", "n": 3}},
+   {"text": "Make the AI slower so it misses more (lower aiSpeed), then win a match", "level": "medium", "check": {"kind": "win"}},
+   {"text": "Make the ball speed up faster: change the 0.3 in bounce() so every hit adds more speed", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Give the AI a flaw: make it ignore the ball 1 time in 5 (hint: rand() and a variable)", "level": "hard", "check": {"kind": "manual"}},
+   {"text": "Make the AI paddle shrink by 3 pixels every time it returns the ball", "level": "hard", "check": {"kind": "manual"}}
+  ],
+  "python": [
+   {"text": "Make your paddle taller (drag the paddle_height slider to 100)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Score 3 points against the AI", "level": "beginner", "check": {"kind": "score", "n": 3}},
+   {"text": "Make the AI slower so it misses more (lower ai_speed), then win a match", "level": "medium", "check": {"kind": "win"}},
+   {"text": "Make the ball speed up faster: change the 0.3 in bounce() so every hit adds more speed", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Give the AI a flaw: make it ignore the ball 1 time in 5 (hint: rand() and a variable)", "level": "hard", "check": {"kind": "manual"}},
+   {"text": "Make the AI paddle shrink by 3 pixels every time it returns the ball", "level": "hard", "check": {"kind": "manual"}}
+  ]
+ }
+}

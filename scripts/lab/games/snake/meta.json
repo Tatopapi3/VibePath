@@ -1,0 +1,107 @@
+{
+ "kind": "canvas",
+ "order": 2,
+ "title": "Snake",
+ "emoji": "🐍",
+ "blurb": "Lists as a moving body, a timer-based loop, and collisions with walls and yourself.",
+ "skills": [
+  "lists as a body",
+  "timers with game.frame",
+  "direction vectors",
+  "collisions"
+ ],
+ "missions": {
+  "javascript": [
+   {
+    "text": "Make the snake slower so it is easier (raise the moveEvery slider)",
+    "level": "beginner",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Eat 5 apples",
+    "level": "beginner",
+    "check": {
+     "kind": "score",
+     "n": 5
+    }
+   },
+   {
+    "text": "Make every apple worth 3 points (use the pointsPerApple slider)",
+    "level": "medium",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Survive for 30 seconds",
+    "level": "medium",
+    "check": {
+     "kind": "survive",
+     "seconds": 30
+    }
+   },
+   {
+    "text": "Let the snake wrap around: leave the right wall and come back on the left",
+    "level": "hard",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Win the game: call game.win(\"Long snake!\") when the snake is 15 squares long",
+    "level": "hard",
+    "check": {
+     "kind": "win"
+    }
+   }
+  ],
+  "python": [
+   {
+    "text": "Make the snake slower so it is easier (raise the move_every slider)",
+    "level": "beginner",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Eat 5 apples",
+    "level": "beginner",
+    "check": {
+     "kind": "score",
+     "n": 5
+    }
+   },
+   {
+    "text": "Make every apple worth 3 points (use the points_per_apple slider)",
+    "level": "medium",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Survive for 30 seconds",
+    "level": "medium",
+    "check": {
+     "kind": "survive",
+     "seconds": 30
+    }
+   },
+   {
+    "text": "Let the snake wrap around: leave the right wall and come back on the left",
+    "level": "hard",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Win the game: call game.win(\"Long snake!\") when the snake is 15 squares long",
+    "level": "hard",
+    "check": {
+     "kind": "win"
+    }
+   }
+  ]
+ }
+}

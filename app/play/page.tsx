@@ -221,8 +221,8 @@ export default function PlayHome() {
         {/* game lab */}
         <Link href="/play/lab" className="mt-8 block rounded-3xl p-6 bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white shadow-xl hover:brightness-110 transition">
           <div className="text-[10px] font-bold uppercase tracking-widest text-white/70">Free play</div>
-          <div className="text-xl font-black mt-1">🎮 Game Lab: remix real games</div>
-          <p className="text-sm text-white/80 mt-1">Edit a real, running game in {langName}: change the rules, the speed, the score, and watch it update.</p>
+          <div className="text-xl font-black mt-1">🎮 Game Lab: remix and build real games</div>
+          <p className="text-sm text-white/80 mt-1">Seven real games you can edit, in {langName} with live graphics: drag sliders, add sprites and sound, finish missions, share your remix.</p>
           <div className="text-xs font-bold mt-3">Open Game Lab →</div>
         </Link>
       </main>

@@ -2,19 +2,23 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-const KEY = "vp-split-v1";
 const MIN = 24;
-const MAX = 62;
 
 /**
  * Lesson on one side, game on the other. On wide screens the divider can be dragged (or moved with the
  * arrow keys) and the lesson can be collapsed so the code gets the full width. On small screens the two
  * sides become tabs.
  */
-export default function SplitPane({ left, right, leftLabel = "Story & lesson", rightLabel = "Game & code" }: { left: ReactNode; right: ReactNode; leftLabel?: string; rightLabel?: string }) {
-  const [pct, setPct] = useState(38);
+export default function SplitPane({
+  left, right, leftLabel = "Story & lesson", rightLabel = "Game & code", leftIcon = "📖", rightIcon = "🎮", storageKey = "vp-split-v1", defaultPct = 38, max = 62, initialTab = "left",
+}: {
+  left: ReactNode; right: ReactNode; leftLabel?: string; rightLabel?: string; leftIcon?: string; rightIcon?: string; storageKey?: string; defaultPct?: number; max?: number; initialTab?: "left" | "right";
+}) {
+  const MAX = max;
+  const KEY = storageKey;
+  const [pct, setPct] = useState(defaultPct);
   const [collapsed, setCollapsed] = useState(false);
-  const [tab, setTab] = useState<"left" | "right">("left");
+  const [tab, setTab] = useState<"left" | "right">(initialTab);
   const [dragging, setDragging] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
 
@@ -24,23 +28,23 @@ export default function SplitPane({ left, right, leftLabel = "Story & lesson", r
       if (raw && typeof raw.pct === "number") setPct(Math.min(MAX, Math.max(MIN, raw.pct)));
       if (raw?.collapsed) setCollapsed(true);
     } catch { /* ignore */ }
-  }, []);
+  }, [KEY, MAX]);
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify({ pct, collapsed })); } catch { /* ignore */ }
-  }, [pct, collapsed]);
+  }, [KEY, pct, collapsed]);
 
   const move = useCallback((clientX: number) => {
     const r = wrap.current?.getBoundingClientRect();
     if (!r) return;
     setPct(Math.min(MAX, Math.max(MIN, ((clientX - r.left) / r.width) * 100)));
-  }, []);
+  }, [MAX]);
 
   return (
     <div>
       <div className="lg:hidden mb-4 inline-flex rounded-full bg-black/5 dark:bg-white/10 p-1 text-xs font-bold" role="tablist">
         {(["left", "right"] as const).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`px-4 py-1.5 rounded-full ${tab === t ? "bg-gradient-to-r from-violet-500 to-fuchsia-600 text-white" : "text-gray-500 dark:text-gray-400"}`}>
-            {t === "left" ? `📖 ${leftLabel}` : `🎮 ${rightLabel}`}
+            {t === "left" ? `${leftIcon} ${leftLabel}` : `${rightIcon} ${rightLabel}`}
           </button>
         ))}
       </div>

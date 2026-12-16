@@ -1,0 +1,984 @@
+[
+ {
+  "id": "sandbox",
+  "kind": "canvas",
+  "order": 0,
+  "title": "Sandbox",
+  "emoji": "🧪",
+  "blurb": "A blank game with a ninja you can steer. Start here, then build anything.",
+  "skills": [
+   "update() and draw()",
+   "keyboard input",
+   "variables"
+  ],
+  "missions": {
+   "javascript": [
+    {
+     "text": "Make the ninja twice as fast (drag the speed slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Score 5 points by pressing Space",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 5
+     }
+    },
+    {
+     "text": "Draw a red circle that follows the mouse (mouse.x, mouse.y)",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the ninja wrap around: leave on the right, come back on the left",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ],
+   "python": [
+    {
+     "text": "Make the ninja twice as fast (drag the speed slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Score 5 points by pressing Space",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 5
+     }
+    },
+    {
+     "text": "Draw a red circle that follows the mouse (mouse.x, mouse.y)",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the ninja wrap around: leave on the right, come back on the left",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ]
+  },
+  "code": {
+   "javascript": "// 🧪 SANDBOX: a blank game to build on. Move the ninja with the arrow keys, then make it yours!\n// The engine calls update() and then draw() 60 times every second. Press ▶ Run after you edit.\n//   • update() = change numbers (move things, count points)\n//   • draw()   = paint the screen (the screen is wiped for you each frame)\n// Click \"Docs\" to see everything you can call: rect, circle, sprite, text, keyDown, sound...\n\n// ---------- TRY CHANGING THESE (drag the sliders!) ----------\nconst player = {\n  x: 224,\n  y: 140,\n  size: 32,    // @slider 16 96\n  speed: 4,    // @slider 1 10\n};\n// ------------------------------------------------------------\n\ngame.background = \"#101a33\";\n\nfunction update() {\n  if (keyDown(\"left\"))  player.x -= player.speed;\n  if (keyDown(\"right\")) player.x += player.speed;\n  if (keyDown(\"up\"))    player.y -= player.speed;\n  if (keyDown(\"down\"))  player.y += player.speed;\n\n  player.x = clamp(player.x, 0, width - player.size);\n  player.y = clamp(player.y, 0, height - player.size);\n\n  if (keyPressed(\"space\")) {\n    sound(\"jump\");\n    game.score += 1;\n  }\n}\n\nfunction draw() {\n  sprite(\"ninja\", player.x, player.y, player.size);\n  text(\"Arrow keys move. Space scores a point.\", 10, height - 24, \"#94a3b8\", 14);\n}\n",
+   "python": "# 🧪 SANDBOX: a blank game to build on. Move the ninja with the arrow keys, then make it yours!\n# The engine calls update() and then draw() 60 times every second. Press ▶ Run after you edit.\n#   * update() = change numbers (move things, count points)\n#   * draw()   = paint the screen (the screen is wiped for you each frame)\n# Click \"Docs\" to see everything you can call: rect, circle, sprite, text, key_down, sound...\n\n# ---------- TRY CHANGING THESE (drag the sliders!) ----------\nx = 224\ny = 140\nsize = 32     # @slider 16 96\nspeed = 4     # @slider 1 10\n# ------------------------------------------------------------\n\ngame.background = \"#101a33\"\n\ndef update():\n    global x, y\n    if key_down(\"left\"):\n        x -= speed\n    if key_down(\"right\"):\n        x += speed\n    if key_down(\"up\"):\n        y -= speed\n    if key_down(\"down\"):\n        y += speed\n\n    x = clamp(x, 0, width - size)\n    y = clamp(y, 0, height - size)\n\n    if key_pressed(\"space\"):\n        sound(\"jump\")\n        game.score += 1\n\ndef draw():\n    sprite(\"ninja\", x, y, size)\n    text(\"Arrow keys move. Space scores a point.\", 10, height - 24, \"#94a3b8\", 14)\n"
+  }
+ },
+ {
+  "id": "star-catcher",
+  "kind": "canvas",
+  "order": 1,
+  "title": "Star Catcher",
+  "emoji": "⭐",
+  "blurb": "Catch falling stars: movement, lists, collisions, score and lives.",
+  "skills": [
+   "update() and draw()",
+   "lists of objects",
+   "collisions with hit()",
+   "score and lives"
+  ],
+  "missions": {
+   "javascript": [
+    {
+     "text": "Make the basket twice as wide (drag the basketWidth slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Catch 10 stars",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 10
+     }
+    },
+    {
+     "text": "Make every star worth 2 points instead of 1",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Survive for 30 seconds",
+     "level": "medium",
+     "check": {
+      "kind": "survive",
+      "seconds": 30
+     }
+    },
+    {
+     "text": "Add a bomb 💣 that costs a life if you catch it",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the game winnable: call game.win(\"Star master!\") when the score reaches 25",
+     "level": "hard",
+     "check": {
+      "kind": "win"
+     }
+    }
+   ],
+   "python": [
+    {
+     "text": "Make the basket twice as wide (drag the basket_width slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Catch 10 stars",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 10
+     }
+    },
+    {
+     "text": "Make every star worth 2 points instead of 1",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Survive for 30 seconds",
+     "level": "medium",
+     "check": {
+      "kind": "survive",
+      "seconds": 30
+     }
+    },
+    {
+     "text": "Add a bomb 💣 that costs a life if you catch it",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the game winnable: call game.win(\"Star master!\") when the score reaches 25",
+     "level": "hard",
+     "check": {
+      "kind": "win"
+     }
+    }
+   ]
+  },
+  "code": {
+   "javascript": "// ⭐ STAR CATCHER: slide the basket to catch the falling stars. Miss too many and it's game over!\n// Controls: ← → keys (or move the mouse). After Game Over, press R to play again.\n// update() moves things and counts points. draw() paints the screen.\n\n// ---------- TRY CHANGING THESE (drag the sliders!) ----------\nconst basketWidth = 80;  // @slider 40 160\nconst basketSpeed = 6;   // @slider 2 12\nlet fallSpeed = 2;       // @slider 1 6 0.5\nconst spawnEvery = 50;   // @slider 20 120\nconst startLives = 3;    // @slider 1 9\n// ------------------------------------------------------------\n\nconst starSize = 28;\nconst basketY = height - 30;\nlet basketX = width / 2;   // the middle of the basket\nlet lastMouseX = -1;\nlet stars = [];            // every falling star is { x, y, w, h }\nlet pops = [];             // little \"+1\" messages that float up\n\ngame.background = \"#0b1020\";\n\nfunction setup() {\n  game.lives = startLives;\n}\n\nfunction update() {\n  moveBasket();\n  if (game.frame % spawnEvery === 0) {\n    stars.push({ x: rand(10, width - starSize - 10), y: -starSize, w: starSize, h: starSize });\n  }\n  moveStars();\n  for (const p of pops) p.age += 1;\n  pops = pops.filter((p) => p.age < 30);\n}\n\nfunction basketBox() {\n  return { x: basketX - basketWidth / 2, y: basketY, w: basketWidth, h: 14 };\n}\n\nfunction moveBasket() {\n  if (keyDown(\"left\")) basketX -= basketSpeed;\n  if (keyDown(\"right\")) basketX += basketSpeed;\n  if (mouse.x !== lastMouseX) {            // the mouse moved, so follow it\n    if (lastMouseX !== -1) basketX = mouse.x;\n    lastMouseX = mouse.x;\n  }\n  basketX = clamp(basketX, basketWidth / 2, width - basketWidth / 2);\n}\n\nfunction moveStars() {\n  const stillFalling = [];\n  for (const star of stars) {\n    star.y += fallSpeed;\n    if (hit(star, basketBox())) {          // caught it!\n      game.score += 1;\n      fallSpeed = Math.min(fallSpeed + 0.05, 7);   // a little faster every catch\n      pops.push({ x: star.x, y: basketY - 10, age: 0 });\n      sound(\"coin\");\n    } else if (star.y > height) {          // it fell off the bottom\n      game.lives -= 1;\n      sound(\"hit\");\n    } else {\n      stillFalling.push(star);\n    }\n  }\n  stars = stillFalling;\n}\n\nfunction draw() {\n  for (const star of stars) emoji(\"⭐\", star.x, star.y, starSize);\n\n  const b = basketBox();\n  rect(b.x, b.y, b.w, b.h, \"#a78bfa\");\n  rect(b.x, b.y, b.w, 4, \"#c4b5fd\");\n\n  for (const p of pops) text(\"+1\", p.x, p.y - p.age, \"#fde047\", 16);\n\n  if (game.time < 4) {\n    text(\"← → or the mouse to move\", width / 2, 60, \"#94a3b8\", 14, \"center\");\n  }\n}\n",
+   "python": "# ⭐ STAR CATCHER: slide the basket to catch the falling stars. Miss too many and it's game over!\n# Controls: left/right arrow keys (or move the mouse). After Game Over, press R to play again.\n# update() moves things and counts points. draw() paints the screen.\n\n# ---------- TRY CHANGING THESE (drag the sliders!) ----------\nbasket_width = 80   # @slider 40 160\nbasket_speed = 6    # @slider 2 12\nfall_speed = 2      # @slider 1 6 0.5\nspawn_every = 50    # @slider 20 120\nstart_lives = 3     # @slider 1 9\n# ------------------------------------------------------------\n\nstar_size = 28\nbasket_y = height - 30\nbasket_x = width / 2   # the middle of the basket\nlast_mouse_x = -1\nstars = []             # every falling star is a dict with x, y, w, h\npops = []              # little \"+1\" messages that float up\n\ngame.background = \"#0b1020\"\n\ndef setup():\n    game.lives = start_lives\n\ndef update():\n    global pops\n    move_basket()\n    if game.frame % spawn_every == 0:\n        stars.append({\"x\": rand(10, width - star_size - 10), \"y\": -star_size, \"w\": star_size, \"h\": star_size})\n    move_stars()\n    for p in pops:\n        p[\"age\"] += 1\n    pops = [p for p in pops if p[\"age\"] < 30]\n\ndef basket_box():\n    return {\"x\": basket_x - basket_width / 2, \"y\": basket_y, \"w\": basket_width, \"h\": 14}\n\ndef move_basket():\n    global basket_x, last_mouse_x\n    if key_down(\"left\"):\n        basket_x -= basket_speed\n    if key_down(\"right\"):\n        basket_x += basket_speed\n    if mouse.x != last_mouse_x:            # the mouse moved, so follow it\n        if last_mouse_x != -1:\n            basket_x = mouse.x\n        last_mouse_x = mouse.x\n    basket_x = clamp(basket_x, basket_width / 2, width - basket_width / 2)\n\ndef move_stars():\n    global stars, fall_speed\n    still_falling = []\n    for star in stars:\n        star[\"y\"] += fall_speed\n        if hit(star, basket_box()):        # caught it!\n            game.score += 1\n            fall_speed = min(fall_speed + 0.05, 7)   # a little faster every catch\n            pops.append({\"x\": star[\"x\"], \"y\": basket_y - 10, \"age\": 0})\n            sound(\"coin\")\n        elif star[\"y\"] > height:           # it fell off the bottom\n            game.lives -= 1\n            sound(\"hit\")\n        else:\n            still_falling.append(star)\n    stars = still_falling\n\ndef draw():\n    for star in stars:\n        emoji(\"⭐\", star[\"x\"], star[\"y\"], star_size)\n\n    b = basket_box()\n    rect(b[\"x\"], b[\"y\"], b[\"w\"], b[\"h\"], \"#a78bfa\")\n    rect(b[\"x\"], b[\"y\"], b[\"w\"], 4, \"#c4b5fd\")\n\n    for p in pops:\n        text(\"+1\", p[\"x\"], p[\"y\"] - p[\"age\"], \"#fde047\", 16)\n\n    if game.time < 4:\n        text(\"← → or the mouse to move\", width / 2, 60, \"#94a3b8\", 14, \"center\")\n"
+  }
+ },
+ {
+  "id": "snake",
+  "kind": "canvas",
+  "order": 2,
+  "title": "Snake",
+  "emoji": "🐍",
+  "blurb": "Lists as a moving body, a timer-based loop, and collisions with walls and yourself.",
+  "skills": [
+   "lists as a body",
+   "timers with game.frame",
+   "direction vectors",
+   "collisions"
+  ],
+  "missions": {
+   "javascript": [
+    {
+     "text": "Make the snake slower so it is easier (raise the moveEvery slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Eat 5 apples",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 5
+     }
+    },
+    {
+     "text": "Make every apple worth 3 points (use the pointsPerApple slider)",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Survive for 30 seconds",
+     "level": "medium",
+     "check": {
+      "kind": "survive",
+      "seconds": 30
+     }
+    },
+    {
+     "text": "Let the snake wrap around: leave the right wall and come back on the left",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Win the game: call game.win(\"Long snake!\") when the snake is 15 squares long",
+     "level": "hard",
+     "check": {
+      "kind": "win"
+     }
+    }
+   ],
+   "python": [
+    {
+     "text": "Make the snake slower so it is easier (raise the move_every slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Eat 5 apples",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 5
+     }
+    },
+    {
+     "text": "Make every apple worth 3 points (use the points_per_apple slider)",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Survive for 30 seconds",
+     "level": "medium",
+     "check": {
+      "kind": "survive",
+      "seconds": 30
+     }
+    },
+    {
+     "text": "Let the snake wrap around: leave the right wall and come back on the left",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Win the game: call game.win(\"Long snake!\") when the snake is 15 squares long",
+     "level": "hard",
+     "check": {
+      "kind": "win"
+     }
+    }
+   ]
+  },
+  "code": {
+   "javascript": "// 🐍 SNAKE: steer with the arrow keys, eat the apples, and don't hit a wall or yourself!\n// The snake moves one square at a time, on a timer. After Game Over, press R to play again.\n// update() moves the snake and counts points. draw() paints the screen.\n\n// ---------- TRY CHANGING THESE (drag the sliders!) ----------\nconst moveEvery = 8;         // @slider 3 15\nconst startLength = 4;       // @slider 2 10\nconst pointsPerApple = 1;    // @slider 1 5\n// ------------------------------------------------------------\n\nconst tile = 20;                 // the size of one square\nconst cols = width / tile;       // 24 squares across\nconst rows = height / tile;      // 16 squares down\nlet snake = [];                  // a list of squares { x, y }. snake[0] is the head\nlet direction = { x: 1, y: 0 };  // the way we are moving: right\nlet nextDirection = direction;   // the way the player wants to go next\nlet apple = { x: 18, y: 8 };\n\ngame.background = \"#0b1a14\";\n\nfunction setup() {\n  for (let i = 0; i < startLength; i++) {\n    snake.push({ x: 12 - i, y: 8 });\n  }\n  placeApple();\n}\n\nfunction update() {\n  steer();\n  if (game.frame % moveEvery === 0) {\n    moveSnake();\n  }\n}\n\nfunction steer() {\n  // you can't turn straight back into yourself\n  if (keyPressed(\"left\") && direction.x !== 1) nextDirection = { x: -1, y: 0 };\n  if (keyPressed(\"right\") && direction.x !== -1) nextDirection = { x: 1, y: 0 };\n  if (keyPressed(\"up\") && direction.y !== 1) nextDirection = { x: 0, y: -1 };\n  if (keyPressed(\"down\") && direction.y !== -1) nextDirection = { x: 0, y: 1 };\n}\n\nfunction moveSnake() {\n  direction = nextDirection;\n  const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };\n  const ateApple = head.x === apple.x && head.y === apple.y;\n\n  const hitWall = head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows;\n  // the tail moves out of the way unless we are growing\n  const body = ateApple ? snake : snake.slice(0, -1);\n  if (hitWall || isOnList(head, body)) {\n    sound(\"lose\");\n    game.lose(hitWall ? \"You hit the wall!\" : \"You bit yourself!\");\n    return;\n  }\n\n  snake.unshift(head);          // add the new head...\n  if (ateApple) {\n    game.score += pointsPerApple;\n    sound(\"coin\");\n    placeApple();\n  } else {\n    snake.pop();                // ...and drop the tail, so the length stays the same\n  }\n}\n\nfunction isOnList(square, squares) {\n  return squares.some((s) => s.x === square.x && s.y === square.y);\n}\n\nfunction placeApple() {\n  do {\n    apple = { x: randInt(0, cols - 1), y: randInt(0, rows - 1) };\n  } while (isOnList(apple, snake));\n}\n\nfunction draw() {\n  // a checkerboard floor\n  for (let x = 0; x < cols; x++) {\n    for (let y = 0; y < rows; y++) {\n      if ((x + y) % 2 === 1) rect(x * tile, y * tile, tile, tile, \"#0e2218\");\n    }\n  }\n\n  emoji(\"🍎\", apple.x * tile, apple.y * tile, tile);\n\n  for (let i = 0; i < snake.length; i++) {\n    const color = i === 0 ? \"#86efac\" : \"#22c55e\";   // the head is lighter\n    rect(snake[i].x * tile + 1, snake[i].y * tile + 1, tile - 2, tile - 2, color);\n  }\n\n  if (game.time < 3) {\n    text(\"Arrow keys to steer\", width / 2, 60, \"#94a3b8\", 14, \"center\");\n  }\n}\n",
+   "python": "# 🐍 SNAKE: steer with the arrow keys, eat the apples, and don't hit a wall or yourself!\n# The snake moves one square at a time, on a timer. After Game Over, press R to play again.\n# update() moves the snake and counts points. draw() paints the screen.\n\n# ---------- TRY CHANGING THESE (drag the sliders!) ----------\nmove_every = 8          # @slider 3 15\nstart_length = 4        # @slider 2 10\npoints_per_apple = 1    # @slider 1 5\n# ------------------------------------------------------------\n\ntile = 20                       # the size of one square\ncols = width // tile            # 24 squares across\nrows = height // tile           # 16 squares down\nsnake = []                      # a list of squares {\"x\", \"y\"}. snake[0] is the head\ndirection = {\"x\": 1, \"y\": 0}    # the way we are moving: right\nnext_direction = direction      # the way the player wants to go next\napple = {\"x\": 18, \"y\": 8}\n\ngame.background = \"#0b1a14\"\n\ndef setup():\n    for i in range(start_length):\n        snake.append({\"x\": 12 - i, \"y\": 8})\n    place_apple()\n\ndef update():\n    steer()\n    if game.frame % move_every == 0:\n        move_snake()\n\ndef steer():\n    global next_direction\n    # you can't turn straight back into yourself\n    if key_pressed(\"left\") and direction[\"x\"] != 1:\n        next_direction = {\"x\": -1, \"y\": 0}\n    if key_pressed(\"right\") and direction[\"x\"] != -1:\n        next_direction = {\"x\": 1, \"y\": 0}\n    if key_pressed(\"up\") and direction[\"y\"] != 1:\n        next_direction = {\"x\": 0, \"y\": -1}\n    if key_pressed(\"down\") and direction[\"y\"] != -1:\n        next_direction = {\"x\": 0, \"y\": 1}\n\ndef move_snake():\n    global direction\n    direction = next_direction\n    head = {\"x\": snake[0][\"x\"] + direction[\"x\"], \"y\": snake[0][\"y\"] + direction[\"y\"]}\n    ate_apple = head[\"x\"] == apple[\"x\"] and head[\"y\"] == apple[\"y\"]\n\n    hit_wall = head[\"x\"] < 0 or head[\"x\"] >= cols or head[\"y\"] < 0 or head[\"y\"] >= rows\n    # the tail moves out of the way unless we are growing\n    body = snake if ate_apple else snake[:-1]\n    if hit_wall or is_on_list(head, body):\n        sound(\"lose\")\n        game.lose(\"You hit the wall!\" if hit_wall else \"You bit yourself!\")\n        return\n\n    snake.insert(0, head)        # add the new head...\n    if ate_apple:\n        game.score += points_per_apple\n        sound(\"coin\")\n        place_apple()\n    else:\n        snake.pop()              # ...and drop the tail, so the length stays the same\n\ndef is_on_list(square, squares):\n    for s in squares:\n        if s[\"x\"] == square[\"x\"] and s[\"y\"] == square[\"y\"]:\n            return True\n    return False\n\ndef place_apple():\n    global apple\n    apple = {\"x\": rand_int(0, cols - 1), \"y\": rand_int(0, rows - 1)}\n    while is_on_list(apple, snake):\n        apple = {\"x\": rand_int(0, cols - 1), \"y\": rand_int(0, rows - 1)}\n\ndef draw():\n    # a checkerboard floor\n    for x in range(cols):\n        for y in range(rows):\n            if (x + y) % 2 == 1:\n                rect(x * tile, y * tile, tile, tile, \"#0e2218\")\n\n    emoji(\"🍎\", apple[\"x\"] * tile, apple[\"y\"] * tile, tile)\n\n    for i in range(len(snake)):\n        color = \"#86efac\" if i == 0 else \"#22c55e\"   # the head is lighter\n        rect(snake[i][\"x\"] * tile + 1, snake[i][\"y\"] * tile + 1, tile - 2, tile - 2, color)\n\n    if game.time < 3:\n        text(\"Arrow keys to steer\", width / 2, 60, \"#94a3b8\", 14, \"center\")\n"
+  }
+ },
+ {
+  "id": "flappy-ninja",
+  "kind": "canvas",
+  "order": 3,
+  "title": "Flappy Ninja",
+  "emoji": "🥷",
+  "blurb": "Gravity, velocity and collisions: the physics behind every side-scroller.",
+  "skills": [
+   "gravity and velocity",
+   "scrolling objects",
+   "collision boxes",
+   "randomness"
+  ],
+  "missions": {
+   "javascript": [
+    {
+     "text": "Make the gap bigger for an easy mode (drag the gapSize slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Fly through 3 pipes",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 3
+     }
+    },
+    {
+     "text": "Moon mode: make gravity much weaker and flapPower smaller",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Survive for 20 seconds",
+     "level": "medium",
+     "check": {
+      "kind": "survive",
+      "seconds": 20
+     }
+    },
+    {
+     "text": "Make every 5th pipe have a smaller gap",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Win the game: call game.win(\"Ninja master!\") when you have passed 15 pipes",
+     "level": "hard",
+     "check": {
+      "kind": "win"
+     }
+    }
+   ],
+   "python": [
+    {
+     "text": "Make the gap bigger for an easy mode (drag the gap_size slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Fly through 3 pipes",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 3
+     }
+    },
+    {
+     "text": "Moon mode: make gravity much weaker and flap_power smaller",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Survive for 20 seconds",
+     "level": "medium",
+     "check": {
+      "kind": "survive",
+      "seconds": 20
+     }
+    },
+    {
+     "text": "Make every 5th pipe have a smaller gap",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Win the game: call game.win(\"Ninja master!\") when you have passed 15 pipes",
+     "level": "hard",
+     "check": {
+      "kind": "win"
+     }
+    }
+   ]
+  },
+  "code": {
+   "javascript": "// 🥷 FLAPPY NINJA: press SPACE (or ↑, or click) to flap. Fly through the gaps!\n// Gravity pulls the ninja down all the time; every flap kicks him upward.\n// After Game Over, press R to play again.\n\n// ---------- TRY CHANGING THESE (drag the sliders!) ----------\nconst gravity = 0.35;      // @slider 0.1 0.8 0.05\nconst flapPower = 6;       // @slider 3 10 0.5\nconst gapSize = 110;       // @slider 70 200\nconst pipeSpeed = 2.5;     // @slider 1 6 0.5\nconst pipeSpacing = 200;   // @slider 140 320\n// ------------------------------------------------------------\n\nconst pipeWidth = 50;\nconst groundY = height - 20;\nconst ninja = { x: 90, y: 140, size: 32, vy: 0 };   // vy = speed up/down (negative = up)\nlet pipes = [];            // every pipe is { x, gapY, scored }. gapY is where the gap starts\nlet started = false;       // the game waits for your first flap\n\ngame.background = \"#38bdf8\";\n\nfunction setup() {\n  addPipe();\n}\n\nfunction update() {\n  const flapped = keyPressed(\"space\") || keyPressed(\"up\") || mouse.pressed;\n  if (!started) {\n    if (!flapped) return;      // wait for the first flap\n    started = true;\n  }\n  if (flapped) {\n    ninja.vy = -flapPower;     // kick upward\n    sound(\"jump\");\n  }\n  ninja.vy += gravity;         // gravity speeds us up downward\n  ninja.y += ninja.vy;\n\n  if (ninja.y < 0) {           // bumped the ceiling: stop there\n    ninja.y = 0;\n    ninja.vy = 0;\n  }\n  if (ninja.y + ninja.size > groundY) {\n    crash(\"You hit the ground!\");\n  }\n  movePipes();\n}\n\nfunction addPipe() {\n  pipes.push({ x: width, gapY: randInt(40, groundY - gapSize - 40), scored: false });\n}\n\nfunction movePipes() {\n  if (pipes[pipes.length - 1].x < width - pipeSpacing) addPipe();\n\n  for (const pipe of pipes) {\n    pipe.x -= pipeSpeed;\n    if (!pipe.scored && pipe.x + pipeWidth < ninja.x) {   // we flew past it\n      pipe.scored = true;\n      game.score += 1;\n      sound(\"coin\");\n    }\n    if (touchesPipe(pipe)) crash(\"Ouch!\");\n  }\n  pipes = pipes.filter((p) => p.x > -pipeWidth);\n}\n\nfunction touchesPipe(pipe) {\n  const body = { x: ninja.x + 4, y: ninja.y + 4, w: ninja.size - 8, h: ninja.size - 8 };\n  const top = { x: pipe.x, y: 0, w: pipeWidth, h: pipe.gapY };\n  const bottomY = pipe.gapY + gapSize;\n  const bottom = { x: pipe.x, y: bottomY, w: pipeWidth, h: groundY - bottomY };\n  return hit(body, top) || hit(body, bottom);\n}\n\nfunction crash(message) {\n  if (game.over) return;\n  sound(\"hit\");\n  game.lose(message);\n}\n\nfunction draw() {\n  // a few clouds drifting by\n  for (let i = 0; i < 3; i++) {\n    const cx = width + 60 - ((game.frame * 0.4 + i * 190) % (width + 120));\n    circle(cx, 60 + i * 35, 22, \"#e0f2fe\");\n    circle(cx + 22, 66 + i * 35, 18, \"#e0f2fe\");\n  }\n\n  for (const pipe of pipes) {\n    const bottomY = pipe.gapY + gapSize;\n    rect(pipe.x, 0, pipeWidth, pipe.gapY, \"#22c55e\");\n    rect(pipe.x - 4, pipe.gapY - 14, pipeWidth + 8, 14, \"#16a34a\");\n    rect(pipe.x, bottomY, pipeWidth, groundY - bottomY, \"#22c55e\");\n    rect(pipe.x - 4, bottomY, pipeWidth + 8, 14, \"#16a34a\");\n  }\n\n  rect(0, groundY, width, 20, \"#a16207\");\n  rect(0, groundY, width, 5, \"#65a30d\");\n\n  sprite(\"ninja\", ninja.x, ninja.y, ninja.size);\n\n  if (!started) {\n    text(\"Press SPACE, ↑ or click to start\", width / 2, 70, \"#0c4a6e\", 14, \"center\");\n  }\n}\n",
+   "python": "# 🥷 FLAPPY NINJA: press SPACE (or the up arrow, or click) to flap. Fly through the gaps!\n# Gravity pulls the ninja down all the time; every flap kicks him upward.\n# After Game Over, press R to play again.\n\n# ---------- TRY CHANGING THESE (drag the sliders!) ----------\ngravity = 0.35       # @slider 0.1 0.8 0.05\nflap_power = 6       # @slider 3 10 0.5\ngap_size = 110       # @slider 70 200\npipe_speed = 2.5     # @slider 1 6 0.5\npipe_spacing = 200   # @slider 140 320\n# ------------------------------------------------------------\n\npipe_width = 50\nground_y = height - 20\nninja = {\"x\": 90, \"y\": 140, \"size\": 32, \"vy\": 0}   # vy = speed up/down (negative = up)\npipes = []           # every pipe is a dict with x, gap_y, scored. gap_y is where the gap starts\nstarted = False      # the game waits for your first flap\n\ngame.background = \"#38bdf8\"\n\ndef setup():\n    add_pipe()\n\ndef update():\n    global started\n    flapped = key_pressed(\"space\") or key_pressed(\"up\") or mouse.pressed\n    if not started:\n        if not flapped:\n            return               # wait for the first flap\n        started = True\n    if flapped:\n        ninja[\"vy\"] = -flap_power    # kick upward\n        sound(\"jump\")\n    ninja[\"vy\"] += gravity           # gravity speeds us up downward\n    ninja[\"y\"] += ninja[\"vy\"]\n\n    if ninja[\"y\"] < 0:               # bumped the ceiling: stop there\n        ninja[\"y\"] = 0\n        ninja[\"vy\"] = 0\n    if ninja[\"y\"] + ninja[\"size\"] > ground_y:\n        crash(\"You hit the ground!\")\n    move_pipes()\n\ndef add_pipe():\n    pipes.append({\"x\": width, \"gap_y\": rand_int(40, ground_y - gap_size - 40), \"scored\": False})\n\ndef move_pipes():\n    global pipes\n    if pipes[-1][\"x\"] < width - pipe_spacing:\n        add_pipe()\n\n    for pipe in pipes:\n        pipe[\"x\"] -= pipe_speed\n        if not pipe[\"scored\"] and pipe[\"x\"] + pipe_width < ninja[\"x\"]:   # we flew past it\n            pipe[\"scored\"] = True\n            game.score += 1\n            sound(\"coin\")\n        if touches_pipe(pipe):\n            crash(\"Ouch!\")\n    pipes = [p for p in pipes if p[\"x\"] > -pipe_width]\n\ndef touches_pipe(pipe):\n    body = {\"x\": ninja[\"x\"] + 4, \"y\": ninja[\"y\"] + 4, \"w\": ninja[\"size\"] - 8, \"h\": ninja[\"size\"] - 8}\n    top = {\"x\": pipe[\"x\"], \"y\": 0, \"w\": pipe_width, \"h\": pipe[\"gap_y\"]}\n    bottom_y = pipe[\"gap_y\"] + gap_size\n    bottom = {\"x\": pipe[\"x\"], \"y\": bottom_y, \"w\": pipe_width, \"h\": ground_y - bottom_y}\n    return hit(body, top) or hit(body, bottom)\n\ndef crash(message):\n    if game.over:\n        return\n    sound(\"hit\")\n    game.lose(message)\n\ndef draw():\n    # a few clouds drifting by\n    for i in range(3):\n        cx = width + 60 - ((game.frame * 0.4 + i * 190) % (width + 120))\n        circle(cx, 60 + i * 35, 22, \"#e0f2fe\")\n        circle(cx + 22, 66 + i * 35, 18, \"#e0f2fe\")\n\n    for pipe in pipes:\n        bottom_y = pipe[\"gap_y\"] + gap_size\n        rect(pipe[\"x\"], 0, pipe_width, pipe[\"gap_y\"], \"#22c55e\")\n        rect(pipe[\"x\"] - 4, pipe[\"gap_y\"] - 14, pipe_width + 8, 14, \"#16a34a\")\n        rect(pipe[\"x\"], bottom_y, pipe_width, ground_y - bottom_y, \"#22c55e\")\n        rect(pipe[\"x\"] - 4, bottom_y, pipe_width + 8, 14, \"#16a34a\")\n\n    rect(0, ground_y, width, 20, \"#a16207\")\n    rect(0, ground_y, width, 5, \"#65a30d\")\n\n    sprite(\"ninja\", ninja[\"x\"], ninja[\"y\"], ninja[\"size\"])\n\n    if not started:\n        text(\"Press SPACE, up arrow or click to start\", width / 2, 70, \"#0c4a6e\", 14, \"center\")\n"
+  }
+ },
+ {
+  "id": "pong",
+  "kind": "canvas",
+  "order": 4,
+  "title": "Pong",
+  "emoji": "🏓",
+  "blurb": "The classic: a paddle, a ball that speeds up, and an AI opponent whose skill you control.",
+  "skills": [
+   "collisions",
+   "velocity and bounce angles",
+   "simple AI",
+   "game state"
+  ],
+  "missions": {
+   "javascript": [
+    {
+     "text": "Make your paddle taller (drag the paddleHeight slider to 100)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Score 3 points against the AI",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 3
+     }
+    },
+    {
+     "text": "Make the AI slower so it misses more (lower aiSpeed), then win a match",
+     "level": "medium",
+     "check": {
+      "kind": "win"
+     }
+    },
+    {
+     "text": "Make the ball speed up faster: change the 0.3 in bounce() so every hit adds more speed",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Give the AI a flaw: make it ignore the ball 1 time in 5 (hint: rand() and a variable)",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the AI paddle shrink by 3 pixels every time it returns the ball",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ],
+   "python": [
+    {
+     "text": "Make your paddle taller (drag the paddle_height slider to 100)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Score 3 points against the AI",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 3
+     }
+    },
+    {
+     "text": "Make the AI slower so it misses more (lower ai_speed), then win a match",
+     "level": "medium",
+     "check": {
+      "kind": "win"
+     }
+    },
+    {
+     "text": "Make the ball speed up faster: change the 0.3 in bounce() so every hit adds more speed",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Give the AI a flaw: make it ignore the ball 1 time in 5 (hint: rand() and a variable)",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the AI paddle shrink by 3 pixels every time it returns the ball",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ]
+  },
+  "code": {
+   "javascript": "// 🏓 PONG: ↑ ↓ keys (or the mouse) move your paddle. Beat the AI to 7 points!\n// Press ▶ Run after you edit. Drag the sliders to tune the game while you play.\n//   • update() moves the paddles and the ball, and checks for points\n//   • draw()   paints the court, the paddles, the ball and the score\n\n// ---------- TRY CHANGING THESE (drag the sliders!) ----------\nconst paddleHeight = 60;  // @slider 30 120\nconst playerSpeed = 5;    // @slider 2 9\nconst ballSpeed = 4;      // @slider 2 8\nconst aiSpeed = 3;        // @slider 1 6\nconst winPoints = 7;      // @slider 1 15\n// ------------------------------------------------------------\n\ngame.background = \"#0f172a\";\n\nconst paddleWidth = 10;\nconst ballSize = 10;\nconst player = { x: 20, y: 130, w: paddleWidth, h: paddleHeight };\nconst ai = { x: 450, y: 130, w: paddleWidth, h: paddleHeight };\nconst ball = { x: 235, y: 155, w: ballSize, h: ballSize, vx: 0, vy: 0 };\n\nlet playerPoints = 0;\nlet aiPoints = 0;\nlet hits = 0;        // paddle hits in this rally: the ball speeds up with each one\nlet serveTimer = 0;  // short pause before each serve\nlet flash = 0;       // makes the ball flash white after a hit\nlet lastMouseY = 0;\nlet trail = [];      // the last few ball positions, for the glowing tail\n\nfunction setup() {\n  serve(1);\n}\n\n// Put the ball in the middle and send it toward `direction` (1 = AI, -1 = you).\nfunction serve(direction) {\n  ball.x = width / 2 - ballSize / 2;\n  ball.y = rand(100, 200);\n  ball.vx = direction * ballSpeed;\n  ball.vy = choice([-1, 1]) * rand(1, 2.5);\n  hits = 0;\n  trail = [];\n  serveTimer = 40;\n}\n\nfunction update() {\n  movePlayer();\n  moveAI();\n  if (flash > 0) flash--;\n  if (serveTimer > 0) {\n    serveTimer--;\n    return;\n  }\n  moveBall();\n}\n\nfunction movePlayer() {\n  if (keyDown(\"up\")) player.y -= playerSpeed;\n  if (keyDown(\"down\")) player.y += playerSpeed;\n  if (mouse.y !== lastMouseY) {       // the mouse took over\n    player.y = mouse.y - paddleHeight / 2;\n    lastMouseY = mouse.y;\n  }\n  player.y = clamp(player.y, 0, height - paddleHeight);\n}\n\nfunction moveAI() {\n  // aim for the ball when it comes our way, otherwise drift back to the middle\n  let target = height / 2 - ai.h / 2;\n  if (ball.vx > 0) target = ball.y + ballSize / 2 - ai.h / 2;\n  if (target > ai.y + 4) ai.y += aiSpeed;\n  if (target < ai.y - 4) ai.y -= aiSpeed;\n  ai.y = clamp(ai.y, 0, height - ai.h);\n}\n\nfunction moveBall() {\n  trail.push({ x: ball.x, y: ball.y });\n  if (trail.length > 8) trail.shift();\n\n  ball.x += ball.vx;\n  ball.y += ball.vy;\n\n  // bounce off the top and bottom walls\n  if (ball.y < 0) {\n    ball.y = 0;\n    ball.vy = Math.abs(ball.vy);\n    beep(220, 40);\n  }\n  if (ball.y > height - ballSize) {\n    ball.y = height - ballSize;\n    ball.vy = -Math.abs(ball.vy);\n    beep(220, 40);\n  }\n\n  // paddles (only when the ball is heading toward them)\n  if (ball.vx < 0 && hit(ball, player)) bounce(player, 1);\n  if (ball.vx > 0 && hit(ball, ai)) bounce(ai, -1);\n\n  // somebody missed?\n  if (ball.x < -ballSize) point(false);\n  if (ball.x > width) point(true);\n}\n\n// Send the ball back. Hitting it with the edge of the paddle makes a steeper angle.\nfunction bounce(paddle, direction) {\n  hits++;\n  const speed = Math.min(ballSpeed + hits * 0.3, 9);\n  const offset = (ball.y + ballSize / 2 - (paddle.y + paddle.h / 2)) / (paddle.h / 2); // -1 top ... +1 bottom\n  ball.vx = direction * speed;\n  ball.vy = offset * speed * 0.75 + rand(-0.5, 0.5);\n  if (Math.abs(ball.vy) < 1) ball.vy = ball.vy < 0 ? -1 : 1;  // never fly perfectly flat\n  ball.x = direction === 1 ? paddle.x + paddleWidth : paddle.x - ballSize;\n  flash = 6;\n  sound(\"click\");\n}\n\nfunction point(playerScored) {\n  if (playerScored) {\n    playerPoints++;\n    game.score = playerPoints;\n    sound(\"coin\");\n  } else {\n    aiPoints++;\n    sound(\"hit\");\n  }\n  if (playerPoints >= winPoints) game.win(\"You beat the AI \" + playerPoints + \" to \" + aiPoints);\n  else if (aiPoints >= winPoints) game.lose(\"The AI wins \" + aiPoints + \" to \" + playerPoints);\n  else serve(playerScored ? 1 : -1);  // serve toward whoever just lost the point\n}\n\nfunction draw() {\n  // dashed centre line\n  for (let y = 0; y < height; y += 20) rect(width / 2 - 2, y, 4, 10, \"#334155\");\n\n  // glowing tail, then the ball\n  for (let i = 0; i < trail.length; i++) circle(trail[i].x + 5, trail[i].y + 5, 2 + i * 0.4, \"rgba(253, 224, 71, 0.25)\");\n  circle(ball.x + 5, ball.y + 5, 6, flash > 0 ? \"#ffffff\" : \"#fde047\");\n\n  rect(player.x, player.y, paddleWidth, paddleHeight, \"#38bdf8\");\n  rect(ai.x, ai.y, paddleWidth, ai.h, \"#f472b6\");\n\n  // scoreboard: you (ninja) vs the AI (slime)\n  sprite(\"ninja\", 140, 28, 32);\n  text(playerPoints, 200, 30, \"#38bdf8\", 32, \"center\");\n  text(aiPoints, 280, 30, \"#f472b6\", 32, \"center\");\n  sprite(\"slime\", 308, 28, 32);\n\n  if (game.time < 5) text(\"↑ ↓ or the mouse to move  ·  first to \" + winPoints + \" wins\", width / 2, 296, \"#94a3b8\", 14, \"center\");\n}\n",
+   "python": "# 🏓 PONG: ↑ ↓ keys (or the mouse) move your paddle. Beat the AI to 7 points!\n# Press ▶ Run after you edit. Drag the sliders to tune the game while you play.\n#   * update() moves the paddles and the ball, and checks for points\n#   * draw()   paints the court, the paddles, the ball and the score\n\n# ---------- TRY CHANGING THESE (drag the sliders!) ----------\npaddle_height = 60   # @slider 30 120\nplayer_speed = 5     # @slider 2 9\nball_speed = 4       # @slider 2 8\nai_speed = 3         # @slider 1 6\nwin_points = 7       # @slider 1 15\n# ------------------------------------------------------------\n\ngame.background = \"#0f172a\"\n\npaddle_width = 10\nball_size = 10\nplayer = {\"x\": 20, \"y\": 130, \"w\": paddle_width, \"h\": paddle_height}\nai = {\"x\": 450, \"y\": 130, \"w\": paddle_width, \"h\": paddle_height}\nball = {\"x\": 235, \"y\": 155, \"w\": ball_size, \"h\": ball_size, \"vx\": 0, \"vy\": 0}\n\nplayer_points = 0\nai_points = 0\nhits = 0          # paddle hits in this rally: the ball speeds up with each one\nserve_timer = 0   # short pause before each serve\nflash = 0         # makes the ball flash white after a hit\nlast_mouse_y = 0\ntrail = []        # the last few ball positions, for the glowing tail\n\ndef setup():\n    serve(1)\n\n# Put the ball in the middle and send it toward `direction` (1 = AI, -1 = you).\ndef serve(direction):\n    global hits, trail, serve_timer\n    ball[\"x\"] = width / 2 - ball_size / 2\n    ball[\"y\"] = rand(100, 200)\n    ball[\"vx\"] = direction * ball_speed\n    ball[\"vy\"] = choice([-1, 1]) * rand(1, 2.5)\n    hits = 0\n    trail = []\n    serve_timer = 40\n\ndef update():\n    global flash, serve_timer\n    move_player()\n    move_ai()\n    if flash > 0:\n        flash -= 1\n    if serve_timer > 0:\n        serve_timer -= 1\n        return\n    move_ball()\n\ndef move_player():\n    global last_mouse_y\n    if key_down(\"up\"):\n        player[\"y\"] -= player_speed\n    if key_down(\"down\"):\n        player[\"y\"] += player_speed\n    if mouse.y != last_mouse_y:       # the mouse took over\n        player[\"y\"] = mouse.y - paddle_height / 2\n        last_mouse_y = mouse.y\n    player[\"y\"] = clamp(player[\"y\"], 0, height - paddle_height)\n\ndef move_ai():\n    # aim for the ball when it comes our way, otherwise drift back to the middle\n    target = height / 2 - ai[\"h\"] / 2\n    if ball[\"vx\"] > 0:\n        target = ball[\"y\"] + ball_size / 2 - ai[\"h\"] / 2\n    if target > ai[\"y\"] + 4:\n        ai[\"y\"] += ai_speed\n    if target < ai[\"y\"] - 4:\n        ai[\"y\"] -= ai_speed\n    ai[\"y\"] = clamp(ai[\"y\"], 0, height - ai[\"h\"])\n\ndef move_ball():\n    trail.append({\"x\": ball[\"x\"], \"y\": ball[\"y\"]})\n    if len(trail) > 8:\n        trail.pop(0)\n\n    ball[\"x\"] += ball[\"vx\"]\n    ball[\"y\"] += ball[\"vy\"]\n\n    # bounce off the top and bottom walls\n    if ball[\"y\"] < 0:\n        ball[\"y\"] = 0\n        ball[\"vy\"] = abs(ball[\"vy\"])\n        beep(220, 40)\n    if ball[\"y\"] > height - ball_size:\n        ball[\"y\"] = height - ball_size\n        ball[\"vy\"] = -abs(ball[\"vy\"])\n        beep(220, 40)\n\n    # paddles (only when the ball is heading toward them)\n    if ball[\"vx\"] < 0 and hit(ball, player):\n        bounce(player, 1)\n    if ball[\"vx\"] > 0 and hit(ball, ai):\n        bounce(ai, -1)\n\n    # somebody missed?\n    if ball[\"x\"] < -ball_size:\n        point(False)\n    if ball[\"x\"] > width:\n        point(True)\n\n# Send the ball back. Hitting it with the edge of the paddle makes a steeper angle.\ndef bounce(paddle, direction):\n    global hits, flash\n    hits += 1\n    speed = min(ball_speed + hits * 0.3, 9)\n    offset = (ball[\"y\"] + ball_size / 2 - (paddle[\"y\"] + paddle[\"h\"] / 2)) / (paddle[\"h\"] / 2)  # -1 top ... +1 bottom\n    ball[\"vx\"] = direction * speed\n    ball[\"vy\"] = offset * speed * 0.75 + rand(-0.5, 0.5)\n    if abs(ball[\"vy\"]) < 1:  # never fly perfectly flat\n        ball[\"vy\"] = -1 if ball[\"vy\"] < 0 else 1\n    if direction == 1:\n        ball[\"x\"] = paddle[\"x\"] + paddle_width\n    else:\n        ball[\"x\"] = paddle[\"x\"] - ball_size\n    flash = 6\n    sound(\"click\")\n\ndef point(player_scored):\n    global player_points, ai_points\n    if player_scored:\n        player_points += 1\n        game.score = player_points\n        sound(\"coin\")\n    else:\n        ai_points += 1\n        sound(\"hit\")\n    if player_points >= win_points:\n        game.win(\"You beat the AI \" + str(player_points) + \" to \" + str(ai_points))\n    elif ai_points >= win_points:\n        game.lose(\"The AI wins \" + str(ai_points) + \" to \" + str(player_points))\n    elif player_scored:\n        serve(1)    # serve toward whoever just lost the point\n    else:\n        serve(-1)\n\ndef draw():\n    # dashed centre line\n    for y in range(0, height, 20):\n        rect(width / 2 - 2, y, 4, 10, \"#334155\")\n\n    # glowing tail, then the ball\n    for i in range(len(trail)):\n        circle(trail[i][\"x\"] + 5, trail[i][\"y\"] + 5, 2 + i * 0.4, \"rgba(253, 224, 71, 0.25)\")\n    if flash > 0:\n        circle(ball[\"x\"] + 5, ball[\"y\"] + 5, 6, \"#ffffff\")\n    else:\n        circle(ball[\"x\"] + 5, ball[\"y\"] + 5, 6, \"#fde047\")\n\n    rect(player[\"x\"], player[\"y\"], paddle_width, paddle_height, \"#38bdf8\")\n    rect(ai[\"x\"], ai[\"y\"], paddle_width, ai[\"h\"], \"#f472b6\")\n\n    # scoreboard: you (ninja) vs the AI (slime)\n    sprite(\"ninja\", 140, 28, 32)\n    text(player_points, 200, 30, \"#38bdf8\", 32, \"center\")\n    text(ai_points, 280, 30, \"#f472b6\", 32, \"center\")\n    sprite(\"slime\", 308, 28, 32)\n\n    if game.time < 5:\n        text(\"↑ ↓ or the mouse to move  ·  first to \" + str(win_points) + \" wins\", width / 2, 296, \"#94a3b8\", 14, \"center\")\n"
+  }
+ },
+ {
+  "id": "breakout",
+  "kind": "canvas",
+  "order": 5,
+  "title": "Breakout",
+  "emoji": "🧱",
+  "blurb": "Bounce a ball off a paddle to smash a wall of bricks. Lists of bricks, bounce physics and lives.",
+  "skills": [
+   "lists of objects",
+   "bounce physics",
+   "lives and winning",
+   "loops"
+  ],
+  "missions": {
+   "javascript": [
+    {
+     "text": "Make the paddle wider (drag the paddleWidth slider to 120)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Break 5 bricks to score 50 points",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 50
+     }
+    },
+    {
+     "text": "Win the game: clear every brick (try brickRows = 2 for a quick win)",
+     "level": "medium",
+     "check": {
+      "kind": "win"
+     }
+    },
+    {
+     "text": "Make the top row of bricks worth double points",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Add a second ball that appears after you break 10 bricks",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make every 7th brick take two hits, and draw it in a darker colour after the first hit",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ],
+   "python": [
+    {
+     "text": "Make the paddle wider (drag the paddle_width slider to 120)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Break 5 bricks to score 50 points",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 50
+     }
+    },
+    {
+     "text": "Win the game: clear every brick (try brick_rows = 2 for a quick win)",
+     "level": "medium",
+     "check": {
+      "kind": "win"
+     }
+    },
+    {
+     "text": "Make the top row of bricks worth double points",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Add a second ball that appears after you break 10 bricks",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make every 7th brick take two hits, and draw it in a darker colour after the first hit",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ]
+  },
+  "code": {
+   "javascript": "// 🧱 BREAKOUT: ← → keys (or the mouse) move the paddle. SPACE (or a click) launches the ball.\n// Smash every brick without letting the ball fall! Press ▶ Run after you edit.\n//   • update() moves the paddle and the ball and breaks bricks\n//   • draw()   paints the bricks, the sparks, the paddle and the ball\n\n// ---------- TRY CHANGING THESE (drag the sliders!) ----------\nconst paddleWidth = 70;      // @slider 30 140\nconst paddleSpeed = 6;       // @slider 3 10\nconst ballSpeed = 4;         // @slider 2 7\nconst speedUp = 0.05;        // @slider 0 0.3 0.05\nconst brickRows = 5;         // @slider 2 8\nconst pointsPerBrick = 10;   // @slider 1 50\nconst startLives = 3;        // @slider 1 9\n// ------------------------------------------------------------\n\ngame.background = \"#0b1226\";\n\nconst rowColors = [\"#ef4444\", \"#f97316\", \"#facc15\", \"#22c55e\", \"#06b6d4\", \"#6366f1\", \"#a855f7\", \"#ec4899\"];\nconst paddle = { x: 205, y: 292, w: paddleWidth, h: 10 };\nconst ball = { x: 0, y: 0, w: 8, h: 8, vx: 0, vy: 0 };\n\nlet bricks = [];       // every brick still standing\nlet sparks = [];       // little pieces that fly out when a brick breaks\nlet launched = false;  // false = the ball is resting on the paddle\nlet broken = 0;        // bricks broken so far: the ball speeds up as this grows\nlet lastMouseX = 0;\n\nfunction setup() {\n  game.lives = startLives;\n  buildBricks();\n  resetBall();\n}\n\n// A grid of bricks: 9 columns and `brickRows` rows.\nfunction buildBricks() {\n  bricks = [];\n  for (let row = 0; row < brickRows; row++) {\n    for (let col = 0; col < 9; col++) {\n      bricks.push({ x: 26 + col * 48, y: 44 + row * 20, w: 44, h: 16, color: rowColors[row] });\n    }\n  }\n}\n\nfunction resetBall() {\n  launched = false;\n  ball.vx = 0;\n  ball.vy = 0;\n}\n\nfunction launch() {\n  launched = true;\n  ball.vx = choice([-1, 1]) * ballSpeed * 0.5;\n  ball.vy = -ballSpeed;\n  sound(\"jump\");\n}\n\nfunction update() {\n  movePaddle();\n  moveSparks();\n  if (!launched) {\n    ball.x = paddle.x + paddle.w / 2 - ball.w / 2;   // ride on the paddle\n    ball.y = paddle.y - ball.h;\n    if (keyPressed(\"space\") || mouse.pressed) launch();\n    return;\n  }\n  moveBall();\n}\n\nfunction movePaddle() {\n  if (keyDown(\"left\")) paddle.x -= paddleSpeed;\n  if (keyDown(\"right\")) paddle.x += paddleSpeed;\n  if (mouse.x !== lastMouseX) {        // the mouse took over\n    paddle.x = mouse.x - paddle.w / 2;\n    lastMouseX = mouse.x;\n  }\n  paddle.x = clamp(paddle.x, 0, width - paddle.w);\n}\n\nfunction moveBall() {\n  // Move sideways first, then up/down. That way we know WHICH side of a brick we hit.\n  ball.x += ball.vx;\n  if (ball.x < 0) { ball.x = 0; ball.vx = Math.abs(ball.vx); beep(300, 30); }\n  if (ball.x > width - ball.w) { ball.x = width - ball.w; ball.vx = -Math.abs(ball.vx); beep(300, 30); }\n  let b = brickAtBall();\n  if (b) { breakBrick(b); ball.vx = -ball.vx; }\n\n  ball.y += ball.vy;\n  if (ball.y < 0) { ball.y = 0; ball.vy = Math.abs(ball.vy); beep(300, 30); }\n  b = brickAtBall();\n  if (b) { breakBrick(b); ball.vy = -ball.vy; }\n\n  if (ball.vy > 0 && hit(ball, paddle)) bouncePaddle();\n  if (ball.y > height) loseLife();\n}\n\n// The first brick the ball is touching (or null).\nfunction brickAtBall() {\n  for (const b of bricks) {\n    if (hit(ball, b)) return b;\n  }\n  return null;\n}\n\nfunction breakBrick(b) {\n  bricks = bricks.filter((other) => other !== b);\n  broken++;\n  game.score += pointsPerBrick;\n  sound(\"coin\");\n  for (let i = 0; i < 6; i++) {\n    sparks.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: rand(-2, 2), vy: rand(-3, 0), life: 20, color: b.color });\n  }\n  if (bricks.length === 0) game.win(\"You cleared every brick!\");\n}\n\n// Where the ball lands on the paddle decides which way it flies.\nfunction bouncePaddle() {\n  const speed = Math.min(ballSpeed + broken * speedUp, 8);\n  const offset = (ball.x + ball.w / 2 - (paddle.x + paddle.w / 2)) / (paddle.w / 2);   // -1 left ... +1 right\n  ball.vx = offset * speed * 0.9 + rand(-0.3, 0.3);\n  if (Math.abs(ball.vx) < 0.5) ball.vx = ball.vx < 0 ? -0.5 : 0.5;   // never go perfectly straight up\n  ball.vy = -speed;\n  ball.y = paddle.y - ball.h;\n  sound(\"click\");\n}\n\nfunction loseLife() {\n  game.lives--;\n  sound(\"hit\");\n  if (game.lives <= 0) game.lose(\"Out of balls\");\n  else resetBall();\n}\n\nfunction moveSparks() {\n  for (const s of sparks) {\n    s.x += s.vx;\n    s.y += s.vy;\n    s.vy += 0.2;\n    s.life--;\n  }\n  sparks = sparks.filter((s) => s.life > 0);\n}\n\nfunction draw() {\n  for (const b of bricks) {\n    rect(b.x, b.y, b.w, b.h, b.color);\n    rect(b.x, b.y, b.w, 3, \"rgba(255, 255, 255, 0.3)\");   // a shiny top edge\n  }\n  for (const s of sparks) rect(s.x, s.y, 3, 3, s.color);\n\n  rect(paddle.x, paddle.y, paddle.w, paddle.h, \"#38bdf8\");\n  circle(ball.x + 4, ball.y + 4, 4, \"#ffffff\");\n\n  if (!launched) text(\"← → or the mouse: move   SPACE or click: launch\", width / 2, 250, \"#94a3b8\", 14, \"center\");\n}\n",
+   "python": "# 🧱 BREAKOUT: ← → keys (or the mouse) move the paddle. SPACE (or a click) launches the ball.\n# Smash every brick without letting the ball fall! Press ▶ Run after you edit.\n#   * update() moves the paddle and the ball and breaks bricks\n#   * draw()   paints the bricks, the sparks, the paddle and the ball\n\n# ---------- TRY CHANGING THESE (drag the sliders!) ----------\npaddle_width = 70       # @slider 30 140\npaddle_speed = 6        # @slider 3 10\nball_speed = 4          # @slider 2 7\nspeed_up = 0.05         # @slider 0 0.3 0.05\nbrick_rows = 5          # @slider 2 8\npoints_per_brick = 10   # @slider 1 50\nstart_lives = 3         # @slider 1 9\n# ------------------------------------------------------------\n\ngame.background = \"#0b1226\"\n\nrow_colors = [\"#ef4444\", \"#f97316\", \"#facc15\", \"#22c55e\", \"#06b6d4\", \"#6366f1\", \"#a855f7\", \"#ec4899\"]\npaddle = {\"x\": 205, \"y\": 292, \"w\": paddle_width, \"h\": 10}\nball = {\"x\": 0, \"y\": 0, \"w\": 8, \"h\": 8, \"vx\": 0, \"vy\": 0}\n\nbricks = []        # every brick still standing\nsparks = []        # little pieces that fly out when a brick breaks\nlaunched = False   # False = the ball is resting on the paddle\nbroken = 0         # bricks broken so far: the ball speeds up as this grows\nlast_mouse_x = 0\n\ndef setup():\n    game.lives = start_lives\n    build_bricks()\n    reset_ball()\n\n# A grid of bricks: 9 columns and `brick_rows` rows.\ndef build_bricks():\n    global bricks\n    bricks = []\n    for row in range(brick_rows):\n        for col in range(9):\n            bricks.append({\"x\": 26 + col * 48, \"y\": 44 + row * 20, \"w\": 44, \"h\": 16, \"color\": row_colors[row]})\n\ndef reset_ball():\n    global launched\n    launched = False\n    ball[\"vx\"] = 0\n    ball[\"vy\"] = 0\n\ndef launch():\n    global launched\n    launched = True\n    ball[\"vx\"] = choice([-1, 1]) * ball_speed * 0.5\n    ball[\"vy\"] = -ball_speed\n    sound(\"jump\")\n\ndef update():\n    move_paddle()\n    move_sparks()\n    if not launched:\n        ball[\"x\"] = paddle[\"x\"] + paddle[\"w\"] / 2 - ball[\"w\"] / 2   # ride on the paddle\n        ball[\"y\"] = paddle[\"y\"] - ball[\"h\"]\n        if key_pressed(\"space\") or mouse.pressed:\n            launch()\n        return\n    move_ball()\n\ndef move_paddle():\n    global last_mouse_x\n    if key_down(\"left\"):\n        paddle[\"x\"] -= paddle_speed\n    if key_down(\"right\"):\n        paddle[\"x\"] += paddle_speed\n    if mouse.x != last_mouse_x:        # the mouse took over\n        paddle[\"x\"] = mouse.x - paddle[\"w\"] / 2\n        last_mouse_x = mouse.x\n    paddle[\"x\"] = clamp(paddle[\"x\"], 0, width - paddle[\"w\"])\n\ndef move_ball():\n    # Move sideways first, then up/down. That way we know WHICH side of a brick we hit.\n    ball[\"x\"] += ball[\"vx\"]\n    if ball[\"x\"] < 0:\n        ball[\"x\"] = 0\n        ball[\"vx\"] = abs(ball[\"vx\"])\n        beep(300, 30)\n    if ball[\"x\"] > width - ball[\"w\"]:\n        ball[\"x\"] = width - ball[\"w\"]\n        ball[\"vx\"] = -abs(ball[\"vx\"])\n        beep(300, 30)\n    b = brick_at_ball()\n    if b:\n        break_brick(b)\n        ball[\"vx\"] = -ball[\"vx\"]\n\n    ball[\"y\"] += ball[\"vy\"]\n    if ball[\"y\"] < 0:\n        ball[\"y\"] = 0\n        ball[\"vy\"] = abs(ball[\"vy\"])\n        beep(300, 30)\n    b = brick_at_ball()\n    if b:\n        break_brick(b)\n        ball[\"vy\"] = -ball[\"vy\"]\n\n    if ball[\"vy\"] > 0 and hit(ball, paddle):\n        bounce_paddle()\n    if ball[\"y\"] > height:\n        lose_life()\n\n# The first brick the ball is touching (or None).\ndef brick_at_ball():\n    for b in bricks:\n        if hit(ball, b):\n            return b\n    return None\n\ndef break_brick(b):\n    global broken\n    bricks.remove(b)\n    broken += 1\n    game.score += points_per_brick\n    sound(\"coin\")\n    for i in range(6):\n        sparks.append({\"x\": b[\"x\"] + b[\"w\"] / 2, \"y\": b[\"y\"] + b[\"h\"] / 2, \"vx\": rand(-2, 2), \"vy\": rand(-3, 0), \"life\": 20, \"color\": b[\"color\"]})\n    if len(bricks) == 0:\n        game.win(\"You cleared every brick!\")\n\n# Where the ball lands on the paddle decides which way it flies.\ndef bounce_paddle():\n    speed = min(ball_speed + broken * speed_up, 8)\n    offset = (ball[\"x\"] + ball[\"w\"] / 2 - (paddle[\"x\"] + paddle[\"w\"] / 2)) / (paddle[\"w\"] / 2)   # -1 left ... +1 right\n    ball[\"vx\"] = offset * speed * 0.9 + rand(-0.3, 0.3)\n    if abs(ball[\"vx\"]) < 0.5:   # never go perfectly straight up\n        ball[\"vx\"] = -0.5 if ball[\"vx\"] < 0 else 0.5\n    ball[\"vy\"] = -speed\n    ball[\"y\"] = paddle[\"y\"] - ball[\"h\"]\n    sound(\"click\")\n\ndef lose_life():\n    game.lives -= 1\n    sound(\"hit\")\n    if game.lives <= 0:\n        game.lose(\"Out of balls\")\n    else:\n        reset_ball()\n\ndef move_sparks():\n    global sparks\n    for s in sparks:\n        s[\"x\"] += s[\"vx\"]\n        s[\"y\"] += s[\"vy\"]\n        s[\"vy\"] += 0.2\n        s[\"life\"] -= 1\n    sparks = [s for s in sparks if s[\"life\"] > 0]\n\ndef draw():\n    for b in bricks:\n        rect(b[\"x\"], b[\"y\"], b[\"w\"], b[\"h\"], b[\"color\"])\n        rect(b[\"x\"], b[\"y\"], b[\"w\"], 3, \"rgba(255, 255, 255, 0.3)\")   # a shiny top edge\n    for s in sparks:\n        rect(s[\"x\"], s[\"y\"], 3, 3, s[\"color\"])\n\n    rect(paddle[\"x\"], paddle[\"y\"], paddle[\"w\"], paddle[\"h\"], \"#38bdf8\")\n    circle(ball[\"x\"] + 4, ball[\"y\"] + 4, 4, \"#ffffff\")\n\n    if not launched:\n        text(\"← → or the mouse: move   SPACE or click: launch\", width / 2, 250, \"#94a3b8\", 14, \"center\")\n"
+  }
+ },
+ {
+  "id": "gem-jumper",
+  "kind": "canvas",
+  "order": 6,
+  "title": "Gem Jumper",
+  "emoji": "💎",
+  "blurb": "A platformer: gravity, jumping, landing on platforms and stomping slimes.",
+  "skills": [
+   "gravity and velocity",
+   "collisions",
+   "lists of objects",
+   "lives and winning"
+  ],
+  "missions": {
+   "javascript": [
+    {
+     "text": "Moon mode: set gravity to 0.3 and jump super high",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the ninja twice as fast (moveSpeed) and the slimes slower (slimeSpeed)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Grab 3 gems (score 30)",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 30
+     }
+    },
+    {
+     "text": "Make every gem worth 20 points instead of 10",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Collect every gem to win",
+     "level": "medium",
+     "check": {
+      "kind": "win"
+     }
+    },
+    {
+     "text": "Add a double jump: let the ninja jump once more while in the air",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ],
+   "python": [
+    {
+     "text": "Moon mode: set gravity to 0.3 and jump super high",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the ninja twice as fast (move_speed) and the slimes slower (slime_speed)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Grab 3 gems (score 30)",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 30
+     }
+    },
+    {
+     "text": "Make every gem worth 20 points instead of 10",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Collect every gem to win",
+     "level": "medium",
+     "check": {
+      "kind": "win"
+     }
+    },
+    {
+     "text": "Add a double jump: let the ninja jump once more while in the air",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ]
+  },
+  "code": {
+   "javascript": "// 💎 GEM JUMPER: jump between platforms, grab every gem and dodge the slimes!\n// Left / Right move. Up or Space jumps (only when you are standing on something).\n// Land on a slime's head to squash it. Collect all the gems to win.\n\n// ---------- TRY CHANGING THESE (drag the sliders!) ----------\nconst gravity = 0.6;      // @slider 0.2 1.5 0.1\nconst jumpPower = 11;     // @slider 6 16 1\nconst moveSpeed = 4;      // @slider 1 8 1\nconst slimeSpeed = 1.5;   // @slider 0 4 0.5\n// ------------------------------------------------------------\n\nconst size = 32;          // the ninja is 32 x 32 pixels\nconst floorY = 288;\n\n// Every platform is a rectangle: x, y is the top-left corner.\nconst platforms = [\n  { x: 0, y: floorY, w: 480, h: 32 },   // the floor\n  { x: 80, y: 216, w: 100, h: 12 },\n  { x: 240, y: 160, w: 100, h: 12 },\n  { x: 380, y: 210, w: 90, h: 12 },\n  { x: 20, y: 146, w: 100, h: 12 },\n  { x: 300, y: 90, w: 100, h: 12 },\n];\n\nlet player, gems, slimes;\n\nfunction setup() {\n  game.background = \"#101a33\";\n  game.lives = 3;\n  player = { x: 20, y: floorY - size, w: size, h: size, vy: 0, onGround: true, facingLeft: false, hurt: 0 };\n  gems = [\n    { x: 40, y: 260, w: 24, h: 24 },\n    { x: 440, y: 260, w: 24, h: 24 },\n    { x: 120, y: 188, w: 24, h: 24 },\n    { x: 280, y: 132, w: 24, h: 24 },\n    { x: 410, y: 182, w: 24, h: 24 },\n    { x: 60, y: 118, w: 24, h: 24 },\n    { x: 340, y: 62, w: 24, h: 24 },\n  ];\n  // left and right are how far each slime walks before turning around\n  slimes = [\n    { x: 200, y: floorY - 28, w: 28, h: 28, left: 150, right: 330, dir: 1, dead: 0 },\n    { x: 400, y: 210 - 28, w: 28, h: 28, left: 380, right: 442, dir: -1, dead: 0 },\n  ];\n}\n\nfunction update() {\n  movePlayer();\n  applyGravity();\n  collectGems();\n  moveSlimes();\n  checkSlimes();\n  if (player.hurt > 0) player.hurt--;\n  if (gems.length === 0) {\n    sound(\"win\");\n    game.win(\"Every gem collected!\");\n  }\n}\n\n// -- movement --\nfunction movePlayer() {\n  if (keyDown(\"left\")) { player.x -= moveSpeed; player.facingLeft = true; }\n  if (keyDown(\"right\")) { player.x += moveSpeed; player.facingLeft = false; }\n  player.x = clamp(player.x, 0, width - size);\n\n  const wantsJump = keyPressed(\"up\") || keyPressed(\"space\");\n  if (wantsJump && player.onGround) {\n    player.vy = -jumpPower;\n    sound(\"jump\");\n  }\n}\n\n// -- gravity and landing --\nfunction applyGravity() {\n  const oldBottom = player.y + size;\n  player.vy += gravity;\n  player.y += player.vy;\n  player.onGround = false;\n  for (const p of platforms) {\n    const newBottom = player.y + size;\n    const overPlatform = player.x + size > p.x && player.x < p.x + p.w;\n    const crossedTop = oldBottom <= p.y && newBottom >= p.y;\n    // you can jump up through a platform, but you land on top of it when falling\n    if (player.vy >= 0 && overPlatform && crossedTop) {\n      player.y = p.y - size;\n      player.vy = 0;\n      player.onGround = true;\n    }\n  }\n}\n\n// -- gems --\nfunction collectGems() {\n  for (const g of gems) {\n    if (hit(player, g)) {\n      game.score += 10;\n      sound(\"coin\");\n    }\n  }\n  gems = gems.filter((g) => !hit(player, g));\n}\n\n// -- slimes --\nfunction moveSlimes() {\n  for (const s of slimes) {\n    if (s.dead > 0) { s.dead--; continue; }\n    s.x += slimeSpeed * s.dir;\n    if (s.x < s.left || s.x > s.right) {\n      s.dir = -s.dir;\n      s.x = clamp(s.x, s.left, s.right);\n    }\n  }\n}\n\nfunction checkSlimes() {\n  for (const s of slimes) {\n    if (s.dead > 0 || !hit(player, s)) continue;\n    const stomping = player.vy > 0 && player.y + size - s.y < 16;\n    if (stomping) {\n      s.dead = 180;         // gone for 3 seconds, then it comes back\n      player.vy = -7;       // bounce!\n      game.score += 5;\n      sound(\"hit\");\n    } else if (player.hurt === 0) {\n      game.lives -= 1;\n      player.hurt = 90;     // 1.5 seconds where nothing can hurt you\n      player.vy = -6;\n      beep(180, 200);\n    }\n  }\n}\n\n// -- drawing --\nfunction draw() {\n  for (const p of platforms) {\n    rect(p.x, p.y, p.w, p.h, p === platforms[0] ? \"#1e293b\" : \"#475569\");\n    rect(p.x, p.y, p.w, 3, \"#94a3b8\");\n  }\n  for (const g of gems) {\n    const bob = Math.sin(game.frame / 10 + g.x) * 3;\n    sprite(\"gem\", g.x, g.y + bob, g.w);\n  }\n  for (const s of slimes) {\n    if (s.dead === 0) sprite(\"slime\", s.x, s.y, s.w, s.dir < 0);\n  }\n  if (player.hurt % 8 < 4) sprite(\"ninja\", player.x, player.y, size, player.facingLeft);\n  text(\"Gems left: \" + gems.length, width / 2, 8, \"#94a3b8\", 14, \"center\");\n  if (game.time < 4) text(\"Arrows move, Up / Space jumps\", width / 2, 40, \"#e2e8f0\", 14, \"center\");\n}\n",
+   "python": "# 💎 GEM JUMPER: jump between platforms, grab every gem and dodge the slimes!\n# Left / Right move. Up or Space jumps (only when you are standing on something).\n# Land on a slime's head to squash it. Collect all the gems to win.\nimport math\n\n# ---------- TRY CHANGING THESE (drag the sliders!) ----------\ngravity = 0.6       # @slider 0.2 1.5 0.1\njump_power = 11     # @slider 6 16 1\nmove_speed = 4      # @slider 1 8 1\nslime_speed = 1.5   # @slider 0 4 0.5\n# ------------------------------------------------------------\n\nsize = 32           # the ninja is 32 x 32 pixels\nfloor_y = 288\n\n# Every platform is a dictionary: x, y is the top-left corner.\nplatforms = [\n    {\"x\": 0, \"y\": floor_y, \"w\": 480, \"h\": 32},   # the floor\n    {\"x\": 80, \"y\": 216, \"w\": 100, \"h\": 12},\n    {\"x\": 240, \"y\": 160, \"w\": 100, \"h\": 12},\n    {\"x\": 380, \"y\": 210, \"w\": 90, \"h\": 12},\n    {\"x\": 20, \"y\": 146, \"w\": 100, \"h\": 12},\n    {\"x\": 300, \"y\": 90, \"w\": 100, \"h\": 12},\n]\n\nplayer = {}\ngems = []\nslimes = []\n\ndef setup():\n    global player, gems, slimes\n    game.background = \"#101a33\"\n    game.lives = 3\n    player = {\"x\": 20, \"y\": floor_y - size, \"w\": size, \"h\": size, \"vy\": 0, \"on_ground\": True, \"facing_left\": False, \"hurt\": 0}\n    gems = [\n        {\"x\": 40, \"y\": 260, \"w\": 24, \"h\": 24},\n        {\"x\": 440, \"y\": 260, \"w\": 24, \"h\": 24},\n        {\"x\": 120, \"y\": 188, \"w\": 24, \"h\": 24},\n        {\"x\": 280, \"y\": 132, \"w\": 24, \"h\": 24},\n        {\"x\": 410, \"y\": 182, \"w\": 24, \"h\": 24},\n        {\"x\": 60, \"y\": 118, \"w\": 24, \"h\": 24},\n        {\"x\": 340, \"y\": 62, \"w\": 24, \"h\": 24},\n    ]\n    # left and right are how far each slime walks before turning around\n    slimes = [\n        {\"x\": 200, \"y\": floor_y - 28, \"w\": 28, \"h\": 28, \"left\": 150, \"right\": 330, \"dir\": 1, \"dead\": 0},\n        {\"x\": 400, \"y\": 210 - 28, \"w\": 28, \"h\": 28, \"left\": 380, \"right\": 442, \"dir\": -1, \"dead\": 0},\n    ]\n\ndef update():\n    move_player()\n    apply_gravity()\n    collect_gems()\n    move_slimes()\n    check_slimes()\n    if player[\"hurt\"] > 0:\n        player[\"hurt\"] -= 1\n    if len(gems) == 0:\n        sound(\"win\")\n        game.win(\"Every gem collected!\")\n\n# -- movement --\ndef move_player():\n    if key_down(\"left\"):\n        player[\"x\"] -= move_speed\n        player[\"facing_left\"] = True\n    if key_down(\"right\"):\n        player[\"x\"] += move_speed\n        player[\"facing_left\"] = False\n    player[\"x\"] = clamp(player[\"x\"], 0, width - size)\n\n    wants_jump = key_pressed(\"up\") or key_pressed(\"space\")\n    if wants_jump and player[\"on_ground\"]:\n        player[\"vy\"] = -jump_power\n        sound(\"jump\")\n\n# -- gravity and landing --\ndef apply_gravity():\n    old_bottom = player[\"y\"] + size\n    player[\"vy\"] += gravity\n    player[\"y\"] += player[\"vy\"]\n    player[\"on_ground\"] = False\n    for p in platforms:\n        new_bottom = player[\"y\"] + size\n        over_platform = player[\"x\"] + size > p[\"x\"] and player[\"x\"] < p[\"x\"] + p[\"w\"]\n        crossed_top = old_bottom <= p[\"y\"] and new_bottom >= p[\"y\"]\n        # you can jump up through a platform, but you land on top of it when falling\n        if player[\"vy\"] >= 0 and over_platform and crossed_top:\n            player[\"y\"] = p[\"y\"] - size\n            player[\"vy\"] = 0\n            player[\"on_ground\"] = True\n\n# -- gems --\ndef collect_gems():\n    for g in list(gems):\n        if hit(player, g):\n            gems.remove(g)\n            game.score += 10\n            sound(\"coin\")\n\n# -- slimes --\ndef move_slimes():\n    for s in slimes:\n        if s[\"dead\"] > 0:\n            s[\"dead\"] -= 1\n            continue\n        s[\"x\"] += slime_speed * s[\"dir\"]\n        if s[\"x\"] < s[\"left\"] or s[\"x\"] > s[\"right\"]:\n            s[\"dir\"] = -s[\"dir\"]\n            s[\"x\"] = clamp(s[\"x\"], s[\"left\"], s[\"right\"])\n\ndef check_slimes():\n    for s in slimes:\n        if s[\"dead\"] > 0 or not hit(player, s):\n            continue\n        stomping = player[\"vy\"] > 0 and player[\"y\"] + size - s[\"y\"] < 16\n        if stomping:\n            s[\"dead\"] = 180         # gone for 3 seconds, then it comes back\n            player[\"vy\"] = -7       # bounce!\n            game.score += 5\n            sound(\"hit\")\n        elif player[\"hurt\"] == 0:\n            game.lives -= 1\n            player[\"hurt\"] = 90     # 1.5 seconds where nothing can hurt you\n            player[\"vy\"] = -6\n            beep(180, 200)\n\n# -- drawing --\ndef draw():\n    for i, p in enumerate(platforms):\n        rect(p[\"x\"], p[\"y\"], p[\"w\"], p[\"h\"], \"#1e293b\" if i == 0 else \"#475569\")\n        rect(p[\"x\"], p[\"y\"], p[\"w\"], 3, \"#94a3b8\")\n    for g in gems:\n        bob = math.sin(game.frame / 10 + g[\"x\"]) * 3\n        sprite(\"gem\", g[\"x\"], g[\"y\"] + bob, g[\"w\"])\n    for s in slimes:\n        if s[\"dead\"] == 0:\n            sprite(\"slime\", s[\"x\"], s[\"y\"], s[\"w\"], s[\"dir\"] < 0)\n    if player[\"hurt\"] % 8 < 4:\n        sprite(\"ninja\", player[\"x\"], player[\"y\"], size, player[\"facing_left\"])\n    text(\"Gems left: \" + str(len(gems)), width / 2, 8, \"#94a3b8\", 14, \"center\")\n    if game.time < 4:\n        text(\"Arrows move, Up / Space jumps\", width / 2, 40, \"#e2e8f0\", 14, \"center\")\n"
+  }
+ },
+ {
+  "id": "slime-blaster",
+  "kind": "canvas",
+  "order": 7,
+  "title": "Slime Blaster",
+  "emoji": "🛸",
+  "blurb": "A space-shooter: bullets, waves of enemies, bombs and explosions.",
+  "skills": [
+   "lists of objects",
+   "cooldown timers",
+   "collisions",
+   "difficulty that grows"
+  ],
+  "missions": {
+   "javascript": [
+    {
+     "text": "Shoot much faster: drop shootDelay to 6 (drag the slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Blast 10 slimes (score 100)",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 100
+     }
+    },
+    {
+     "text": "Survive for 20 seconds",
+     "level": "beginner",
+     "check": {
+      "kind": "survive",
+      "seconds": 20
+     }
+    },
+    {
+     "text": "Make bats worth 50 points instead of 20",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Fire two bullets at once, one on each side of the ninja",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Add a boss: a giant dragon sprite with 15 hp that shows up in the last wave",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ],
+   "python": [
+    {
+     "text": "Shoot much faster: drop shoot_delay to 6 (drag the slider)",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Blast 10 slimes (score 100)",
+     "level": "beginner",
+     "check": {
+      "kind": "score",
+      "n": 100
+     }
+    },
+    {
+     "text": "Survive for 20 seconds",
+     "level": "beginner",
+     "check": {
+      "kind": "survive",
+      "seconds": 20
+     }
+    },
+    {
+     "text": "Make bats worth 50 points instead of 20",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Fire two bullets at once, one on each side of the ninja",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Add a boss: a giant dragon sprite with 15 hp that shows up in the last wave",
+     "level": "hard",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ]
+  },
+  "code": {
+   "javascript": "// 🛸 SLIME BLASTER: shoot the slimes and bats before they reach the red line!\n// Left / Right move. Hold Space to shoot. Survive 3 waves to win.\n// Slimes march sideways and step down. Some of them drop bombs, so keep moving!\n\n// ---------- TRY CHANGING THESE (drag the sliders!) ----------\nconst playerSpeed = 5;    // @slider 2 9 1\nconst shootDelay = 15;    // @slider 5 40 1\nconst bulletSpeed = 8;    // @slider 3 14 1\nconst enemySpeed = 1;     // @slider 0.5 3 0.5\nconst bombDelay = 80;     // @slider 30 200 10\nconst totalWaves = 3;     // @slider 1 6 1\n// ------------------------------------------------------------\n\nconst dangerLine = 272;   // an enemy that reaches this line costs a life\n\nlet player, bullets, bombs, enemies, particles;\nlet wave, direction, cooldown, banner, flash;\n\nfunction setup() {\n  game.background = \"#0a0f24\";\n  game.lives = 3;\n  player = { x: 224, y: 280, w: 32, h: 32, hurt: 0 };\n  bullets = [];\n  bombs = [];\n  particles = [];\n  wave = 1;\n  cooldown = 0;\n  flash = 0;\n  spawnWave();\n}\n\n// A wave is a grid of enemies. Later waves have more rows and tougher bats (2 hits).\nfunction spawnWave() {\n  enemies = [];\n  direction = 1;\n  banner = 90;\n  const rows = Math.min(wave + 1, 5);\n  for (let r = 0; r < rows; r++) {\n    for (let c = 0; c < 6; c++) {\n      const kind = r < wave - 1 ? \"bat\" : \"slime\";\n      enemies.push({ x: 40 + c * 44, y: 40 + r * 36, w: 28, h: 28, kind: kind, hp: kind === \"bat\" ? 2 : 1 });\n    }\n  }\n}\n\nfunction update() {\n  if (flash > 0) flash--;\n  if (player.hurt > 0) player.hurt--;\n  movePlayer();\n  shoot();\n  moveBullets();\n  if (banner > 0) {\n    banner--;                 // enemies wait while the wave banner shows\n  } else {\n    moveEnemies();\n    dropBombs();\n  }\n  moveBombs();\n  checkBulletHits();\n  checkBreach();\n  updateParticles();\n  checkWaveClear();\n}\n\n// -- player --\nfunction movePlayer() {\n  if (keyDown(\"left\")) player.x -= playerSpeed;\n  if (keyDown(\"right\")) player.x += playerSpeed;\n  player.x = clamp(player.x, 0, width - player.w);\n}\n\nfunction shoot() {\n  cooldown--;\n  if (keyDown(\"space\") && cooldown <= 0) {\n    bullets.push({ x: player.x + 14, y: player.y, w: 4, h: 12 });\n    cooldown = shootDelay;\n    sound(\"shoot\");\n  }\n}\n\nfunction moveBullets() {\n  for (const b of bullets) b.y -= bulletSpeed;\n  bullets = bullets.filter((b) => b.y > -12);\n}\n\n// -- enemies --\nfunction moveEnemies() {\n  const speed = enemySpeed * (1 + 0.3 * (wave - 1));   // each wave is a bit faster\n  let atEdge = false;\n  for (const e of enemies) {\n    e.x += speed * direction;\n    if (e.x < 4 || e.x + e.w > width - 4) atEdge = true;\n  }\n  if (atEdge) {\n    direction = -direction;\n    for (const e of enemies) {\n      e.x -= speed * -direction;   // undo the step that went too far\n      e.y += 14;                   // and step down\n    }\n  }\n}\n\nfunction dropBombs() {\n  const delay = Math.max(20, Math.floor(bombDelay / (1 + 0.3 * (wave - 1))));\n  if (game.frame % delay === 0 && enemies.length > 0) {\n    const e = choice(enemies);\n    bombs.push({ x: e.x + 11, y: e.y + e.h, w: 6, h: 12 });\n  }\n}\n\nfunction moveBombs() {\n  for (const b of bombs) {\n    b.y += 3;\n    if (hit(b, player)) {\n      b.y = 999;                   // used up\n      if (player.hurt === 0) {\n        player.hurt = 60;\n        loseLife();\n      }\n    }\n  }\n  bombs = bombs.filter((b) => b.y < height);\n}\n\n// -- hits --\nfunction checkBulletHits() {\n  const flying = [];\n  for (const b of bullets) {\n    let spent = false;\n    for (const e of enemies) {\n      if (e.hp <= 0 || !hit(b, e)) continue;\n      e.hp--;\n      spent = true;\n      if (e.hp <= 0) {\n        game.score += e.kind === \"bat\" ? 20 : 10;\n        explode(e.x + 14, e.y + 14, 12, e.kind === \"bat\" ? \"#c4b5fd\" : \"#86efac\");\n        sound(\"coin\");\n      } else {\n        explode(b.x, b.y, 4, \"#ffffff\");\n      }\n      break;\n    }\n    if (!spent) flying.push(b);\n  }\n  bullets = flying;\n  enemies = enemies.filter((e) => e.hp > 0);\n}\n\nfunction checkBreach() {\n  for (const e of enemies) {\n    if (e.y + e.h >= dangerLine) {\n      e.hp = 0;\n      explode(e.x + 14, e.y + 14, 12, \"#fb7185\");\n      loseLife();\n    }\n  }\n  enemies = enemies.filter((e) => e.hp > 0);\n}\n\nfunction loseLife() {\n  game.lives -= 1;\n  flash = 12;\n  sound(\"hit\");\n}\n\nfunction checkWaveClear() {\n  if (enemies.length > 0 || banner > 0) return;\n  if (wave >= totalWaves) {\n    sound(\"win\");\n    game.win(\"All \" + totalWaves + \" waves cleared!\");\n  } else {\n    wave++;\n    game.score += 50;               // wave bonus\n    sound(\"powerup\");\n    spawnWave();\n  }\n}\n\n// -- little explosions --\nfunction explode(x, y, count, color) {\n  for (let i = 0; i < count; i++) {\n    particles.push({ x: x, y: y, vx: rand(-3, 3), vy: rand(-3, 3), life: randInt(15, 30), color: color });\n  }\n}\n\nfunction updateParticles() {\n  for (const p of particles) {\n    p.x += p.vx;\n    p.y += p.vy;\n    p.life--;\n  }\n  particles = particles.filter((p) => p.life > 0);\n}\n\n// -- drawing --\nfunction draw() {\n  if (flash > 0) rect(0, 0, width, height, \"#3b1020\");\n  line(0, dangerLine, width, dangerLine, \"#7f1d1d\", 1);\n  for (const e of enemies) sprite(e.kind, e.x, e.y, e.w);\n  for (const b of bullets) rect(b.x, b.y, b.w, b.h, \"#fde047\");\n  for (const b of bombs) rect(b.x, b.y, b.w, b.h, \"#fb7185\");\n  for (const p of particles) rect(p.x, p.y, 3, 3, p.color);\n  if (player.hurt % 8 < 4) sprite(\"ninja\", player.x, player.y, player.w);\n  text(\"Wave \" + wave + \"/\" + totalWaves, width / 2, 8, \"#94a3b8\", 14, \"center\");\n  if (banner > 0) text(\"Wave \" + wave, width / 2, 140, \"#facc15\", 32, \"center\");\n  if (game.time < 4) text(\"Left / Right move, hold Space to shoot\", width / 2, 245, \"#e2e8f0\", 14, \"center\");\n}\n",
+   "python": "# 🛸 SLIME BLASTER: shoot the slimes and bats before they reach the red line!\n# Left / Right move. Hold Space to shoot. Survive 3 waves to win.\n# Slimes march sideways and step down. Some of them drop bombs, so keep moving!\n\n# ---------- TRY CHANGING THESE (drag the sliders!) ----------\nplayer_speed = 5    # @slider 2 9 1\nshoot_delay = 15    # @slider 5 40 1\nbullet_speed = 8    # @slider 3 14 1\nenemy_speed = 1     # @slider 0.5 3 0.5\nbomb_delay = 80     # @slider 30 200 10\ntotal_waves = 3     # @slider 1 6 1\n# ------------------------------------------------------------\n\ndanger_line = 272   # an enemy that reaches this line costs a life\n\nplayer = {}\nbullets = []\nbombs = []\nenemies = []\nparticles = []\nwave = 1\ndirection = 1\ncooldown = 0\nbanner = 0\nflash = 0\n\ndef setup():\n    global player, bullets, bombs, particles, wave, cooldown, flash\n    game.background = \"#0a0f24\"\n    game.lives = 3\n    player = {\"x\": 224, \"y\": 280, \"w\": 32, \"h\": 32, \"hurt\": 0}\n    bullets = []\n    bombs = []\n    particles = []\n    wave = 1\n    cooldown = 0\n    flash = 0\n    spawn_wave()\n\n# A wave is a grid of enemies. Later waves have more rows and tougher bats (2 hits).\ndef spawn_wave():\n    global enemies, direction, banner\n    enemies = []\n    direction = 1\n    banner = 90\n    rows = min(wave + 1, 5)\n    for r in range(rows):\n        for c in range(6):\n            kind = \"bat\" if r < wave - 1 else \"slime\"\n            hp = 2 if kind == \"bat\" else 1\n            enemies.append({\"x\": 40 + c * 44, \"y\": 40 + r * 36, \"w\": 28, \"h\": 28, \"kind\": kind, \"hp\": hp})\n\ndef update():\n    global flash, banner\n    if flash > 0:\n        flash -= 1\n    if player[\"hurt\"] > 0:\n        player[\"hurt\"] -= 1\n    move_player()\n    shoot()\n    move_bullets()\n    if banner > 0:\n        banner -= 1                 # enemies wait while the wave banner shows\n    else:\n        move_enemies()\n        drop_bombs()\n    move_bombs()\n    check_bullet_hits()\n    check_breach()\n    update_particles()\n    check_wave_clear()\n\n# -- player --\ndef move_player():\n    if key_down(\"left\"):\n        player[\"x\"] -= player_speed\n    if key_down(\"right\"):\n        player[\"x\"] += player_speed\n    player[\"x\"] = clamp(player[\"x\"], 0, width - player[\"w\"])\n\ndef shoot():\n    global cooldown\n    cooldown -= 1\n    if key_down(\"space\") and cooldown <= 0:\n        bullets.append({\"x\": player[\"x\"] + 14, \"y\": player[\"y\"], \"w\": 4, \"h\": 12})\n        cooldown = shoot_delay\n        sound(\"shoot\")\n\ndef move_bullets():\n    global bullets\n    for b in bullets:\n        b[\"y\"] -= bullet_speed\n    bullets = [b for b in bullets if b[\"y\"] > -12]\n\n# -- enemies --\ndef move_enemies():\n    global direction\n    speed = enemy_speed * (1 + 0.3 * (wave - 1))   # each wave is a bit faster\n    at_edge = False\n    for e in enemies:\n        e[\"x\"] += speed * direction\n        if e[\"x\"] < 4 or e[\"x\"] + e[\"w\"] > width - 4:\n            at_edge = True\n    if at_edge:\n        direction = -direction\n        for e in enemies:\n            e[\"x\"] -= speed * -direction   # undo the step that went too far\n            e[\"y\"] += 14                   # and step down\n\ndef drop_bombs():\n    delay = max(20, int(bomb_delay / (1 + 0.3 * (wave - 1))))\n    if game.frame % delay == 0 and len(enemies) > 0:\n        e = choice(enemies)\n        bombs.append({\"x\": e[\"x\"] + 11, \"y\": e[\"y\"] + e[\"h\"], \"w\": 6, \"h\": 12})\n\ndef move_bombs():\n    global bombs\n    for b in bombs:\n        b[\"y\"] += 3\n        if hit(b, player):\n            b[\"y\"] = 999                   # used up\n            if player[\"hurt\"] == 0:\n                player[\"hurt\"] = 60\n                lose_life()\n    bombs = [b for b in bombs if b[\"y\"] < height]\n\n# -- hits --\ndef check_bullet_hits():\n    global bullets, enemies\n    flying = []\n    for b in bullets:\n        spent = False\n        for e in enemies:\n            if e[\"hp\"] <= 0 or not hit(b, e):\n                continue\n            e[\"hp\"] -= 1\n            spent = True\n            if e[\"hp\"] <= 0:\n                game.score += 20 if e[\"kind\"] == \"bat\" else 10\n                explode(e[\"x\"] + 14, e[\"y\"] + 14, 12, \"#c4b5fd\" if e[\"kind\"] == \"bat\" else \"#86efac\")\n                sound(\"coin\")\n            else:\n                explode(b[\"x\"], b[\"y\"], 4, \"#ffffff\")\n            break\n        if not spent:\n            flying.append(b)\n    bullets = flying\n    enemies = [e for e in enemies if e[\"hp\"] > 0]\n\ndef check_breach():\n    global enemies\n    for e in enemies:\n        if e[\"y\"] + e[\"h\"] >= danger_line:\n            e[\"hp\"] = 0\n            explode(e[\"x\"] + 14, e[\"y\"] + 14, 12, \"#fb7185\")\n            lose_life()\n    enemies = [e for e in enemies if e[\"hp\"] > 0]\n\ndef lose_life():\n    global flash\n    game.lives -= 1\n    flash = 12\n    sound(\"hit\")\n\ndef check_wave_clear():\n    global wave\n    if len(enemies) > 0 or banner > 0:\n        return\n    if wave >= total_waves:\n        sound(\"win\")\n        game.win(\"All \" + str(total_waves) + \" waves cleared!\")\n    else:\n        wave += 1\n        game.score += 50                   # wave bonus\n        sound(\"powerup\")\n        spawn_wave()\n\n# -- little explosions --\ndef explode(x, y, count, color):\n    for i in range(count):\n        particles.append({\"x\": x, \"y\": y, \"vx\": rand(-3, 3), \"vy\": rand(-3, 3), \"life\": rand_int(15, 30), \"color\": color})\n\ndef update_particles():\n    global particles\n    for p in particles:\n        p[\"x\"] += p[\"vx\"]\n        p[\"y\"] += p[\"vy\"]\n        p[\"life\"] -= 1\n    particles = [p for p in particles if p[\"life\"] > 0]\n\n# -- drawing --\ndef draw():\n    if flash > 0:\n        rect(0, 0, width, height, \"#3b1020\")\n    line(0, danger_line, width, danger_line, \"#7f1d1d\", 1)\n    for e in enemies:\n        sprite(e[\"kind\"], e[\"x\"], e[\"y\"], e[\"w\"])\n    for b in bullets:\n        rect(b[\"x\"], b[\"y\"], b[\"w\"], b[\"h\"], \"#fde047\")\n    for b in bombs:\n        rect(b[\"x\"], b[\"y\"], b[\"w\"], b[\"h\"], \"#fb7185\")\n    for p in particles:\n        rect(p[\"x\"], p[\"y\"], 3, 3, p[\"color\"])\n    if player[\"hurt\"] % 8 < 4:\n        sprite(\"ninja\", player[\"x\"], player[\"y\"], player[\"w\"])\n    text(\"Wave \" + str(wave) + \"/\" + str(total_waves), width / 2, 8, \"#94a3b8\", 14, \"center\")\n    if banner > 0:\n        text(\"Wave \" + str(wave), width / 2, 140, \"#facc15\", 32, \"center\")\n    if game.time < 4:\n        text(\"Left / Right move, hold Space to shoot\", width / 2, 245, \"#e2e8f0\", 14, \"center\")\n"
+  }
+ },
+ {
+  "id": "guess-bot",
+  "kind": "text",
+  "order": 11,
+  "title": "Number Guessing Bot",
+  "emoji": "🤖",
+  "blurb": "while loops, if/elif/else and binary search, the idea behind fast lookups.",
+  "skills": [
+   "while loops",
+   "if / elif / else",
+   "binary search"
+  ],
+  "missions": {
+   "python": [
+    {
+     "text": "Try a range of 1 to 1000: how many guesses?",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Change the seed to get a different secret",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the bot guess low instead of the middle: is it slower?",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ]
+  },
+  "code": {
+   "python": "import random\n\nrandom.seed(7)            # same \"random\" numbers every run, so results are comparable\n\n# ---------- TRY CHANGING THESE ----------\nlow, high = 1, 100        # try 1 and 1000: how many more guesses does the bot need?\n# ----------------------------------------\n\nsecret = random.randint(low, high)\nprint(f\"I'm thinking of a number between {low} and {high}...\")\n\nguesses = 0\nwhile True:\n    guess = (low + high) // 2        # the bot always guesses the middle\n    guesses += 1\n    if guess == secret:\n        print(f\"Guess #{guesses}: {guess} -> 🎉 Got it!\")\n        break\n    elif guess < secret:\n        print(f\"Guess #{guesses}: {guess} -> too low\")\n        low = guess + 1\n    else:\n        print(f\"Guess #{guesses}: {guess} -> too high\")\n        high = guess - 1\n\nprint(f\"The bot needed {guesses} guesses.\")\n"
+  }
+ },
+ {
+  "id": "dice-duel",
+  "kind": "text",
+  "order": 12,
+  "title": "Dice Duel",
+  "emoji": "🎲",
+  "blurb": "Dictionaries, loops and random numbers: a tiny tournament simulator.",
+  "skills": [
+   "dictionaries",
+   "loops",
+   "random"
+  ],
+  "missions": {
+   "python": [
+    {
+     "text": "Play 10 rounds",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Add a third player",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Give a bonus +2 on a max roll",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ]
+  },
+  "code": {
+   "python": "import random\n\nrandom.seed(3)\n\n# ---------- TRY CHANGING THESE ----------\nrounds = 5\nsides = 6                 # try a 20-sided die\n# ----------------------------------------\n\nscores = {\"Kai\": 0, \"Rusty\": 0}\n\nfor round_number in range(1, rounds + 1):\n    for player in scores:\n        roll = random.randint(1, sides)\n        scores[player] += roll\n        note = \" 🔥 max roll!\" if roll == sides else \"\"\n        print(f\"Round {round_number}: {player} rolls {roll}{note}\")\n    print(\"   totals:\", scores)\n\nwinner = max(scores, key=scores.get)\nprint()\nif scores[\"Kai\"] == scores[\"Rusty\"]:\n    print(\"It's a tie!\")\nelse:\n    print(f\"🏆 {winner} wins with {scores[winner]} points\")\n"
+  }
+ },
+ {
+  "id": "treasure-hunt",
+  "kind": "text",
+  "order": 13,
+  "title": "Treasure Hunt",
+  "emoji": "🗺️",
+  "blurb": "Lists of lists as a game map, a position, and a loop of moves.",
+  "skills": [
+   "lists of lists",
+   "loops",
+   "positions"
+  ],
+  "missions": {
+   "python": [
+    {
+     "text": "Fix the moves so the ninja N reaches the treasure T",
+     "level": "beginner",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Add another wall # to the map",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    },
+    {
+     "text": "Make the map bigger",
+     "level": "medium",
+     "check": {
+      "kind": "manual"
+     }
+    }
+   ]
+  },
+  "code": {
+   "python": "# Treasure hunt: a text map, a hero (N for ninja), and a list of moves.\n\n# ---------- TRY CHANGING THESE ----------\nmoves = [\"right\", \"right\", \"down\", \"down\", \"right\", \"right\"]\n# ----------------------------------------\n\ngrid = [\n    list(\"S....\"),\n    list(\".#...\"),\n    list(\"..#..\"),\n    list(\"....T\"),\n]\nx, y = 0, 0\ntreasure = (4, 3)\n\ndef show(grid, x, y):\n    for r, row in enumerate(grid):\n        print(\"\".join(\"N\" if (c, r) == (x, y) else (\".\" if ch == \"S\" else ch) for c, ch in enumerate(row)))\n    print()\n\nshow(grid, x, y)\n\nfor move in moves:\n    dx, dy = {\"right\": (1, 0), \"left\": (-1, 0), \"down\": (0, 1), \"up\": (0, -1)}[move]\n    nx, ny = x + dx, y + dy\n    inside = 0 <= ny < len(grid) and 0 <= nx < len(grid[0])\n    if inside and grid[ny][nx] != \"#\":\n        x, y = nx, ny\n    else:\n        print(f\"Bonk! can't go {move}\")\n    print(f\"moved {move}\")\n    show(grid, x, y)\n    if (x, y) == treasure:\n        print(\"💎 You found the treasure!\")\n        break\nelse:\n    print(\"The treasure is still out there...\")\n"
+  }
+ }
+]

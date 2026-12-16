@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // Game Lab sample programs: update()/draw() are called by the engine, not by the file
+    "scripts/lab/games/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
