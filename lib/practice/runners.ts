@@ -112,8 +112,8 @@ export function runJavaScript(
 
 // ── Python (Pyodide) ──────────────────────────────────────────────────
 
-const PYODIDE_VERSION = "0.26.4";
-const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+export const PYODIDE_VERSION = "0.26.4";
+export const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 
 export interface PyodideAPI {
   setStdout: (o: { batched: (s: string) => void }) => void;

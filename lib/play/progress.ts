@@ -84,10 +84,10 @@ export function usePlayProgress() {
   );
 
   const markLab = useCallback(
-    (id: string) => {
+    (id: string, xp = 15) => {
       const cur = read();
       if (cur.labDone.includes(id)) return;
-      save({ ...cur, labDone: [...cur.labDone, id], xp: cur.xp + 15 });
+      save({ ...cur, labDone: [...cur.labDone, id], xp: cur.xp + xp });
     },
     [save]
   );

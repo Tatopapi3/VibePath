@@ -22,7 +22,7 @@ Syllabus order (variables, conditionals, loops, functions, lists/dicts, classes)
 2. **Builder** (`/build`): "a habit tracker with streaks". While it streams, say what is happening (Claude generating a single-file app).
 3. **Explain**: click the lesson on the generated code. This is the differentiator.
 4. **Curriculum** (`/learn`): open Python, show the unit structure: lessons, checkpoint quizzes, challenges. Open a challenge, press Run: tests are auto-graded in the browser (Pyodide for Python, a Web Worker for JavaScript).
-5. **Code Quest** (`/play`): pick Python, play level 3 (for loop). Toggle to JavaScript: same level, other syntax. Show the 3-star rule. Open **Game Lab**: edit Flappy Ninja's gravity, press Run.
+5. **Code Quest** (`/play`): pick Python, play level 3 (for loop). Toggle to JavaScript: same level, other syntax. Show the 3-star rule. Open **Game Lab**: pick Gem Jumper, drag the gravity slider, then switch to Python and play the same game drawn by Python.
 5b. **Quizzes with a workspace**: open any Python/JS quiz, expand "Prove it in code" under a question, run the starter, edit it, re-run. Then answer. Challenge lessons now have a graded workspace and the Complete button unlocks only when all tests pass.
 6. **Tutor**: open the chat bubble inside a level, ask for a hint. It is grounded in the lesson text (BM25 retrieval over the curriculum), not a generic chatbot.
 
@@ -54,3 +54,12 @@ See the home page. At last count: Python 11 units, JavaScript 16 units, every un
 - **Workshop** (6 levels): real-world functions (tip, email cleaning, validation, expense report, dedupe, low-stock) with a "where this is used in real life" note.
 - **Treasure chests** are the lesson shelf; chest N unlocks after N-1 quest levels are cleared.
 - Verification: `tests/quest.test.ts` plays every reference solution through the real engine in JavaScript and in Python (a persistent `python3` process), checks that starters lose and "always attack" fails, and grades every Forge/Workshop test; `tests/gemdash.test.ts` runs the game headlessly.
+
+## Game Lab 2.0 (one engine, two languages)
+- `lib/play/labengine.ts` is ONE self-contained function (game loop, drawing helpers, sprites, keys/mouse, collisions, score/lives, HUD, game-over overlay). It is unit-tested directly with a fake canvas and embedded in the worker via `Function.toString()`.
+- Games run in a Web Worker drawing to an OffscreenCanvas (`lib/play/labworker.ts`), so a shared link can never touch the page, cookies or storage. JavaScript runs in the worker; Python runs through Pyodide in the same worker with a snake_case shim (`lib/play/labpy.ts`) over the same engine API, so Python games are fully graphical.
+- Safety: Python has a per-frame line budget (a `while True:` in `update()` is cut off with a friendly error); JavaScript has a heartbeat watchdog that replaces a frozen worker.
+- API spec: `lib/play/labapi.ts` drives both the in-app Docs tab and the tests (every documented function must exist in the engine and the shim).
+- Games live as plain files in `scripts/lab/games/<id>/{game.js,game.py,meta.json}`; `python3 scripts/lab/build_games.py` builds `lib/play/labgames.json`. Each is run headlessly by `tests/lab.test.ts` (JS in the real engine, Python in the real shim under python3) with scripted key presses: no errors over 900 frames, it animates, it reacts to input, JS and Python expose the same sliders.
+- Tweak sliders come from `// @slider min max [step]` comments next to a number. Missions have beginner/medium/hard levels and can self-check (score, survive, win, lives).
+- Share links carry the whole program in the URL hash (deflate + base64url); a shared game opens as a copy under "My games" with a warning to read it first.

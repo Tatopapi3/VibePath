@@ -1,0 +1,26 @@
+{
+ "kind": "canvas",
+ "order": 7,
+ "title": "Slime Blaster",
+ "emoji": "🛸",
+ "blurb": "A space-shooter: bullets, waves of enemies, bombs and explosions.",
+ "skills": ["lists of objects", "cooldown timers", "collisions", "difficulty that grows"],
+ "missions": {
+  "javascript": [
+   {"text": "Shoot much faster: drop shootDelay to 6 (drag the slider)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Blast 10 slimes (score 100)", "level": "beginner", "check": {"kind": "score", "n": 100}},
+   {"text": "Survive for 20 seconds", "level": "beginner", "check": {"kind": "survive", "seconds": 20}},
+   {"text": "Make bats worth 50 points instead of 20", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Fire two bullets at once, one on each side of the ninja", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Add a boss: a giant dragon sprite with 15 hp that shows up in the last wave", "level": "hard", "check": {"kind": "manual"}}
+  ],
+  "python": [
+   {"text": "Shoot much faster: drop shoot_delay to 6 (drag the slider)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Blast 10 slimes (score 100)", "level": "beginner", "check": {"kind": "score", "n": 100}},
+   {"text": "Survive for 20 seconds", "level": "beginner", "check": {"kind": "survive", "seconds": 20}},
+   {"text": "Make bats worth 50 points instead of 20", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Fire two bullets at once, one on each side of the ninja", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Add a boss: a giant dragon sprite with 15 hp that shows up in the last wave", "level": "hard", "check": {"kind": "manual"}}
+  ]
+ }
+}

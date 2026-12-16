@@ -1,0 +1,107 @@
+{
+ "kind": "canvas",
+ "order": 3,
+ "title": "Flappy Ninja",
+ "emoji": "🥷",
+ "blurb": "Gravity, velocity and collisions: the physics behind every side-scroller.",
+ "skills": [
+  "gravity and velocity",
+  "scrolling objects",
+  "collision boxes",
+  "randomness"
+ ],
+ "missions": {
+  "javascript": [
+   {
+    "text": "Make the gap bigger for an easy mode (drag the gapSize slider)",
+    "level": "beginner",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Fly through 3 pipes",
+    "level": "beginner",
+    "check": {
+     "kind": "score",
+     "n": 3
+    }
+   },
+   {
+    "text": "Moon mode: make gravity much weaker and flapPower smaller",
+    "level": "medium",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Survive for 20 seconds",
+    "level": "medium",
+    "check": {
+     "kind": "survive",
+     "seconds": 20
+    }
+   },
+   {
+    "text": "Make every 5th pipe have a smaller gap",
+    "level": "hard",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Win the game: call game.win(\"Ninja master!\") when you have passed 15 pipes",
+    "level": "hard",
+    "check": {
+     "kind": "win"
+    }
+   }
+  ],
+  "python": [
+   {
+    "text": "Make the gap bigger for an easy mode (drag the gap_size slider)",
+    "level": "beginner",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Fly through 3 pipes",
+    "level": "beginner",
+    "check": {
+     "kind": "score",
+     "n": 3
+    }
+   },
+   {
+    "text": "Moon mode: make gravity much weaker and flap_power smaller",
+    "level": "medium",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Survive for 20 seconds",
+    "level": "medium",
+    "check": {
+     "kind": "survive",
+     "seconds": 20
+    }
+   },
+   {
+    "text": "Make every 5th pipe have a smaller gap",
+    "level": "hard",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Win the game: call game.win(\"Ninja master!\") when you have passed 15 pipes",
+    "level": "hard",
+    "check": {
+     "kind": "win"
+    }
+   }
+  ]
+ }
+}

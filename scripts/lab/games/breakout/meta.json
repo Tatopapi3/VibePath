@@ -1,0 +1,26 @@
+{
+ "kind": "canvas",
+ "order": 5,
+ "title": "Breakout",
+ "emoji": "🧱",
+ "blurb": "Bounce a ball off a paddle to smash a wall of bricks. Lists of bricks, bounce physics and lives.",
+ "skills": ["lists of objects", "bounce physics", "lives and winning", "loops"],
+ "missions": {
+  "javascript": [
+   {"text": "Make the paddle wider (drag the paddleWidth slider to 120)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Break 5 bricks to score 50 points", "level": "beginner", "check": {"kind": "score", "n": 50}},
+   {"text": "Win the game: clear every brick (try brickRows = 2 for a quick win)", "level": "medium", "check": {"kind": "win"}},
+   {"text": "Make the top row of bricks worth double points", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Add a second ball that appears after you break 10 bricks", "level": "hard", "check": {"kind": "manual"}},
+   {"text": "Make every 7th brick take two hits, and draw it in a darker colour after the first hit", "level": "hard", "check": {"kind": "manual"}}
+  ],
+  "python": [
+   {"text": "Make the paddle wider (drag the paddle_width slider to 120)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Break 5 bricks to score 50 points", "level": "beginner", "check": {"kind": "score", "n": 50}},
+   {"text": "Win the game: clear every brick (try brick_rows = 2 for a quick win)", "level": "medium", "check": {"kind": "win"}},
+   {"text": "Make the top row of bricks worth double points", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Add a second ball that appears after you break 10 bricks", "level": "hard", "check": {"kind": "manual"}},
+   {"text": "Make every 7th brick take two hits, and draw it in a darker colour after the first hit", "level": "hard", "check": {"kind": "manual"}}
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "canvas",
+ "order": 6,
+ "title": "Gem Jumper",
+ "emoji": "💎",
+ "blurb": "A platformer: gravity, jumping, landing on platforms and stomping slimes.",
+ "skills": ["gravity and velocity", "collisions", "lists of objects", "lives and winning"],
+ "missions": {
+  "javascript": [
+   {"text": "Moon mode: set gravity to 0.3 and jump super high", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Make the ninja twice as fast (moveSpeed) and the slimes slower (slimeSpeed)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Grab 3 gems (score 30)", "level": "beginner", "check": {"kind": "score", "n": 30}},
+   {"text": "Make every gem worth 20 points instead of 10", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Collect every gem to win", "level": "medium", "check": {"kind": "win"}},
+   {"text": "Add a double jump: let the ninja jump once more while in the air", "level": "hard", "check": {"kind": "manual"}}
+  ],
+  "python": [
+   {"text": "Moon mode: set gravity to 0.3 and jump super high", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Make the ninja twice as fast (move_speed) and the slimes slower (slime_speed)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Grab 3 gems (score 30)", "level": "beginner", "check": {"kind": "score", "n": 30}},
+   {"text": "Make every gem worth 20 points instead of 10", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Collect every gem to win", "level": "medium", "check": {"kind": "win"}},
+   {"text": "Add a double jump: let the ninja jump once more while in the air", "level": "hard", "check": {"kind": "manual"}}
+  ]
+ }
+}

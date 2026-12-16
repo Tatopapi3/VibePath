@@ -1,0 +1,37 @@
+{
+ "kind": "text",
+ "order": 12,
+ "title": "Dice Duel",
+ "emoji": "🎲",
+ "blurb": "Dictionaries, loops and random numbers: a tiny tournament simulator.",
+ "skills": [
+  "dictionaries",
+  "loops",
+  "random"
+ ],
+ "missions": {
+  "python": [
+   {
+    "text": "Play 10 rounds",
+    "level": "beginner",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Add a third player",
+    "level": "medium",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Give a bonus +2 on a max roll",
+    "level": "medium",
+    "check": {
+     "kind": "manual"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "text",
+ "order": 11,
+ "title": "Number Guessing Bot",
+ "emoji": "🤖",
+ "blurb": "while loops, if/elif/else and binary search, the idea behind fast lookups.",
+ "skills": [
+  "while loops",
+  "if / elif / else",
+  "binary search"
+ ],
+ "missions": {
+  "python": [
+   {
+    "text": "Try a range of 1 to 1000: how many guesses?",
+    "level": "beginner",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Change the seed to get a different secret",
+    "level": "beginner",
+    "check": {
+     "kind": "manual"
+    }
+   },
+   {
+    "text": "Make the bot guess low instead of the middle: is it slower?",
+    "level": "medium",
+    "check": {
+     "kind": "manual"
+    }
+   }
+  ]
+ }
+}

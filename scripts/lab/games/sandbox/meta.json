@@ -1,0 +1,22 @@
+{
+ "kind": "canvas",
+ "order": 0,
+ "title": "Sandbox",
+ "emoji": "🧪",
+ "blurb": "A blank game with a ninja you can steer. Start here, then build anything.",
+ "skills": ["update() and draw()", "keyboard input", "variables"],
+ "missions": {
+  "javascript": [
+   {"text": "Make the ninja twice as fast (drag the speed slider)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Score 5 points by pressing Space", "level": "beginner", "check": {"kind": "score", "n": 5}},
+   {"text": "Draw a red circle that follows the mouse (mouse.x, mouse.y)", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Make the ninja wrap around: leave on the right, come back on the left", "level": "hard", "check": {"kind": "manual"}}
+  ],
+  "python": [
+   {"text": "Make the ninja twice as fast (drag the speed slider)", "level": "beginner", "check": {"kind": "manual"}},
+   {"text": "Score 5 points by pressing Space", "level": "beginner", "check": {"kind": "score", "n": 5}},
+   {"text": "Draw a red circle that follows the mouse (mouse.x, mouse.y)", "level": "medium", "check": {"kind": "manual"}},
+   {"text": "Make the ninja wrap around: leave on the right, come back on the left", "level": "hard", "check": {"kind": "manual"}}
+  ]
+ }
+}
