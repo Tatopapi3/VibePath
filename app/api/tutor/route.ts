@@ -16,7 +16,7 @@ interface ChatMessage {
 }
 
 interface PageContext {
-  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "generic";
+  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "generic";
   title?: string;
   detail?: string;
 }
@@ -51,6 +51,15 @@ function contextBlock(ctx?: PageContext): string {
   if (ctx.kind === "practice") {
     return `\n\nThe learner is in the Practice area (quiz drills and a code playground). Help them reason it out — nudge toward the answer rather than just handing it over.`;
   }
+  if (ctx.kind === "roadmap") {
+    return `\n\nThe learner is on a day of the AI Engineer roadmap (a build-first path to shipping production AI). You are the coach for this day${
+      ctx.title ? `: "${ctx.title}"` : ""
+    }. Stay grounded in the lesson below. If they ask something outside it, answer briefly and point back to today's topic. Never invent links, libraries or version numbers; if you aren't sure, say so.
+Be direct and concrete, like a good senior teammate: short paragraphs, a tiny code snippet when it helps, one next step rather than a list of ten. Keep replies under about 180 words unless they ask for depth.
+If they ask to be quizzed, ask exactly ONE interview-style question about today's topic and wait for their answer. When they answer, say what was right, what was missing, and what a strong answer sounds like in two or three sentences.${
+      ctx.detail ? `\n\n--- LESSON ---\n${ctx.detail.slice(0, 7000)}` : ""
+    }`;
+  }
   if (ctx.kind === "learn" || ctx.kind === "journey") {
     return `\n\nThe learner is browsing the curriculum. Help them figure out what to study next and answer questions about concepts.`;
   }
@@ -82,7 +91,7 @@ export async function POST(req: Request) {
   // be loaded, the tutor simply answers without it.
   let grounding = "";
   try {
-    const index = await getCurriculumIndex();
+    const index = body.context?.kind === "roadmap" ? null : await getCurriculumIndex();
     if (index) {
       const query = `${messages[messages.length - 1].content} ${body.context?.title ?? ""}`;
       grounding = groundingBlock(search(index, query, 3));

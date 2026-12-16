@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 export interface TutorContext {
-  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "generic";
+  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "generic";
   title?: string;
   detail?: string;
 }

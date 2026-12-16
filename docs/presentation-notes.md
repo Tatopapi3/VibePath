@@ -63,3 +63,9 @@ See the home page. At last count: Python 11 units, JavaScript 16 units, every un
 - Games live as plain files in `scripts/lab/games/<id>/{game.js,game.py,meta.json}`; `python3 scripts/lab/build_games.py` builds `lib/play/labgames.json`. Each is run headlessly by `tests/lab.test.ts` (JS in the real engine, Python in the real shim under python3) with scripted key presses: no errors over 900 frames, it animates, it reacts to input, JS and Python expose the same sliders.
 - Tweak sliders come from `// @slider min max [step]` comments next to a number. Missions have beginner/medium/hard levels and can self-check (score, survive, win, lives).
 - Share links carry the whole program in the URL hash (deflate + base64url); a shared game opens as a copy under "My games" with a warning to read it first.
+
+## Roadmaps (AI Engineer, folded in from ai-engineer-roadmap)
+- `/roadmap` lists tracks; `/roadmap/ai-engineer` is the overview (phases, weeks, progress, "continue"); `/roadmap/ai-engineer/<week>/<day>` is one lesson (markdown, resources, interview tip, mark done, prev/next). All 70 lesson pages are statically generated; lesson bodies are rendered on the server so the overview and the browser bundle stay small.
+- Data: `lib/roadmap/ai-engineer.ts`. Tracks: `lib/roadmap/tracks.ts` (add the AI Product Engineer weeks as a new file and a `live` entry). Progress is localStorage (`vp-roadmap-v1`), same no-login model as Code Quest.
+- The old standalone coach API was dropped: the existing VibePath tutor takes a new `roadmap` context (the day's lesson) with the original coach prompt (quiz with exactly one question, under ~180 words, never invent links).
+- Content fixes while migrating: retired model IDs updated, a hard-coded price formula now says "example rates", 7 dead links replaced. `node scripts/roadmap/check-links.mjs` re-checks every link (network; run it occasionally).

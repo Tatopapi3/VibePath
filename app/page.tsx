@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { AI_ENGINEER_SUMMARY } from "@/lib/roadmap/summary";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import DuelBoard from "@/components/play/DuelBoard";
 import { createClient } from "@/lib/supabase/client";
@@ -96,6 +97,7 @@ export default function Home() {
           <Link href="/learn" className={nav}>Learn</Link>
           <Link href="/play" className="font-bold text-emerald-500 hover:text-emerald-400">Play</Link>
           <Link href="/journey" className={`${nav} hidden sm:block`}>Journey</Link>
+          <Link href="/roadmap" className={`${nav} hidden sm:block`}>Roadmap</Link>
           <Link href="/practice" className={`${nav} hidden sm:block`}>Practice</Link>
           <ThemeToggle />
         </div>
@@ -169,6 +171,29 @@ export default function Home() {
           <div className="relative rounded-3xl bg-gray-950 border border-white/10 p-4 shadow-2xl">
             <DuelBoard cfg={DEMO_LEVEL.cfg} result={demo} runId={runId} onFinished={() => {}} />
             <pre className="mt-3 text-[11px] leading-relaxed font-mono text-emerald-200 bg-black/40 rounded-xl p-3 overflow-x-auto">{DEMO_CODE}</pre>
+          </div>
+        </div>
+      </section>
+
+      {/* roadmaps */}
+      <section className="relative z-10 w-full max-w-5xl mx-auto px-4 mt-24">
+        <div className="rounded-3xl border border-black/10 dark:border-white/10 bg-gradient-to-br from-violet-500/10 via-transparent to-cyan-500/10 p-6 sm:p-10 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-violet-500 mb-2">Roadmaps</div>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">Ready to go from coding to shipping AI?</h2>
+            <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
+              The AI Engineer roadmap is {AI_ENGINEER_SUMMARY.weeks} weeks of build-first lessons: LLM apps, RAG, agents, evaluation and safety. One focused task a day, a checkpoint at the end of every phase, interview tips, and a coach on every lesson.
+            </p>
+            <Link href="/roadmap" className="inline-block mt-6 px-6 py-3 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600 shadow-lg shadow-violet-500/25 hover:brightness-110 transition">Explore the roadmaps →</Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 text-center">
+            {[[AI_ENGINEER_SUMMARY.weeks, "weeks"], [AI_ENGINEER_SUMMARY.phases, "phases"], [AI_ENGINEER_SUMMARY.lessons, "lessons"], [AI_ENGINEER_SUMMARY.checkpoints, "checkpoints"]].map(([n, l]) => (
+              <div key={l} className="rounded-2xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] py-4">
+                <div className="text-2xl font-black bg-gradient-to-r from-violet-500 to-fuchsia-500 bg-clip-text text-transparent tabular-nums">{n}</div>
+                <div className="text-xs font-medium text-gray-500 dark:text-gray-400">{l}</div>
+              </div>
+            ))}
+            <div className="col-span-2 rounded-2xl border border-dashed border-black/15 dark:border-white/15 py-3 text-xs text-gray-500 dark:text-gray-400">🧭 AI Product Engineer roadmap: coming soon</div>
           </div>
         </div>
       </section>
