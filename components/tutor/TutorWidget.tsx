@@ -25,6 +25,7 @@ const CONTEXT_LABEL: Record<string, string> = {
   practice: "Practice",
   play: "Code Quest",
   journey: "Journey",
+  roadmap: "AI Engineer roadmap",
   generic: "",
 };
 
@@ -35,6 +36,7 @@ const SUGGESTIONS: Record<string, string[]> = {
   play: ["Give me a hint without the answer", "Why did my ninja stop?", "What does a loop do?"],
   learn: ["What should I learn first?", "What's the difference between HTML and CSS?", "How long until I can build my own app?"],
   journey: ["What should I focus on next?", "Explain where I am in the journey"],
+  roadmap: ["Explain this like I'm new to it", "Quiz me with one interview question", "What should I build to practice this?"],
   generic: ["How do I start learning to code?", "What's a variable?", "Explain functions simply"],
 };
 
