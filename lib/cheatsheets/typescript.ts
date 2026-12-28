@@ -1,4 +1,4 @@
-// TypeScript cheat sheet. Types vanish at runtime, so every row is parse-checked by the TypeScript compiler instead of run.
+// TypeScript cheat sheet. Every row is parsed by the TypeScript compiler (tests/cheatsheets.test.ts); new rows were also type-checked in strict mode.
 import type { CheatSheet } from "./types";
 
 export const typescriptSheet: CheatSheet = {
@@ -435,6 +435,218 @@ export const typescriptSheet: CheatSheet = {
       ]
     },
     {
+      "id": "guards",
+      "title": "Type guards and exhaustive checks",
+      "level": "medium",
+      "blurb": "Prove to TypeScript which kind of value you have, and make the compiler catch forgotten cases.",
+      "tutor": [
+        "A union like string | number means a value could be either. Before you use it, TypeScript needs proof of which one it is. That proof is called narrowing, and a type guard is any check TypeScript understands: typeof, in, instanceof, or a function you write yourself with a x is T return type.",
+        "The best trick in this section is the exhaustive check. Handle every case of a union, then pass the leftover value to a function that only accepts never. The day someone adds a new case and forgets to handle it, the compiler stops them.",
+        "unknown is the safe cousin of any. Both can hold anything, but unknown forces you to check first. Use unknown for data you do not control, like JSON from a server, and any almost never."
+      ],
+      "tryIt": {
+        "code": "function describe(x: string | number | boolean) {\n  if (typeof x === \"string\") return \"text\";\n  if (typeof x === \"number\") return \"number\";\n  return \"boolean\";\n}",
+        "task": "Add a Date to the union (x: string | number | boolean | Date) and watch where TypeScript now complains. Then add an instanceof check to fix it."
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "function show(x: string | number) {\n  if (typeof x === \"string\") return x.toUpperCase();\n  return x.toFixed(1);\n}",
+              "desc": "typeof narrows to string or number",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const text = Array.isArray(x) ? x.join(\", \") : x;",
+              "desc": "Array.isArray narrows to an array",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Fish = { swim(): void };\ntype Bird = { fly(): void };\nfunction move(p: Fish | Bird) {\n  if (\"swim\" in p) p.swim();\n  else p.fly();\n}",
+              "desc": "in narrows by which property exists",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const ms = s instanceof Date ? s.getTime() : Date.parse(s);",
+              "desc": "instanceof narrows to a class",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function isString(x: unknown): x is string {\n  return typeof x === \"string\";\n}",
+              "desc": "A type predicate teaches TypeScript your own check",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const mixed: (string | number)[] = [\"a\", 1];\nconst onlyStrings = mixed.filter((x): x is string => typeof x === \"string\");",
+              "desc": "filter with a predicate gives a narrowed array",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function assertDefined<T>(v: T | undefined): asserts v is T {\n  if (v === undefined) throw new Error(\"missing\");\n}",
+              "desc": "An assertion function throws, or narrows what follows",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function len(v: string | null | undefined) {\n  if (v == null) return 0;\n  return v.trim().length;\n}",
+              "desc": "== null catches both null and undefined",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Shape =\n  | { kind: \"circle\"; r: number }\n  | { kind: \"square\"; side: number };\nfunction area(s: Shape) {\n  return s.kind === \"circle\" ? Math.PI * s.r ** 2 : s.side ** 2;\n}",
+              "desc": "A discriminated union: one field tells the cases apart",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function assertNever(x: never): never {\n  throw new Error(\"unhandled: \" + JSON.stringify(x));\n}",
+              "desc": "A helper that only accepts values that cannot exist",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function area(s: Shape): number {\n  switch (s.kind) {\n    case \"circle\": return Math.PI * s.r ** 2;\n    case \"square\": return s.side ** 2;\n    default: return assertNever(s);\n  }\n}",
+              "desc": "Exhaustive switch: a new case becomes a compile error",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "let a: any = \"x\";\na.toFixed(); // compiles, then crashes when it runs",
+              "desc": "any switches the checking off",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "let u: unknown = \"hello\";\nu.toUpperCase();\n// Error: 'u' is of type 'unknown'.",
+              "desc": "unknown makes you check before you use",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "let u: unknown = \"hello\";\nif (typeof u === \"string\") u.toUpperCase();",
+              "desc": "After a check, unknown becomes a real type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function fail(msg: string): never {\n  throw new Error(msg);\n}",
+              "desc": "never: a function that never returns normally",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function isUser(x: unknown): x is { name: string } {\n  return typeof x === \"object\" && x !== null && \"name\" in x;\n}",
+              "desc": "Check an unknown value's shape before trusting it",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const el = document.getElementById(\"app\")!;",
+              "desc": "! says: trust me, this is not null",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const input = document.querySelector(\"input\") as HTMLInputElement;",
+              "desc": "as tells TypeScript what you know",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const id = raw as unknown as number;",
+              "desc": "A double assertion forces a type: use only as a last resort",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const n = user?.name?.length ?? 0;",
+              "desc": "Optional chaining plus a fallback",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "const-satisfies",
+      "title": "as const, satisfies and branded types",
+      "level": "medium",
+      "blurb": "Keep exact values, check shapes without losing detail, and stop mix-ups between similar types.",
+      "tutor": [
+        "TypeScript normally widens a value: the text \"north\" becomes the type string. as const tells it to keep the exact value instead, so \"north\" stays \"north\" and an object becomes read-only. This is how you turn a list of values into a type.",
+        "satisfies is a gentler check than a type annotation. It makes sure a value fits a type, but keeps the more precise type TypeScript worked out, so you still get the helpful autocompletion.",
+        "Branded types solve mix-ups: a UserId and an OrderId are both strings, but passing one where the other is expected is a bug. A brand makes the compiler treat them as different. It costs nothing at runtime."
+      ],
+      "tryIt": {
+        "code": "const sizes = [\"S\", \"M\", \"L\"] as const;\ntype Size = (typeof sizes)[number];\nconst pick: Size = \"M\";",
+        "task": "Add \"XL\" to the array. Then try to set pick to \"XXL\" and read the error. What does the union Size contain now?"
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "const dirs = [\"north\", \"south\"] as const;\ntype Dir = (typeof dirs)[number];",
+              "desc": "as const freezes the exact values; read them as a type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const config = { mode: \"dark\", retries: 3 } as const;",
+              "desc": "as const keeps exact literals and makes everything read-only",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const lock = { a: 1 } as const;\nlock.a = 2;\n// Error: Cannot assign to 'a' because it is a read-only property.",
+              "desc": "A frozen object cannot be changed",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Colors = \"red\" | \"green\";\nconst palette = {\n  red: [255, 0, 0],\n  green: \"#00ff00\",\n} satisfies Record<Colors, string | number[]>;",
+              "desc": "satisfies checks a value against a type without widening it",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const reds = palette.red.map((n) => n / 255);",
+              "desc": "Thanks to satisfies, red is still known to be an array",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const pair = [1, \"a\"] as const;",
+              "desc": "A readonly tuple with the exact type of each slot",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function first<const T extends readonly string[]>(xs: T): T[0] {\n  return xs[0];\n}",
+              "desc": "A const type parameter keeps literal types for the caller",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const Level = { Low: \"low\", High: \"high\" } as const;\ntype Level = (typeof Level)[keyof typeof Level];",
+              "desc": "A const object plus a type often replaces an enum",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type LevelKey = keyof typeof Level;",
+              "desc": "The names of an object's keys, as a type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type UserId = string & { readonly __brand: \"UserId\" };",
+              "desc": "A brand makes two kinds of string incompatible on purpose",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const asUserId = (s: string) => s as UserId;",
+              "desc": "One place where a plain string becomes a UserId",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "getUser(\"42\");\n// Error: Argument of type 'string' is not assignable to parameter of type 'UserId'.",
+              "desc": "Passing a plain string where a brand is required fails",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "declare const brand: unique symbol;\ntype Brand<T, B> = T & { [brand]: B };",
+              "desc": "A reusable brand helper",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Status = \"idle\" | \"loading\" | \"done\";",
+              "desc": "Union of literals: the lightweight alternative to enum",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arrays-tuples-enums",
       "title": "Arrays, tuples and enums",
       "blurb": "Fixed-shape lists and named sets of values.",
@@ -697,6 +909,46 @@ export const typescriptSheet: CheatSheet = {
               "code": "type Getter<T> = T extends string ? \"text\" : \"other\";",
               "desc": "A conditional type: choose a type by a test",
               "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Fn = (a: number, b: string) => boolean;\ntype Args = Parameters<Fn>;",
+              "desc": "Parameters: a function's inputs as a tuple",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "class Point {\n  constructor(public x: number, public y: number) {}\n}\ntype Args = ConstructorParameters<typeof Point>;",
+              "desc": "ConstructorParameters: what new needs",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type P = InstanceType<typeof Point>;",
+              "desc": "InstanceType: what new returns",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "declare function createStore<T>(initial: T, fallback: NoInfer<T>): T;",
+              "desc": "NoInfer stops one argument from deciding T",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type A = Capitalize<\"hello\">;",
+              "desc": "Capitalize makes the first letter upper case (type level)",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type B = Uppercase<\"id\"> | Lowercase<\"ID\">;",
+              "desc": "Uppercase and Lowercase work on string types",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Small = Partial<Pick<User, \"name\" | \"age\">>;",
+              "desc": "Combine utilities: pick two keys, then make them optional",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Frozen = Readonly<Record<string, number>>;",
+              "desc": "A dictionary that cannot be changed",
+              "noRun": "types only exist at compile time, so there is nothing to run"
             }
           ]
         }
@@ -777,6 +1029,384 @@ export const typescriptSheet: CheatSheet = {
             {
               "code": "// Animal already has speak(): string\nclass Pig extends Animal {\n  override speak(): string {\n    return \"oink\";\n  }\n}",
               "desc": "override: say you mean to replace a method",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overloads-abstract",
+      "title": "Overloads, abstract classes and merging",
+      "level": "medium",
+      "blurb": "Describe functions that behave differently per input, and build class hierarchies safely.",
+      "tutor": [
+        "Some functions return different things depending on what you give them. Overloads let you write each promise on its own line, then one real implementation underneath. Callers see only the promises.",
+        "An abstract class is a half-finished plan: it can have real methods and also methods that every subclass must supply. You cannot create an object from it directly. override and implements are the compiler's way of catching typos in your promises.",
+        "Declaration merging is a TypeScript speciality: two interfaces with the same name combine into one. That is how libraries let you add your own fields to global types like Window."
+      ],
+      "tryIt": {
+        "code": "abstract class Animal {\n  abstract speak(): string;\n}\nclass Dog extends Animal {\n  speak() { return \"woof\"; }\n}",
+        "task": "Add a Cat class that extends Animal but forget the speak method. Read the compiler error, then fix it."
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "function pad(x: string): string;\nfunction pad(x: number): number;\nfunction pad(x: string | number) {\n  return typeof x === \"string\" ? x.padStart(3) : x + 100;\n}",
+              "desc": "Overloads: different return types for different inputs",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function on(event: \"click\", cb: (e: MouseEvent) => void): void;\nfunction on(event: \"key\", cb: (e: KeyboardEvent) => void): void;\nfunction on(event: string, cb: (e: any) => void) {}",
+              "desc": "Overloads tie a callback's type to the first argument",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function greet(this: { name: string }) {\n  return \"Hi \" + this.name;\n}",
+              "desc": "A this parameter types the hidden this",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Fn = { (x: number): string; label: string };",
+              "desc": "A callable type that also has a property",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Ctor<T> = new (...args: any[]) => T;",
+              "desc": "The type of a constructor function",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "abstract class Shape {\n  abstract area(): number;\n  describe() {\n    return `area ${this.area()}`;\n  }\n}",
+              "desc": "An abstract class: a plan other classes must finish",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "class Sq extends Shape {\n  constructor(private side: number) {\n    super();\n  }\n  area() {\n    return this.side ** 2;\n  }\n}",
+              "desc": "A concrete class fills in the abstract parts",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "new Shape();\n// Error: Cannot create an instance of an abstract class.",
+              "desc": "You cannot create an object from an abstract class",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "class Dog extends Animal {\n  override speak() {\n    return \"woof\";\n  }\n}",
+              "desc": "override catches a typo in the method name",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "class Temp {\n  private _c = 0;\n  get f() { return this._c * 1.8 + 32; }\n  set f(v: number) { this._c = (v - 32) / 1.8; }\n}",
+              "desc": "A getter and setter pair",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "class Id {\n  static #count = 0;\n  static next() { return ++Id.#count; }\n}",
+              "desc": "A private static field",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "class Pt {\n  constructor(public readonly x: number, public readonly y: number) {}\n}",
+              "desc": "Parameter properties declare and assign in one go",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "interface Settings {\n  theme: string;\n}\ninterface Settings {\n  fontSize: number;\n}",
+              "desc": "Declaration merging: same-named interfaces combine",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "declare global {\n  interface Window {\n    appVersion: string;\n  }\n}",
+              "desc": "Add a property to a global type from a module",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "namespace Geo {\n  export const pi = 3.14;\n}",
+              "desc": "A namespace groups names (older style; prefer modules)",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "interface Pet {\n  name: string;\n  speak(): string;\n}\nclass Cat implements Pet {\n  name = \"Tom\";\n  speak() { return \"meow\"; }\n}",
+              "desc": "implements checks a class against an interface",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced-types",
+      "title": "Advanced types: keyof, mapped and conditional",
+      "level": "hard",
+      "blurb": "Build new types out of old ones, the way utility types like Partial are made.",
+      "tutor": [
+        "Everything here works on types, not values. Think of a type as something you can compute with: keyof gets the key names, indexed access reads one property's type, and a mapped type loops over every key to make a new shape.",
+        "A conditional type is an if-else for types: T extends string ? A : B. With infer you can capture a piece of a type, such as the element type of an array or what a function returns. This is how ReturnType and Awaited are written.",
+        "You will rarely write these every day, but you will read them in library code and in error messages. If a type looks scary, split it into its parts and read each row on its own. Start with keyof and mapped types: they unlock the rest."
+      ],
+      "tryIt": {
+        "code": "type User = { id: number; name: string; email: string };\ntype Flags<T> = { [K in keyof T]: boolean };\ntype UserFlags = Flags<User>;",
+        "task": "Change Flags so every value becomes a string instead of a boolean. Then add a ? after the closing bracket's key to make every key optional."
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "type K = keyof { a: 1; b: 2 };",
+              "desc": "keyof: the key names as a union (\"a\" | \"b\")",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const user = { id: 1, name: \"Ada\" };\ntype User = typeof user;",
+              "desc": "typeof turns a value into a type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Name = User[\"name\"];",
+              "desc": "Indexed access: the type stored at a key",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Vals = User[keyof User];",
+              "desc": "All the value types at once",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function getProp<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}",
+              "desc": "A key that is guaranteed to exist on the object",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Optional<T> = { [K in keyof T]?: T[K] };",
+              "desc": "A mapped type loops over keys: this makes all optional",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Mutable<T> = { -readonly [K in keyof T]: T[K] };",
+              "desc": "-readonly removes readonly from every key",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type AllRequired<T> = { [K in keyof T]-?: T[K] };",
+              "desc": "-? removes optional from every key",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Getters<T> = {\n  [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K];\n};",
+              "desc": "Rename keys while mapping (as)",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type OnlyStrings<T> = {\n  [K in keyof T as T[K] extends string ? K : never]: T[K];\n};",
+              "desc": "Keep only the keys whose value is a string",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type IsString<T> = T extends string ? true : false;",
+              "desc": "A conditional type: a question about a type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type ElementOf<T> = T extends (infer E)[] ? E : never;",
+              "desc": "infer captures a piece of a type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Ret<T> = T extends (...args: any[]) => infer R ? R : never;",
+              "desc": "How ReturnType is built: infer the return type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type ToArray<T> = T extends unknown ? T[] : never;\ntype R = ToArray<string | number>;",
+              "desc": "Conditionals spread over a union: string[] | number[]",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Handler = `on${Capitalize<\"click\" | \"hover\">}`;",
+              "desc": "Template literal types build string types",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Route = `/${string}`;\nconst r: Route = \"/home\";",
+              "desc": "A string type with a required shape",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Dot<A extends string, B extends string> = `${A}.${B}`;",
+              "desc": "Join two string types",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type DeepPartial<T> = { [K in keyof T]?: DeepPartial<T[K]> };",
+              "desc": "A recursive mapped type reaches nested objects",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Diff<T, U> = T extends U ? never : T;",
+              "desc": "Exclude is just a conditional type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Concat<A extends unknown[], B extends unknown[]> = [...A, ...B];",
+              "desc": "Join two tuple types",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Last<T extends unknown[]> = T extends [...unknown[], infer L] ? L : never;",
+              "desc": "Pull the last item type out of a tuple",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Dict = { [key: string]: number };",
+              "desc": "An index signature allows any string key",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Entries<T> = { [K in keyof T]: [K, T[K]] }[keyof T];",
+              "desc": "Turn an object type into its [key, value] pairs",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react-browser",
+      "title": "TypeScript with React and the browser",
+      "level": "hard",
+      "blurb": "Type components, hooks, events, the DOM and data from a server.",
+      "tutor": [
+        "In a React app, TypeScript earns its keep on props, state and events. Describe a component's props with a type, and the editor will warn you the moment you forget one. For state, say what it may hold: useState<User | null>(null).",
+        "Event handlers have long type names like React.ChangeEvent<HTMLInputElement>, but you rarely type them by hand: hover over the handler in your editor and copy the type it suggests. The DOM works the same way: querySelector<HTMLInputElement> tells it what to expect.",
+        "Data from a server is the one place TypeScript cannot know the truth. res.json() gives you any. Either assert a type if you trust the server, or write a small guard function that checks the shape first. The guard row shows how."
+      ],
+      "tryIt": {
+        "code": "type Props = { name: string; age?: number };\nfunction Welcome({ name, age }: Props) {\n  return `${name} is ${age ?? \"?\"}`;\n}",
+        "task": "Add a required boolean prop called vip. Then call Welcome without it and read the error."
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "import { useState, useRef } from \"react\";",
+              "desc": "Hooks come from the react package",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type ButtonProps = {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n};",
+              "desc": "Describe a component's props with a type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function Button({ label, onClick, disabled = false }: ButtonProps) {\n  return React.createElement(\"button\", { onClick, disabled }, label);\n}",
+              "desc": "Use the props type on the function's input",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type CardProps = { title: string; children: React.ReactNode };",
+              "desc": "children is typed as React.ReactNode",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const [user, setUser] = useState<User | null>(null);",
+              "desc": "Tell useState what it may hold",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const [items, setItems] = useState<string[]>([]);",
+              "desc": "An empty array needs a type or it becomes never[]",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const inputRef = useRef<HTMLInputElement>(null);",
+              "desc": "A ref to a DOM element starts as null",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function onChange(e: React.ChangeEvent<HTMLInputElement>) {\n  console.log(e.target.value);\n}",
+              "desc": "Type an input's change event",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {\n  e.preventDefault();\n};",
+              "desc": "Type a form's submit event",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const onClick = (e: React.MouseEvent<HTMLButtonElement>) => console.log(e.clientX);",
+              "desc": "Type a mouse click",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Props = React.ComponentPropsWithoutRef<\"button\"> & { variant: \"primary\" | \"ghost\" };",
+              "desc": "Reuse every prop of a native element and add your own",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const Hello: React.FC<{ name: string }> = ({ name }) => React.createElement(\"p\", null, name);",
+              "desc": "React.FC works, but plain functions are the usual style",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function List<T>({ items, render }: { items: T[]; render: (item: T) => React.ReactNode }) {\n  return React.createElement(\"ul\", null, items.map(render));\n}",
+              "desc": "A generic component keeps the item type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const Ctx = createContext<{ user: string } | null>(null);",
+              "desc": "A typed context starts empty (null)",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function useUser() {\n  const v = useContext(Ctx);\n  if (!v) throw new Error(\"Wrap the app in a provider\");\n  return v;\n}",
+              "desc": "A hook that guarantees the context exists",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Action = { type: \"inc\" } | { type: \"set\"; value: number };\nfunction reducer(state: number, a: Action): number {\n  return a.type === \"inc\" ? state + 1 : a.value;\n}",
+              "desc": "A reducer's actions as a discriminated union",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type Todo = { id: number; title: string };\nasync function load() {\n  const res = await fetch(\"/todos/1\");\n  return (await res.json()) as Todo;\n}",
+              "desc": "Type what fetch returns (trusting the server)",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "function isTodo(x: unknown): x is Todo {\n  return typeof x === \"object\" && x !== null && \"id\" in x && \"title\" in x;\n}",
+              "desc": "A guard that checks the data really matches",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const input = document.querySelector<HTMLInputElement>(\"#email\");\nif (input) input.value = \"\";",
+              "desc": "Tell querySelector which element to expect",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const el = document.getElementById(\"app\");\nif (!(el instanceof HTMLDivElement)) throw new Error(\"no app div\");",
+              "desc": "instanceof checks the element's real type",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "document.addEventListener(\"keydown\", (e) => console.log(e.key));",
+              "desc": "The event type follows the event name automatically",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "const params = new URLSearchParams(location.search);\nconst page = Number(params.get(\"page\") ?? \"1\");",
+              "desc": "get returns string | null, so give it a fallback",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "type ApiResult<T> = { ok: true; data: T } | { ok: false; error: string };",
+              "desc": "A result type: success or failure, never both",
+              "noRun": "types only exist at compile time, so there is nothing to run"
+            },
+            {
+              "code": "import type { ReactNode } from \"react\";",
+              "desc": "import type brings in a type only, with no runtime code",
               "noRun": "types only exist at compile time, so there is nothing to run"
             }
           ]
@@ -1009,6 +1639,41 @@ export const typescriptSheet: CheatSheet = {
               "code": "// \"jsx\": \"preserve\"  -> keep JSX for another tool",
               "desc": "jsx: how to treat React JSX files",
               "noRun": "a settings file, not code"
+            },
+            {
+              "code": "// \"exactOptionalPropertyTypes\": true  -> { a?: string } means \"missing\", not \"undefined\"",
+              "desc": "Optional means absent, not undefined",
+              "noRun": "a setting for tsconfig.json, not code"
+            },
+            {
+              "code": "// \"noImplicitOverride\": true  -> you must write override when overriding",
+              "desc": "Force override on overridden methods",
+              "noRun": "a setting for tsconfig.json, not code"
+            },
+            {
+              "code": "// \"noImplicitReturns\": true  -> every code path must return a value",
+              "desc": "Catch functions that forget to return",
+              "noRun": "a setting for tsconfig.json, not code"
+            },
+            {
+              "code": "// \"noFallthroughCasesInSwitch\": true  -> a case must break or return",
+              "desc": "Catch a forgotten break",
+              "noRun": "a setting for tsconfig.json, not code"
+            },
+            {
+              "code": "// \"verbatimModuleSyntax\": true  -> import type must be written out",
+              "desc": "Keep type-only imports honest",
+              "noRun": "a setting for tsconfig.json, not code"
+            },
+            {
+              "code": "// \"isolatedModules\": true  -> each file must compile on its own",
+              "desc": "Needed by many bundlers",
+              "noRun": "a setting for tsconfig.json, not code"
+            },
+            {
+              "code": "// \"strictNullChecks\": true  -> null and undefined are their own types",
+              "desc": "The heart of strict mode",
+              "noRun": "a setting for tsconfig.json, not code"
             }
           ]
         }
