@@ -1867,28 +1867,28 @@ export const sqlSheet: CheatSheet = {
               "code": "EXPLAIN QUERY PLAN SELECT name FROM customers WHERE id = 3",
               "desc": "Ask how SQLite will run a query (by primary key)",
               "run": {
-                "out": "[[2,0,33,\"SEARCH customers USING INTEGER PRIMARY KEY (rowid=?)\"]]"
+                "out": "[[2,0,0,\"SEARCH customers USING INTEGER PRIMARY KEY (rowid=?)\"]]"
               }
             },
             {
               "code": "EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 3",
               "desc": "SCAN means it reads every row: slow on big tables",
               "run": {
-                "out": "[[2,0,216,\"SCAN orders\"]]"
+                "out": "[[2,0,0,\"SCAN orders\"]]"
               }
             },
             {
               "code": "CREATE INDEX idx_o_c ON orders (customer_id);\nEXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 3",
               "desc": "With an index the plan says SEARCH instead of SCAN",
               "run": {
-                "out": "[[3,0,61,\"SEARCH orders USING INDEX idx_o_c (customer_id=?)\"]]"
+                "out": "[[3,0,0,\"SEARCH orders USING INDEX idx_o_c (customer_id=?)\"]]"
               }
             },
             {
               "code": "CREATE INDEX idx_cover ON orders (customer_id, qty);\nEXPLAIN QUERY PLAN SELECT qty FROM orders WHERE customer_id = 1",
               "desc": "A covering index answers without touching the table",
               "run": {
-                "out": "[[2,0,53,\"SEARCH orders USING COVERING INDEX idx_cover (customer_id=?)\"]]"
+                "out": "[[2,0,0,\"SEARCH orders USING COVERING INDEX idx_cover (customer_id=?)\"]]"
               }
             },
             {

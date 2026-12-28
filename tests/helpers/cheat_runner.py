@@ -43,6 +43,9 @@ for job in json.load(sys.stdin):
                 for stmt in [s for s in job["program"].split(";") if s.strip()]:
                     cur = db.execute(stmt)
                 rows = [[jsonable(c) for c in r] for r in cur.fetchall()] if cur is not None and cur.description else []
+                # EXPLAIN QUERY PLAN's third column is an internal number that differs between SQLite versions: ignore it
+                if job["program"].lstrip().upper().split(";")[-1].lstrip().startswith("EXPLAIN QUERY PLAN") or "EXPLAIN QUERY PLAN" in job["program"].upper().split(";")[-1]:
+                    rows = [[c if i != 2 else 0 for i, c in enumerate(r)] for r in rows]
             finally:
                 signal.alarm(0)
             out[jid] = {"ok": True, "out": json.dumps(rows, separators=(",", ":"))}
