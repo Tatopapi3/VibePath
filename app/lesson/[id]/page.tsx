@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { getDeviceId } from "@/lib/deviceId";
+import { recordLesson } from "@/lib/sync/lessons";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import GuideButton from "@/components/tutor/GuideButton";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
@@ -77,21 +77,7 @@ export default function LessonPage() {
     } catch {
       return;
     }
-    supabase
-      .from("user_progress")
-      .upsert(
-        {
-          device_id: getDeviceId(),
-          lesson_id: lesson.id,
-          completed: true,
-          score: lesson.type === "quiz" ? score : null,
-          completed_at: new Date().toISOString(),
-        },
-        { onConflict: "device_id,lesson_id" }
-      )
-      .then(({ error }) => {
-        if (error) console.error("Failed to save lesson progress:", error);
-      });
+    void recordLesson(supabase, lesson.id, lesson.type === "quiz" ? score : null);
   }, [done, lesson, score]);
 
   useTutorContext(

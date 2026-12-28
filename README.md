@@ -109,3 +109,13 @@ lib/
 > pre-release Next.js version with breaking API changes from what's in most
 > training data — check `node_modules/next/dist/docs/` before assuming
 > familiar Next.js conventions apply.
+
+## Demo and full build
+
+This repo builds two products from one codebase. The **demo** (what is live now) needs no account and keeps progress in the browser.
+The **full build** (`NEXT_PUBLIC_VP_MODE=full`) adds Supabase accounts (Google, GitHub, email link), progress that follows you across devices,
+and is the base for a projects library, leagues, classrooms and a paid plan. See [docs/REAL_BUILD_PLAN.md](docs/REAL_BUILD_PLAN.md) for the milestones,
+schema and the owner checklist (providers, redirect URLs, SMTP, migration, env vars).
+
+![Sign in](docs/screenshots/full-login.png)
+![Import guest progress](docs/screenshots/full-import.png)
