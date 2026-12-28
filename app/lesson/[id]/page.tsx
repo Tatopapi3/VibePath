@@ -6,6 +6,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/deviceId";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import GuideButton from "@/components/tutor/GuideButton";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import { useGuide } from "@/lib/tutor/useGuide";
 import type { Guide } from "@/lib/tutor/store";
@@ -330,6 +331,7 @@ function PageShell({ lesson, slug, gate, children }: { lesson: Lesson; slug: str
         <div className="ml-auto flex items-center gap-2">
           <span className="text-[10px] font-bold text-yellow-600 dark:text-yellow-500">+{lesson.xp_reward} XP</span>
           <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">+{lesson.coin_reward} coins</span>
+          <GuideButton />
           <ThemeToggle />
         </div>
       </nav>

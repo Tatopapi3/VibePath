@@ -23,7 +23,7 @@ export default function RoadmapGrid({ trackId, weeks, phases }: { trackId: strin
 
   return (
     <div>
-      <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.03] p-4 flex flex-wrap items-center gap-4">
+      <div data-guide="roadmap-progress" className="rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.03] p-4 flex flex-wrap items-center gap-4">
         <div className="flex-1 min-w-[12rem]">
           <div className="flex items-baseline justify-between text-xs font-bold text-gray-500 dark:text-gray-400">
             <span>{ready ? doneCount : 0} of {study.length} lessons done</span>
@@ -41,7 +41,7 @@ export default function RoadmapGrid({ trackId, weeks, phases }: { trackId: strin
         {ready && !next && study.length > 0 && <span className="text-sm font-black text-amber-500">🏆 Roadmap complete!</span>}
       </div>
 
-      <div className="mt-6 hidden sm:grid grid-cols-7 gap-2">
+      <div data-guide="roadmap-grid" className="mt-6 hidden sm:grid grid-cols-7 gap-2">
         {DAY_LABELS.map((l) => <div key={l} className="text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest">{l}</div>)}
       </div>
 

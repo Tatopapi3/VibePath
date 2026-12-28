@@ -12,7 +12,7 @@ export default function DayFooter({ trackId, week, day, prev, next }: { trackId:
   const key = progressKey(trackId, week, day);
   const isDone = ready && done.has(key);
   return (
-    <div className="mt-10 pt-6 border-t border-black/10 dark:border-white/10">
+    <div data-guide="roadmap-done" className="mt-10 pt-6 border-t border-black/10 dark:border-white/10">
       <button
         onClick={() => toggle(key)}
         aria-pressed={isDone}

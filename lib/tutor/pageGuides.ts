@@ -24,3 +24,105 @@ export const BUILD_DONE_GUIDE: Guide = {
     { id: "tutor", title: "Ask me about any line", say: ["I can see your app's code. Ask me things like \"how does the save button work?\" or \"how do I make this blue?\" and I will answer using your actual code."], selector: '[data-tour="tutor"]' },
   ],
 };
+
+export const PRACTICE_GUIDE: Guide = {
+  id: "practice",
+  title: "How Practice works",
+  steps: [
+    { id: "what", title: "Practice makes it stick", say: ["This is where you drill what you have learned. Nothing here is graded for a mark: it is for building speed and confidence.", "If you have not read the cheat sheet for your language yet, do that first. It makes practice much easier."], cta: { label: "Open the cheat sheets", href: "/cheatsheet" } },
+    { id: "drill", title: "Quiz Drill", say: ["Ten random questions from the lessons you can unlock, with instant feedback. Great for a quick five minutes. Wrong answers show the explanation straight away."], selector: '[data-guide="practice-drill"]' },
+    { id: "play", title: "Code Playground", say: ["Pick a coding challenge, write your solution, and run it for real. It checks your code against test cases, including tricky ones, and tells you which test failed so you can fix it."], selector: '[data-guide="practice-play"]' },
+  ],
+};
+
+export const JOURNEY_GUIDE: Guide = {
+  id: "journey",
+  title: "How the Journey works",
+  steps: [
+    { id: "what", title: "Your whole path in one list", say: ["The Journey is every lesson in order, so you can see how far you have come and what is next.", "Completed lessons are ticked. The next one is highlighted. Click any lesson to open it."], selector: "main" },
+    { id: "next", title: "Not sure where to go?", say: ["Follow the highlighted lesson, or ask me \"what should I do next?\" and I will look at your progress and suggest one."] },
+  ],
+};
+
+export const PLAY_GUIDE: Guide = {
+  id: "play",
+  title: "How Code Quest works",
+  steps: [
+    { id: "welcome", title: "Learn to code by playing", say: ["Code Quest teaches real Python or JavaScript through a game. You write the code, and the code decides what happens on screen.", "Start at the top. Each part is a little harder than the last, and it unlocks as you go."], selector: '[data-guide="play-start"]' },
+    { id: "stats", title: "Pick your language and see your score", say: ["Choose Python or JavaScript at the top-left. The same levels exist in both, so you can switch any time. The numbers show your streak, stars, chests opened and XP."], selector: '[data-guide="play-stats"]' },
+    { id: "chests", title: "Treasure chests: learn first", say: ["Each chest teaches one idea: a short lesson, a small coding task, then a quiz. They are in order, and some game levels are locked until you open the chest that teaches what they use.", "Already comfortable with code? Use the Already coding? Unlock everything link."], selector: 'section[aria-label="Treasure room"]' },
+    { id: "duel", title: "Duel Arena", say: ["Here you write the brain of a ninja called Kai. Your code decides each move in a fight. It is a fun way to learn if/else, loops, functions and more, one level at a time."], selector: 'section[aria-label="Duel Arena"]' },
+    { id: "forge", title: "Game Forge", say: ["Build a real game one piece at a time: scoring, collisions, speed, lives. When your functions pass, the game runs on your code."], selector: 'section[aria-label="Game Forge"]' },
+    { id: "workshop", title: "Workshop", say: ["Real-world tasks: tip calculators, cleaning emails, checking forms, finding low stock. The kind of small programs people write at work."], selector: 'section[aria-label="Workshop"]' },
+    { id: "lab", title: "Game Lab", say: ["When you want to build instead of solve puzzles, open Game Lab: real games you can change, with sliders, sound, and a share link for your remix."], selector: 'a[href="/play/lab"]' },
+  ],
+};
+
+export const QUEST_GUIDE: Guide = {
+  id: "quest-level",
+  title: "How a level works",
+  steps: [
+    { id: "left", title: "Story and lesson on the left", say: ["Read the story, then the lesson. Each lesson is a few short steps, and the last one has a Try it card: a small experiment to run before you solve the level."], selector: '[data-guide="split-left"]' },
+    { id: "right", title: "Game and code on the right", say: ["Your code goes in the editor. Press Run or Fight to see the result play out. If something goes wrong, the red message says which line to look at."], selector: '[data-guide="split-right"]' },
+    { id: "stars", title: "Stars and hints", say: ["You earn up to three stars: one for finishing, and more for doing it well. The Hint button is there when you are stuck, and after a few tries you can peek at a solution. Nobody is keeping score against you."] },
+  ],
+};
+
+export const CHEST_GUIDE: Guide = {
+  id: "treasure-chest",
+  title: "How a treasure chest works",
+  steps: [
+    { id: "steps", title: "Four short steps", say: ["Open the chest, read the short lesson, prove it with a little code, then pass the quiz. The bar at the top shows where you are.", "In the quiz you may miss one question and still open the last lock."], selector: 'ol[aria-label="Chest progress"]' },
+    { id: "cheat", title: "Need a reminder?", say: ["Every language has a cheat sheet with the commands in one place. It is in the Cheat sheets page, and I can walk you through it."], cta: { label: "Open the cheat sheets", href: "/cheatsheet" } },
+  ],
+};
+
+export const LAB_GUIDE: Guide = {
+  id: "game-lab",
+  title: "How Game Lab works",
+  steps: [
+    { id: "welcome", title: "Real games you can change", say: ["Game Lab is a small game engine with the same tools in Python and JavaScript. Pick a game, change it, and watch what happens. Breaking things on purpose is the best way to learn."], selector: '[aria-label="Pick a game"]' },
+    { id: "editor", title: "The code", say: ["This is the whole game. It saves itself as you type, and with live reload on, the game restarts a moment after you stop typing. Press Cmd or Ctrl + Enter to run it right away."], selector: '[data-guide="split-left"]' },
+    { id: "game", title: "The game", say: ["Click the game first, then use the keyboard (or the on-screen pad on a phone). If your code has a mistake, the error appears below the screen with the line number."], selector: '[role="application"]' },
+    { id: "sliders", title: "Sliders", say: ["Numbers marked with the slider comment become sliders. Drag one and the game restarts with the new value, so you can feel what each number does without typing."], selector: '[data-guide="lab-sliders"]' },
+    { id: "missions", title: "Missions and docs", say: ["Missions are small challenges from easy to hard. Some tick themselves when you reach the goal in the game. The Docs tab lists everything you can call, with a search box."], selector: '[data-guide="lab-side"]' },
+  ],
+};
+
+export const ROADMAP_INDEX_GUIDE: Guide = {
+  id: "roadmap-index",
+  title: "How roadmaps work",
+  steps: [
+    { id: "what", title: "A path, not a pile of videos", say: ["A roadmap is a week-by-week plan with one focused task a day and a checkpoint at the end of each phase. Pick the one that matches the job you want."], selector: '[data-guide="roadmap-cards"]' },
+    { id: "more", title: "More coming", say: ["The AI Engineer roadmap is ready now. The AI Product Engineer roadmap is on its way."] },
+  ],
+};
+
+export const ROADMAP_TRACK_GUIDE: Guide = {
+  id: "roadmap-track",
+  title: "How the roadmap works",
+  steps: [
+    { id: "progress", title: "Your progress", say: ["This bar tracks the lessons you have finished. The big button always jumps to your next lesson, so you never have to wonder where you stopped."], selector: '[data-guide="roadmap-progress"]' },
+    { id: "phases", title: "Phases", say: ["The coloured chips jump to each phase of the journey, from foundations to getting hired."], selector: '[aria-label="Jump to a phase"]' },
+    { id: "grid", title: "Weeks and days", say: ["Each row is a week, with one card per day. Pink cards are checkpoints: a small project that proves you can use what you learned. Greyed days are rest days, and they matter."], selector: '[data-guide="roadmap-grid"]' },
+  ],
+};
+
+export const ROADMAP_DAY_GUIDE: Guide = {
+  id: "roadmap-day",
+  title: "How a roadmap day works",
+  steps: [
+    { id: "lesson", title: "Today's lesson", say: ["Start with the task at the top, then read the lesson. It is written to be done in an hour or two, not rushed."], selector: '[data-guide="roadmap-lesson"]' },
+    { id: "resources", title: "Resources and the interview tip", say: ["The links go deeper if you want more. The interview tip is how to explain this topic out loud, which is what interviewers actually ask."], selector: '[aria-label="Resources"]' },
+    { id: "done", title: "Mark it done", say: ["When you have finished the task, mark the lesson done and move on to the next one. I can quiz you like an interviewer first if you want to check yourself."], selector: '[data-guide="roadmap-done"]' },
+  ],
+};
+
+export const CHEATSHEET_INDEX_GUIDE: Guide = {
+  id: "cheatsheet-index",
+  title: "How cheat sheets work",
+  steps: [
+    { id: "what", title: "A map before the journey", say: ["A cheat sheet is a short list of the code you will use most, with what each line does. Read the one for your language before you start the lessons.", "You do not memorise it. You look things up in it, like a dictionary."] },
+    { id: "pick", title: "Pick a language", say: ["Press a card to open its sheet, then Walk me through it, and I will explain every section: how to read it, the mistake to avoid, and something to try."], selector: '[data-guide="sheet-cards"]' },
+  ],
+};

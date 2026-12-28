@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import GuideButton from "@/components/tutor/GuideButton";
 
 export default function SheetNav({ trail }: { trail?: { label: string; href?: string }[] }) {
   return (
@@ -22,6 +23,7 @@ export default function SheetNav({ trail }: { trail?: { label: string; href?: st
         <Link href="/learn" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium">Learn</Link>
         <Link href="/play" className="hidden sm:block text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 font-bold">Play</Link>
         <Link href="/practice" className="hidden sm:block text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium">Practice</Link>
+        <GuideButton />
         <ThemeToggle />
       </div>
     </nav>

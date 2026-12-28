@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import GuideButton from "@/components/tutor/GuideButton";
 
 export default function RoadmapNav({ trail }: { trail?: { label: string; href?: string }[] }) {
   return (
@@ -22,6 +23,7 @@ export default function RoadmapNav({ trail }: { trail?: { label: string; href?: 
         <Link href="/learn" className="hidden sm:block text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium">Curriculum</Link>
         <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 font-bold">Play</Link>
         <Link href="/practice" className="hidden sm:block text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium">Practice</Link>
+        <GuideButton />
         <ThemeToggle />
       </div>
     </nav>

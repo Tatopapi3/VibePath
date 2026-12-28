@@ -4,6 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import GuideButton from "@/components/tutor/GuideButton";
+import { useGuide } from "@/lib/tutor/useGuide";
+import { PRACTICE_GUIDE } from "@/lib/tutor/pageGuides";
 import QuizDrill, { type DrillQuestion } from "@/components/practice/QuizDrill";
 import CodePlayground, { type PlaygroundChallenge } from "@/components/practice/CodePlayground";
 import { isRunnable, type PracticeLang } from "@/lib/practice/grade";
@@ -120,6 +123,7 @@ export default function PracticePage() {
   }, [rows, langFilter]);
 
   useTutorContext("practice", mode === "drill" ? "Quiz Drill" : mode === "play" ? "Code Playground" : "Practice");
+  useGuide(mode === "menu" ? PRACTICE_GUIDE : null, { auto: true, maxAuto: 2, delayMs: 1200 });
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
@@ -137,6 +141,7 @@ export default function PracticePage() {
           <Link href="/roadmap" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Roadmap</Link>
           <Link href="/learn" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Curriculum</Link>
           <Link href="/build" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Builder</Link>
+          <GuideButton />
           <ThemeToggle />
         </div>
       </nav>
@@ -186,6 +191,7 @@ export default function PracticePage() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <button
+                data-guide="practice-drill"
                 onClick={() => setMode("drill")}
                 disabled={drillPool.length === 0}
                 className="text-left p-5 rounded-2xl border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-gray-900/50 hover:border-violet-500/40 disabled:opacity-40 transition-colors group"
@@ -199,6 +205,7 @@ export default function PracticePage() {
               </button>
 
               <button
+                data-guide="practice-play"
                 onClick={() => setMode("play")}
                 disabled={playList.length === 0}
                 className="text-left p-5 rounded-2xl border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-gray-900/50 hover:border-violet-500/40 disabled:opacity-40 transition-colors group"

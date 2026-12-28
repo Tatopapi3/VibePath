@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import RoadmapNav from "@/components/roadmap/RoadmapNav";
+import RoadmapGuide from "@/components/roadmap/RoadmapGuide";
 import Markdown from "@/components/roadmap/Markdown";
 import DayFooter from "@/components/roadmap/DayFooter";
 import DayTutor from "@/components/roadmap/DayTutor";
@@ -50,6 +51,7 @@ export default async function DayPage({ params }: { params: Promise<{ track: str
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
       <RoadmapNav trail={[{ label: track.title, href: `/roadmap/${track.id}` }, { label: `Week ${week.week}` }]} />
+      <RoadmapGuide kind="day" />
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 pb-28">
         <div className="flex flex-wrap items-center gap-2">
           <span className={`text-[10px] font-bold uppercase tracking-widest text-white px-2 py-0.5 rounded-full ${st.chip}`}>{week.phase}</span>
@@ -61,7 +63,7 @@ export default async function DayPage({ params }: { params: Promise<{ track: str
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{week.theme}</p>
 
         {day.description && (
-          <p className="mt-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] px-4 py-3 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+          <p data-guide="roadmap-lesson" className="mt-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.04] px-4 py-3 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
             <b className="text-gray-900 dark:text-white">Today&apos;s task: </b>{day.description}
           </p>
         )}

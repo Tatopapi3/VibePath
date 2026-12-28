@@ -5,6 +5,9 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/deviceId";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import GuideButton from "@/components/tutor/GuideButton";
+import { useGuide } from "@/lib/tutor/useGuide";
+import { JOURNEY_GUIDE } from "@/lib/tutor/pageGuides";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import type { Language, Unit, Lesson } from "@/lib/content/types";
 
@@ -37,6 +40,7 @@ export default function JourneyPage() {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   useTutorContext("journey", "Learning Journey");
+  useGuide(JOURNEY_GUIDE, { auto: true, maxAuto: 2, delayMs: 1500 });
 
   useEffect(() => {
     let supabase;
@@ -125,6 +129,7 @@ export default function JourneyPage() {
           <Link href="/roadmap" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Roadmap</Link>
           <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>
           <Link href="/practice" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Practice</Link>
+          <GuideButton />
           <ThemeToggle />
         </div>
       </nav>

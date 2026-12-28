@@ -4,6 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import GuideButton from "@/components/tutor/GuideButton";
+import { useGuide } from "@/lib/tutor/useGuide";
+import { CHEST_GUIDE } from "@/lib/tutor/pageGuides";
 import PixelChest from "@/components/play/PixelChest";
 import RichText from "@/components/play/RichText";
 import CodePlayground from "@/components/practice/CodePlayground";
@@ -56,6 +59,8 @@ export default function TreasurePage() {
   useEffect(() => {
     setStage("closed"); setCodePassed(false); setQIndex(0); setPicked(null); setCorrect(0); setXpGained(null); setShowSolution(false);
   }, [chest?.id, lang]);
+
+  useGuide(chest && lang ? CHEST_GUIDE : null, { auto: true, maxAuto: 1, delayMs: 1800 });
 
   if (!chest || !lang || !challenge) {
     return (
@@ -315,6 +320,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
           <Link href="/play" className="hover:text-gray-900 dark:hover:text-white">Play</Link>
           <Link href="/learn" className="hover:text-gray-900 dark:hover:text-white">Learn</Link>
+          <GuideButton />
           <ThemeToggle />
         </div>
       </nav>

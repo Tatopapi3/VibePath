@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { cheatSheetHandled, useCheatProgress } from "@/lib/cheatsheets/progress";
+import { useGuide } from "@/lib/tutor/useGuide";
+import { CHEATSHEET_INDEX_GUIDE } from "@/lib/tutor/pageGuides";
 
 export interface SheetCard { slug: string; title: string; emoji: string; intro: string; sections: number; rows: number; ready: boolean }
 
 export default function SheetIndex({ cards }: { cards: SheetCard[] }) {
   const { progress, ready } = useCheatProgress();
+  useGuide(CHEATSHEET_INDEX_GUIDE, { auto: true, maxAuto: 1, delayMs: 1400 });
   return (
-    <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div data-guide="sheet-cards" className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {cards.map((c) => {
         const seen = ready ? progress.seen[c.slug]?.length ?? 0 : 0;
         const done = ready && cheatSheetHandled(progress, c.slug);
