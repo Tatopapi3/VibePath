@@ -49,3 +49,21 @@ pre::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
 @media (prefers-reduced-motion: reduce) {
   .vp-blob, .vp-float, .vp-chest-bob, .vp-chest-shake, .vp-spark, .vp-pop { animation: none; }
 }
+
+
+/* ---- tutor walkthroughs ---- */
+@keyframes vp-guide-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes vp-guide-pulse { 0%, 100% { outline-color: rgb(139 92 246 / 0.9); } 50% { outline-color: rgb(217 70 239 / 0.55); } }
+@media (min-width: 640px) { body.vp-guide-docked { padding-right: 400px; transition: padding-right 0.2s ease; } }
+@media (max-width: 639px) { body.vp-guide-docked { padding-bottom: 62vh; } }
+[data-guide-target="true"] {
+  outline: 3px solid rgb(139 92 246 / 0.9);
+  outline-offset: 6px;
+  border-radius: 14px;
+  animation: vp-guide-pulse 1.6s ease-in-out infinite;
+  scroll-margin: 96px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-guide-target="true"] { animation: none; }
+  @keyframes vp-guide-in { from { opacity: 1; } to { opacity: 1; } }
+}

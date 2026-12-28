@@ -1,14 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/deviceId";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
-import Tour from "@/components/tour/Tour";
-import TourButton from "@/components/tour/TourButton";
-import { LEARN_TOUR } from "@/components/tour/tours";
+import GuideButton from "@/components/tutor/GuideButton";
+import StartHere from "@/components/learn/StartHere";
+import { useGuide } from "@/lib/tutor/useGuide";
+import type { Guide } from "@/lib/tutor/store";
 import type { Language, Unit, Lesson } from "@/lib/content/types";
 
 const LANG_ICONS: Record<string, string> = {
@@ -135,6 +136,27 @@ export default function LearnPage() {
 
   useTutorContext("learn", section === "foundations" ? "Foundations" : activeLang?.name);
 
+  // ?lang=python (from the cheat sheets and the "before you start" screen) opens that language.
+  useEffect(() => {
+    if (!languagesLoaded) return;
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (q && languages.some((l) => l.slug === q && l.slug !== FOUNDATIONS_SLUG)) { setSection("languages"); setActiveSlug(q); }
+  }, [languagesLoaded, languages]);
+
+  const learnGuide = useMemo<Guide>(() => ({
+    id: "learn",
+    title: "How Learn works",
+    steps: [
+      { id: "welcome", title: "Welcome to Learn", say: ["This is the curriculum: short lessons, quizzes and coding exercises that build on each other. I will show you around in about a minute.", "You can leave the tour any time with End tour, and bring it back with the 🧭 Guide button at the top."], selector: '[data-tour="curriculum"]' },
+      { id: "switch", title: "Two kinds of learning", say: ["Languages is the hands-on coding path. Foundations is about product thinking: how to describe and scope an app before you build it."], selector: '[data-tour="section-switch"]' },
+      { id: "tabs", title: "Pick a language", say: ["Every language here is a full path. If you are completely new, start with HTML, then CSS, then JavaScript, or pick Python if you like to read code that looks like English."], selector: '[data-tour="lang-tabs"]' },
+      { id: "start", title: "Start with the cheat sheet", say: ["Before the first lesson, read the short cheat sheet for your language. It is a map of the code you will use, and I walk you through it. After that the lessons feel familiar instead of scary."], selector: '[data-guide="start-here"]' },
+      { id: "units", title: "Then work through the units", say: ["Open a unit to see its lessons. The icons tell you what is inside: 📖 a lesson to read, 🧠 a quiz, ⚡ a coding challenge, ✅ a review. Your progress is saved on this device."], selector: '[data-tour="curriculum"]' },
+      { id: "tutor", title: "I am always here", say: ["Stuck on a concept? Open the tutor and ask. I always know which lesson you are on, and I can explain it again, give another example, or quiz you."], selector: '[data-tour="tutor"]' },
+    ],
+  }), []);
+  useGuide(learnGuide, { auto: true, maxAuto: 2, delayMs: 1200, ready: languagesLoaded });
+
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
       {/* Nav */}
@@ -153,7 +175,7 @@ export default function LearnPage() {
           <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>
           <Link href="/practice" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Practice</Link>
           <Link href="/build" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">← Builder</Link>
-          <TourButton tourKey="vp-tour-learn" />
+          <GuideButton />
           <ThemeToggle />
         </div>
       </nav>
@@ -224,6 +246,10 @@ export default function LearnPage() {
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{activeLang.description}</p>
           </div>
         ) : null}
+
+        {section === "languages" && activeLang && !loadError && (
+          <StartHere slug={activeLang.slug} firstUnitHref={units[0]?.lessons[0] ? `/lesson/${units[0].lessons[0].id}` : undefined} />
+        )}
 
         {loadError ? (
           <div className="text-center py-20 max-w-sm mx-auto">
@@ -310,7 +336,7 @@ export default function LearnPage() {
         )}
       </main>
 
-      <Tour steps={LEARN_TOUR} storageKey="vp-tour-learn" />
+
     </div>
   );
 }

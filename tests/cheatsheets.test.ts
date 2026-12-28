@@ -8,6 +8,7 @@ import * as acorn from "acorn";
 import ts from "typescript";
 import postcss from "postcss";
 import { CHEATSHEETS, type CheatRow, type CheatSheet } from "@/lib/cheatsheets";
+import { SHEET_REGISTRY } from "@/lib/cheatsheets/registry";
 
 const MIN_ROWS: Record<string, number> = { python: 110, javascript: 100, typescript: 55, html: 55, css: 65, sql: 65, react: 50, git: 55 };
 const LEVELS = ["beginner", "medium", "hard"];
@@ -79,6 +80,10 @@ function checkGit(code: string) {
 
 // ---------- the checks ----------
 describe("cheat sheet structure", () => {
+  it("the light registry matches the real sheets (titles, emoji, order)", () => {
+    expect(SHEET_REGISTRY.map((r) => [r.slug, r.title, r.emoji])).toEqual(CHEATSHEETS.map((c) => [c.slug, c.title, c.emoji]));
+  });
+
   it("lists all eight languages in order, once each", () => {
     expect(CHEATSHEETS.map((s) => s.slug)).toEqual(["python", "javascript", "typescript", "html", "css", "sql", "react", "git"]);
   });

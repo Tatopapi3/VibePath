@@ -8,9 +8,9 @@ import { EXAMPLE_PROMPTS } from "@/lib/prompts";
 import { PREVIEW_STORAGE_SHIM, addCrossOriginToExternalScripts } from "@/lib/previewShim";
 import { TRUNCATION_MARKER } from "@/lib/truncationMarker";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
-import Tour from "@/components/tour/Tour";
-import TourButton from "@/components/tour/TourButton";
-import { BUILD_TOUR } from "@/components/tour/tours";
+import GuideButton from "@/components/tutor/GuideButton";
+import { useGuide } from "@/lib/tutor/useGuide";
+import { BUILD_DONE_GUIDE, BUILD_START_GUIDE } from "@/lib/tutor/pageGuides";
 
 type Phase = "choose" | "simple" | "prd" | "generating" | "done" | "error";
 type Tab = "preview" | "code";
@@ -164,6 +164,9 @@ export default function BuildPage() {
   // Give the tutor the finished app code so "explain this" is grounded.
   useTutorContext("build", "App Builder", phase === "done" ? generatedCode : undefined);
 
+  // The tutor offers a walkthrough: how to start (auto on the first visits), and what to do with a finished app.
+  useGuide(phase === "done" ? BUILD_DONE_GUIDE : BUILD_START_GUIDE, { auto: phase === "choose", maxAuto: 2, delayMs: 1000 });
+
   return (
     <div className="h-screen bg-white dark:bg-gray-950 flex flex-col">
       {/* Nav */}
@@ -182,7 +185,7 @@ export default function BuildPage() {
           <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>
           <Link href="/practice" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Practice</Link>
           <Link href="/learn" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Go to Learning →</Link>
-          <TourButton tourKey="vp-tour-build" />
+          <GuideButton />
           {(phase === "done" || phase === "error") && (
             <button onClick={handleNewApp} className="text-xs bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-gray-900 dark:text-white px-3 py-1.5 rounded-lg transition-colors font-medium">+ New App</button>
           )}
@@ -398,7 +401,7 @@ export default function BuildPage() {
           {phase === "done" && (
             <div className="flex-1 flex flex-col overflow-hidden">
               {/* Tab bar */}
-              <div className="flex items-center gap-1 px-4 py-2 border-b border-black/5 dark:border-white/5 bg-gray-50 dark:bg-gray-900/50">
+              <div data-guide="build-tabs" className="flex items-center gap-1 px-4 py-2 border-b border-black/5 dark:border-white/5 bg-gray-50 dark:bg-gray-900/50">
                 {(["preview", "code"] as Tab[]).map((t) => (
                   <button
                     key={t}
@@ -418,7 +421,7 @@ export default function BuildPage() {
               </div>
 
               {/* Content */}
-              <div className="flex-1 overflow-hidden">
+              <div data-guide="build-preview" className="flex-1 overflow-hidden">
                 {activeTab === "preview" && (
                   <iframe
                     srcDoc={PREVIEW_STORAGE_SHIM + addCrossOriginToExternalScripts(generatedCode)}
@@ -446,7 +449,6 @@ export default function BuildPage() {
         />
       )}
 
-      <Tour steps={BUILD_TOUR} storageKey="vp-tour-build" />
     </div>
   );
 }

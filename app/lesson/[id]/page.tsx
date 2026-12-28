@@ -1,12 +1,17 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/deviceId";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
+import { useGuide } from "@/lib/tutor/useGuide";
+import type { Guide } from "@/lib/tutor/store";
+import { useSheetGate } from "@/lib/cheatsheets/useSheetGate";
+import CheatSheetGate from "@/components/cheatsheet/CheatSheetGate";
+import CheatSheetDrawer from "@/components/cheatsheet/CheatSheetDrawer";
 import QuizWorkspace from "@/components/practice/QuizWorkspace";
 import CodePlayground from "@/components/practice/CodePlayground";
 import { canAutoGrade, isRunnable } from "@/lib/practice/grade";
@@ -27,6 +32,7 @@ export default function LessonPage() {
   const [loadError, setLoadError] = useState(false);
   const [tryIt, setTryIt] = useState<TryIt | null>(null);
   const [challengePassed, setChallengePassed] = useState(false);
+  const [langSlug, setLangSlug] = useState<string | null>(null);
 
   // Quiz "prove it" snippets are code-split: only quiz pages download them.
   useEffect(() => {
@@ -45,10 +51,14 @@ export default function LessonPage() {
       setLoading(false);
       return;
     }
-    supabase.from("lessons").select("*").eq("id", id).single().then(
+    supabase.from("lessons").select("*, units(languages(slug))").eq("id", id).single().then(
       ({ data, error }) => {
         if (error) setLoadError(true);
-        else setLesson(data);
+        else {
+          const { units, ...row } = data as typeof data & { units?: { languages?: { slug?: string } | null } | null };
+          setLesson(row as Lesson);
+          setLangSlug(units?.languages?.slug ?? null);
+        }
         setLoading(false);
       },
       () => {
@@ -89,6 +99,36 @@ export default function LessonPage() {
     lesson ? JSON.stringify(lesson.content_json).slice(0, 5000) : undefined
   );
 
+  // Before the first lesson, quiz or exercise in a language: read the cheat sheet (the tutor walks through it).
+  const gate = useSheetGate(langSlug);
+  const gateEl = gate.show && gate.sheet && lesson ? (
+    <CheatSheetGate sheet={gate.sheet} backTo={`/lesson/${lesson.id}`} lessonType={lesson.type} onSkip={gate.skip} onLater={gate.postpone} />
+  ) : null;
+
+  // Then a short tutor walkthrough of how this kind of lesson works (the first couple of times).
+  const kind = lesson?.type;
+  const guide = useMemo<Guide | null>(() => {
+    if (!kind) return null;
+    const cheat = { id: "cheat", title: "The cheat sheet is always here", say: ["Forgot a command? This button opens the cheat sheet right beside your work, so you never lose your place.", "And if something still does not make sense, ask me in the box. I can see this lesson."], selector: '[data-guide="cheat-button"]' };
+    if (kind === "lesson") return { id: "lesson-cards", title: "How a lesson works", steps: [
+      { id: "card", title: "Read one card at a time", say: ["Each lesson is a short stack of cards. Read a card, think about it, then move on. Nothing is graded yet, so there is no pressure.", "If a card has code, read it slowly: the code is the point of the card."], selector: '[data-guide="lesson-card"]' },
+      { id: "next", title: "Move forward when you are ready", say: ["Press Next when you are done with a card. On the very last card the button says Complete, and you get your XP."], selector: '[data-guide="lesson-next"]' },
+      cheat,
+    ] };
+    if (kind === "quiz") return { id: "lesson-quiz", title: "How a quiz works", steps: [
+      { id: "q", title: "Read the question", say: ["Take your time. If there is a little code box above the answers, change it and run it: seeing it work often makes the answer obvious."], selector: '[data-guide="quiz-question"]' },
+      { id: "options", title: "Choose, then check", say: ["Pick the answer you think is right, then press Check Answer. A wrong answer is not a failure: the explanation that appears is where most of the learning happens."], selector: '[data-guide="quiz-options"]' },
+      cheat,
+    ] };
+    return { id: "lesson-challenge", title: "How a coding exercise works", steps: [
+      { id: "brief", title: "Start with the task", say: ["This box says what your code has to do. Read it twice before you type anything."], selector: '[data-guide="challenge-brief"]' },
+      { id: "editor", title: "Write, run, fix, repeat", say: ["Type your code in the editor. Run shows what it prints, and Check runs the tests. If a test fails it tells you which one, so read it like a hint. Hints are there too if you get stuck."], selector: '[data-guide="challenge-editor"]' },
+      { id: "complete", title: "Finish when the tests pass", say: ["The Complete button unlocks once every test passes. Getting there after a few tries is completely normal. That is what programming feels like."], selector: '[data-guide="challenge-complete"]' },
+      cheat,
+    ] };
+  }, [kind]);
+  useGuide(guide, { auto: true, maxAuto: 2, delayMs: 1100, ready: !!lesson && !loading && !gate.show && gate.ready });
+
   if (loading) {
     return (
       <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
@@ -124,7 +164,7 @@ export default function LessonPage() {
     }
 
     return (
-      <PageShell lesson={lesson}>
+      <PageShell lesson={lesson} slug={langSlug} gate={gateEl}>
         {/* Progress */}
         <div className="flex gap-1.5 mb-8">
           {cards.map((_, i) => (
@@ -132,7 +172,7 @@ export default function LessonPage() {
           ))}
         </div>
 
-        <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl border border-black/10 dark:border-white/10 p-6 mb-6">
+        <div data-guide="lesson-card" className="bg-gray-50 dark:bg-gray-900 rounded-2xl border border-black/10 dark:border-white/10 p-6 mb-6">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">{card.title}</h2>
           <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-4">{card.body}</p>
           {card.code && (
@@ -145,7 +185,7 @@ export default function LessonPage() {
         <div className="flex justify-between">
           <button onClick={() => setCardIndex((i) => i - 1)} disabled={cardIndex === 0}
             className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white disabled:opacity-30 px-4 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors">← Back</button>
-          <button onClick={() => isLast ? setDone(true) : setCardIndex((i) => i + 1)}
+          <button data-guide="lesson-next" onClick={() => isLast ? setDone(true) : setCardIndex((i) => i + 1)}
             className="text-sm font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white px-6 py-2.5 rounded-xl transition-all">
             {isLast ? "Complete ✓" : "Next →"}
           </button>
@@ -165,7 +205,7 @@ export default function LessonPage() {
     }
 
     return (
-      <PageShell lesson={lesson}>
+      <PageShell lesson={lesson} slug={langSlug} gate={gateEl}>
         <div className="flex gap-1.5 mb-8">
           {questions.map((_, i) => (
             <div key={i} className={`h-1 flex-1 rounded-full transition-all ${i < cardIndex ? "bg-violet-500" : i === cardIndex ? "bg-violet-400" : "bg-gray-300 dark:bg-gray-700"}`} />
@@ -173,14 +213,14 @@ export default function LessonPage() {
         </div>
 
         <p className="text-xs text-gray-500 mb-3">Question {cardIndex + 1} of {questions.length}</p>
-        <h2 className="text-base font-bold text-gray-900 dark:text-white mb-5">{q.question}</h2>
+        <h2 data-guide="quiz-question" className="text-base font-bold text-gray-900 dark:text-white mb-5">{q.question}</h2>
 
         {(() => {
           const t = tryIt?.[lesson.id];
           return t ? <QuizWorkspace lang={t.lang} starter={t.code[cardIndex] ?? ""} /> : null;
         })()}
 
-        <div className="space-y-2.5 mb-6">
+        <div data-guide="quiz-options" className="space-y-2.5 mb-6">
           {q.options.map((opt, i) => {
             let cls = "border-black/10 dark:border-white/10 bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:border-violet-500/50 hover:text-gray-900 dark:hover:text-white";
             if (revealed) {
@@ -235,14 +275,14 @@ export default function LessonPage() {
     const gated = runnable && canAutoGrade(ch);
 
     return (
-      <PageShell lesson={lesson}>
-        <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl border border-black/10 dark:border-white/10 p-5 mb-4">
+      <PageShell lesson={lesson} slug={langSlug} gate={gateEl}>
+        <div data-guide="challenge-brief" className="bg-gray-50 dark:bg-gray-900 rounded-2xl border border-black/10 dark:border-white/10 p-5 mb-4">
           <h2 className="text-base font-bold text-gray-900 dark:text-white mb-2">{ch.description}</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed whitespace-pre-line">{ch.instructions}</p>
         </div>
 
         {runnable ? (
-          <div className="mb-6">
+          <div data-guide="challenge-editor" className="mb-6">
             <CodePlayground
               embedded
               onExit={() => {}}
@@ -268,7 +308,7 @@ export default function LessonPage() {
           </>
         )}
 
-        <button onClick={() => setDone(true)}
+        <button data-guide="challenge-complete" onClick={() => setDone(true)}
           disabled={gated && !challengePassed}
           className="w-full text-sm font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 disabled:opacity-40 disabled:cursor-not-allowed text-white py-3 rounded-xl transition-all">
           {gated && !challengePassed ? "Pass all tests to complete" : "Mark as Complete ✓"}
@@ -280,7 +320,7 @@ export default function LessonPage() {
   return null;
 }
 
-function PageShell({ lesson, children }: { lesson: Lesson; children: React.ReactNode }) {
+function PageShell({ lesson, slug, gate, children }: { lesson: Lesson; slug: string | null; gate: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
       <nav className="flex items-center gap-3 px-6 py-3.5 border-b border-black/5 dark:border-white/5 sticky top-0 z-10 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm">
@@ -293,7 +333,8 @@ function PageShell({ lesson, children }: { lesson: Lesson; children: React.React
           <ThemeToggle />
         </div>
       </nav>
-      <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-8">{children}</main>
+      <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-8">{gate ?? children}</main>
+      {!gate && <CheatSheetDrawer slug={slug} />}
     </div>
   );
 }

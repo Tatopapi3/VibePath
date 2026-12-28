@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/deviceId";
 import { useTutorStore } from "@/lib/tutor/store";
+import GuidePanel from "./GuidePanel";
 
 interface Msg {
   role: "user" | "assistant";
@@ -26,6 +27,7 @@ const CONTEXT_LABEL: Record<string, string> = {
   play: "Code Quest",
   journey: "Journey",
   roadmap: "AI Engineer roadmap",
+  cheatsheet: "Cheat sheet",
   generic: "",
 };
 
@@ -37,6 +39,7 @@ const SUGGESTIONS: Record<string, string[]> = {
   learn: ["What should I learn first?", "What's the difference between HTML and CSS?", "How long until I can build my own app?"],
   journey: ["What should I focus on next?", "Explain where I am in the journey"],
   roadmap: ["Explain this like I'm new to it", "Quiz me with one interview question", "What should I build to practice this?"],
+  cheatsheet: ["Explain this section like I'm new", "Which of these do I need first?", "Quiz me on this section"],
   generic: ["How do I start learning to code?", "What's a variable?", "Explain functions simply"],
 };
 
@@ -78,6 +81,11 @@ export default function TutorWidget() {
   const open = useTutorStore((s) => s.open);
   const setOpen = useTutorStore((s) => s.setOpen);
   const context = useTutorStore((s) => s.context);
+  const guide = useTutorStore((s) => s.guide);
+  const stepIndex = useTutorStore((s) => s.stepIndex);
+  const pageGuide = useTutorStore((s) => s.pageGuide);
+  const startGuide = useTutorStore((s) => s.startGuide);
+  const docked = open && !!guide;
 
   const [view, setView] = useState<"chat" | "history">("chat");
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -117,6 +125,16 @@ export default function TutorWidget() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
   }, [messages, streaming]);
 
+  // While the tutor is walking someone through a page it sits beside the page instead of over it,
+  // so make room for it (CSS in globals.css) and bring the new step into view.
+  useEffect(() => {
+    document.body.classList.toggle("vp-guide-docked", docked);
+    return () => document.body.classList.remove("vp-guide-docked");
+  }, [docked]);
+  useEffect(() => {
+    if (guide) scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }, [guide, stepIndex]);
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape" && open) setOpen(false);
@@ -155,7 +173,7 @@ export default function TutorWidget() {
       const res = await fetch("/api/tutor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: base, context }),
+        body: JSON.stringify({ messages: base, context: guide?.steps[stepIndex]?.context ? { ...context, ...guide.steps[stepIndex].context } : context }),
       });
       if (!res.ok || !res.body) {
         const err = await res.json().catch(() => null);
@@ -212,20 +230,22 @@ export default function TutorWidget() {
         data-tour="tutor"
         className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-violet-900/30 hover:shadow-violet-900/50 hover:scale-[1.03] active:scale-95 transition-all px-4 py-3 text-sm font-bold"
       >
-        <span className="text-base leading-none">🎓</span>
-        Tutor
+        <span className="text-base leading-none">{guide ? "🧭" : "🎓"}</span>
+        {guide ? "Continue the tour" : "Tutor"}
       </button>
     );
   }
 
   return (
-    <div className="fixed inset-0 z-50 sm:inset-auto sm:bottom-0 sm:right-0 sm:top-0 flex">
-      <button
-        aria-label="Close the tutor"
-        onClick={() => setOpen(false)}
-        className="hidden sm:block flex-1 bg-black/20 backdrop-blur-[1px]"
-      />
-      <div className="flex h-full w-full sm:w-[400px] flex-col bg-white dark:bg-gray-950 border-l border-black/10 dark:border-white/10 shadow-2xl">
+    <div className={`fixed z-50 flex ${docked ? "inset-x-0 bottom-0 top-[38%] sm:inset-auto sm:bottom-0 sm:right-0 sm:top-0 pointer-events-none" : "inset-0 sm:inset-auto sm:bottom-0 sm:right-0 sm:top-0"}`}>
+      {!docked && (
+        <button
+          aria-label="Close the tutor"
+          onClick={() => setOpen(false)}
+          className="hidden sm:block flex-1 bg-black/20 backdrop-blur-[1px]"
+        />
+      )}
+      <div className={`flex h-full w-full sm:w-[400px] flex-col bg-white dark:bg-gray-950 border-black/10 dark:border-white/10 shadow-2xl pointer-events-auto ${docked ? "border-t sm:border-t-0 sm:border-l rounded-t-3xl sm:rounded-none" : "border-l"}`}>
         {/* Header */}
         <div className="flex items-center gap-2 px-4 py-3 border-b border-black/5 dark:border-white/5">
           <span className="text-base">🎓</span>
@@ -273,12 +293,21 @@ export default function TutorWidget() {
         ) : (
           <>
             <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
-              {messages.length === 0 ? (
+              {guide && <GuidePanel onAsk={send} busy={streaming} />}
+              {messages.length === 0 && guide ? (
+                <p className="text-[11px] text-gray-400 dark:text-gray-500 text-center pt-1">Ask me anything about this part below, or press Next.</p>
+              ) : messages.length === 0 ? (
                 <div className="pt-6">
                   <p className="text-sm text-gray-700 dark:text-gray-300 font-medium mb-1">Hi! I&apos;m your tutor.</p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
                     Ask me anything about {label ? label.toLowerCase() : "what you're learning"} — concepts, errors, or where to go next.
                   </p>
+                  {pageGuide && (
+                    <button
+                      onClick={() => startGuide(pageGuide)}
+                      className="mb-3 w-full text-left rounded-xl border border-violet-500/30 bg-violet-500/10 px-3 py-2.5 text-xs font-bold text-violet-700 dark:text-violet-200 hover:bg-violet-500/15"
+                    >🧭 Walk me through this page<span className="block text-[10px] font-medium text-violet-600/70 dark:text-violet-300/70">{pageGuide.title}</span></button>
+                  )}
                   <div className="space-y-1.5">
                     {suggestions.map((s) => (
                       <button
