@@ -16,6 +16,11 @@ import { TRUNCATION_MARKER } from "@/lib/truncationMarker";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
+import { isFull } from "@/lib/mode";
+import { useProjectRepo } from "@/lib/projects/useProjectRepo";
+import { useBuilderProject } from "@/lib/projects/useBuilderProject";
+import { versionsToBuilder } from "@/lib/projects/logic";
+import SaveChip from "@/components/projects/SaveChip";
 import { BUILD_DONE_GUIDE, BUILD_START_GUIDE } from "@/lib/tutor/pageGuides";
 
 type Phase = "choose" | "simple" | "prd" | "generating" | "done" | "error";
@@ -71,6 +76,15 @@ export default function BuildPage() {
   const simpleInputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const generatingCodeRef = useRef<HTMLPreElement>(null);
+  const [openError, setOpenError] = useState<string | null>(null);
+
+  // My Projects (full build only; in the demo `repo` is always null and none of this runs).
+  const repoState = useProjectRepo();
+  const repo = repoState.status === "ready" ? repoState.repo : null;
+  const project = useBuilderProject({
+    repo, versions, prompt, active: phase === "done" && !sharedApp,
+    onReplace: (vs, current) => { setVersions(vs); versionNo.current = current; },
+  });
 
   // Runtime errors from the app inside the preview iframe (see PREVIEW_STORAGE_SHIM).
   useEffect(() => {
@@ -101,6 +115,30 @@ export default function BuildPage() {
     });
     return () => { alive = false; };
   }, []);
+
+  // Opening a saved project from My Projects (/build?project=<id>): bring its code and history back.
+  const adoptProject = project.adopt;
+  useEffect(() => {
+    if (!repo) return;
+    const id = new URLSearchParams(window.location.search).get("project");
+    if (!id) return;
+    let alive = true;
+    history.replaceState(null, "", window.location.pathname);
+    repo.get(id).then((p) => {
+      if (!alive) return;
+      if (!p) { setOpenError("That project could not be found. It may have been deleted."); return; }
+      setPrompt(p.prompt);
+      setGeneratedCode(p.code);
+      setVersions(versionsToBuilder(p));
+      versionNo.current = p.currentVersion;
+      adoptProject(p);
+      setSharedApp(false);
+      setWhatNextOpen(false);
+      setActiveTab("preview");
+      setPhase("done");
+    }, () => { if (alive) setOpenError("Couldn't open that project. Check your connection and try again."); });
+    return () => { alive = false; };
+  }, [repo, adoptProject]);
 
   useEffect(() => {
     if (phase === "prd") prdInputRef.current?.focus();
@@ -223,6 +261,8 @@ export default function BuildPage() {
     setRefineError(null);
     versionNo.current = 0;
     setError(null);
+    setOpenError(null);
+    project.reset();
   }
 
   /** Restoring never rewrites history: the old code comes back as a brand new version on top. */
@@ -291,6 +331,7 @@ export default function BuildPage() {
           <Link href="/roadmap" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Roadmap</Link>
           <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>
           <Link href="/practice" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Practice</Link>
+          {isFull() && <Link href="/projects" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">My Projects</Link>}
           <Link href="/learn" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Go to Learning →</Link>
           <GuideButton />
           {(phase === "done" || phase === "error") && (
@@ -299,6 +340,14 @@ export default function BuildPage() {
           <ThemeToggle />
         </div>
       </nav>
+
+      {openError && (
+        <div role="alert" className="px-6 py-2 text-xs bg-rose-500/10 text-rose-700 dark:text-rose-300 border-b border-rose-500/20 flex items-center gap-3">
+          <span className="flex-1">{openError}</span>
+          <Link href="/projects" className="font-bold underline">Go to My Projects</Link>
+          <button onClick={() => setOpenError(null)} className="font-bold" aria-label="Dismiss">×</button>
+        </div>
+      )}
 
       <div className="flex-1 flex overflow-hidden">
         {/* Sidebar */}
@@ -525,6 +574,7 @@ export default function BuildPage() {
                   >{t}</button>
                 ))}
                 <div className="flex-1" />
+                {repo && !sharedApp && <SaveChip kind={repo.kind} project={project} />}
                 <ShareMenu code={generatedCode} prompt={prompt} />
                 {!whatNextOpen && !sharedApp && (
                   <button onClick={() => setWhatNextOpen(true)} className="text-xs font-bold text-violet-600 dark:text-violet-300 px-3 py-1.5 rounded-lg hover:bg-violet-500/10">What next?</button>
@@ -545,7 +595,7 @@ export default function BuildPage() {
                 </div>
               )}
               {previewError && activeTab === "preview" && !sharedApp && <PreviewErrorBanner message={previewError} onFix={fixPreviewError} onDismiss={() => setPreviewError(null)} />}
-              {!sharedApp && whatNextOpen && <WhatNext code={generatedCode} prompt={prompt} onImprove={focusChangeBox} onDismiss={() => setWhatNextOpen(false)} />}
+              {!sharedApp && whatNextOpen && <WhatNext code={generatedCode} prompt={prompt} projectId={project.projectId} onImprove={focusChangeBox} onDismiss={() => setWhatNextOpen(false)} />}
               {!sharedApp && (
                 <>
                   <div className="mt-3" />

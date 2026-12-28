@@ -8,7 +8,7 @@ import LessonLab from "@/components/myapp/LessonLab";
 import LessonQuiz from "@/components/myapp/LessonQuiz";
 import CodeCell from "@/components/cheatsheet/CodeCell";
 import { PREVIEW_STORAGE_SHIM, addCrossOriginToExternalScripts } from "@/lib/previewShim";
-import { doneCount, getRecord, updateProgress } from "@/lib/appcurriculum/storage";
+import { doneCount, getCurriculum, saveLessonProgress } from "@/lib/projects/curricula";
 import type { AppCurriculumRecord, AppLesson } from "@/lib/appcurriculum/types";
 import type { Guide } from "@/lib/tutor/store";
 import { useTutorStore } from "@/lib/tutor/store";
@@ -36,14 +36,18 @@ export default function MyAppLessons() {
   const setTutorOpen = useTutorStore((s) => s.setOpen);
 
   useEffect(() => {
-    const r = getRecord(id);
-    setRec(r);
-    setLoaded(true);
-    if (r) {
-      const firstOpen = r.curriculum.lessons.findIndex((l) => !r.progress[l.id]?.done);
-      setIdx(firstOpen === -1 ? 0 : firstOpen);
-      setLabCode(r.code);
-    }
+    let alive = true;
+    getCurriculum(id).catch(() => null).then((r) => {
+      if (!alive) return;
+      setRec(r);
+      setLoaded(true);
+      if (r) {
+        const firstOpen = r.curriculum.lessons.findIndex((l) => !r.progress[l.id]?.done);
+        setIdx(firstOpen === -1 ? 0 : firstOpen);
+        setLabCode(r.code);
+      }
+    });
+    return () => { alive = false; };
   }, [id]);
 
   const lesson = rec?.curriculum.lessons[idx];
@@ -80,8 +84,7 @@ export default function MyAppLessons() {
     if (!rec || !lesson) return;
     const prev = rec.progress[lesson.id]?.score;
     const best = !prev || score.correct / score.total >= prev.correct / prev.total ? score : prev;
-    const next = updateProgress(rec.id, lesson.id, { done: true, score: best });
-    if (next) setRec(next);
+    void saveLessonProgress(rec.id, lesson.id, { done: true, score: best }).then((next) => { if (next) setRec(next); }, () => {});
     setLastScore(score);
     setStage("result");
   }

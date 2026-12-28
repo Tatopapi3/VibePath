@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { isFull } from "@/lib/mode";
 import { AI_ENGINEER_SUMMARY } from "@/lib/roadmap/summary";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import DuelBoard from "@/components/play/DuelBoard";
@@ -110,6 +111,7 @@ export default function Home() {
           <Link href="/learn" className={nav}>Learn</Link>
           <Link href="/play" className="font-bold text-emerald-500 hover:text-emerald-400">Play</Link>
           <Link href="/journey" className={`${nav} hidden sm:block`}>Journey</Link>
+          {isFull() && <Link href="/projects" className={`${nav} hidden sm:block`}>My Projects</Link>}
           <Link href="/roadmap" className={`${nav} hidden sm:block`}>Roadmap</Link>
           <Link href="/practice" className={`${nav} hidden sm:block`}>Practice</Link>
           <ThemeToggle />

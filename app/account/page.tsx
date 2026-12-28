@@ -43,6 +43,11 @@ function Account() {
         <button onClick={signOut} className="mt-4 rounded-lg border border-gray-300 dark:border-white/15 px-3 py-1.5 text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5">Sign out</button>
       </section>
       <section className={card}>
+        <h2 className="font-semibold text-gray-900 dark:text-white">My Projects</h2>
+        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">The apps you build are saved to your account with every version.</p>
+        <Link href="/projects" className="mt-3 inline-block rounded-lg bg-violet-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-violet-500">Open My Projects</Link>
+      </section>
+      <section className={card}>
         <h2 className="font-semibold text-gray-900 dark:text-white">Progress sync</h2>
         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
           {syncState === "saved" ? `Everything is saved to your account${last ? ` (${new Date(last).toLocaleTimeString()})` : ""}.` : syncState === "paused" ? "Paused. Your guest progress on this device hasn't been imported. Reload to be asked again." : "Your progress follows you to any device you sign in on."}

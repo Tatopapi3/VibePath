@@ -126,3 +126,14 @@ export const CHEATSHEET_INDEX_GUIDE: Guide = {
     { id: "pick", title: "Pick a language", say: ["Press a card to open its sheet, then Walk me through it, and I will explain every section: how to read it, the mistake to avoid, and something to try."], selector: '[data-guide="sheet-cards"]' },
   ],
 };
+
+export const PROJECTS_GUIDE: Guide = {
+  id: "projects",
+  title: "How My Projects works",
+  steps: [
+    { id: "what", title: "Every app you build, kept safe", say: ["My Projects keeps each app you build, along with every version of it. Sign in on any device and they are all here.", "Open one to keep improving it, or share it with a link."], selector: '[data-guide="projects-list"]' },
+    { id: "find", title: "Find and sort", say: ["Type a few words from the name or the idea to find a project. You can also sort by last edited, newest, or name."], selector: '[data-guide="projects-search"]' },
+    { id: "card", title: "A project card", say: ["The preview is your app, running. Open continues in the builder from your newest version. History is saved there too, so you can always go back.", "Use the menu to rename, copy, share or delete. Deleted projects can be undone for a short while."], selector: '[data-guide="projects-card"]' },
+    { id: "new", title: "Start something new", say: ["Press New app to build another one. It is saved here by itself as soon as it is ready."], selector: '[data-guide="projects-new"]' },
+  ],
+};
