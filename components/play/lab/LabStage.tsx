@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LAB_HEIGHT, LAB_WIDTH, type LabMsg } from "@/lib/play/labapi";
 import { createLabRunner, labSupported, type LabRunner } from "@/lib/play/labworker";
 import { createLabSound } from "@/lib/play/labsound";
+import LabTouchPad from "./LabTouchPad";
 import type { Lang } from "@/lib/play/quest";
 
 const GAME_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "]);
@@ -91,12 +92,15 @@ export default function LabStage({ lang, code, runSignal, instanceKey, best, onM
   }
 
   return (
+    // on touch screens the game and its pad stay pinned to the top while the rest of the page scrolls under them
+    <div className="[@media(pointer:coarse)]:sticky [@media(pointer:coarse)]:top-0 [@media(pointer:coarse)]:z-20 [@media(pointer:coarse)]:bg-white dark:[@media(pointer:coarse)]:bg-gray-950 [@media(pointer:coarse)]:pb-2">
     <div ref={box} className="rounded-2xl border-4 border-black/25 bg-[#0b1020] overflow-hidden">
       <div
         tabIndex={0}
         role="application"
         aria-label="Game screen: click it, then use the keyboard"
         className="relative outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+        style={{ touchAction: "none" }}
         onFocus={() => setFocused(true)}
         onBlur={() => { setFocused(false); runner.current?.input({ kind: "key", key: "left", down: false }); runner.current?.input({ kind: "key", key: "right", down: false }); runner.current?.input({ kind: "key", key: "up", down: false }); runner.current?.input({ kind: "key", key: "down", down: false }); runner.current?.input({ kind: "key", key: "space", down: false }); }}
         onKeyDown={(e) => {
@@ -127,6 +131,8 @@ export default function LabStage({ lang, code, runSignal, instanceKey, best, onM
         <span className={`hidden sm:inline text-[11px] font-bold ${focused ? "text-emerald-300" : "text-amber-300"}`}>{focused ? "✓ Game has the keyboard" : "👆 Click the game to use your keyboard"}</span>
         <button onClick={() => void box.current?.requestFullscreen?.()} className="px-2.5 py-1 rounded-lg font-bold bg-white/10 text-gray-200 hover:bg-white/20" aria-label="Fullscreen">⛶ Full screen</button>
       </div>
+    </div>
+    <LabTouchPad onInput={(ev) => runner.current?.input(ev)} />
     </div>
   );
 }
