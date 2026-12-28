@@ -213,6 +213,26 @@ export const gitSheet: CheatSheet = {
               "code": "git mv old-name.txt new-name.txt",
               "desc": "Rename or move a file and stage it",
               "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git add -u",
+              "desc": "Stage changes to files Git already tracks",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git add -A",
+              "desc": "Stage everything: new, changed and deleted files",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git commit -v",
+              "desc": "Commit while reading the diff in your editor",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git diff --stat",
+              "desc": "A one-line-per-file summary of what changed",
+              "noRun": "a terminal command: run it inside a Git project"
             }
           ]
         }
@@ -365,6 +385,21 @@ export const gitSheet: CheatSheet = {
               "code": "git fetch --prune",
               "desc": "Forget remote branches that were deleted",
               "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global pull.rebase true",
+              "desc": "Make every git pull rebase by default",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global push.autoSetupRemote true",
+              "desc": "Let the first git push set the upstream for you",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git pull --ff-only",
+              "desc": "Pull, but refuse if it would need a merge",
+              "noRun": "a terminal command: run it inside a Git project"
             }
           ]
         }
@@ -440,6 +475,21 @@ export const gitSheet: CheatSheet = {
             {
               "code": "git merge-base main feature-login",
               "desc": "Find the commit where two branches split",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git merge --ff-only origin/main",
+              "desc": "Merge only if it needs no merge commit",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git merge -X theirs feature-login",
+              "desc": "On conflicts, prefer the other branch's lines",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git merge --no-commit --no-ff feature-login",
+              "desc": "Merge but stop so you can look first",
               "noRun": "a terminal command: run it inside a Git project"
             }
           ]
@@ -604,6 +654,167 @@ export const gitSheet: CheatSheet = {
       ]
     },
     {
+      "id": "finding",
+      "title": "Finding things in history",
+      "level": "medium",
+      "blurb": "Search commits, lines and files to answer 'who changed this, and when?'",
+      "tutor": [
+        "Git remembers every change, which makes it a great detective tool. Which commit added this line? When was that file deleted? Who touched the login code last month? The commands here answer those questions.",
+        "git log can filter by message (--grep), by author, by date, by file, and even by what the change contained (-S and -G). git blame shows who last changed each line, and git grep searches the code in any version.",
+        "Common mistake: scrolling through git log by hand. Narrow it first: add a path (git log -- src/login.js), a word (--grep), or a count (-5). Try git log --oneline --graph --all --decorate to see the whole branch map."
+      ],
+      "tryIt": {
+        "code": "git log --oneline --graph --all --decorate\ngit log --grep=\"fix\" --oneline\ngit blame README.md",
+        "task": "Find the commit that last changed one line of your README with git blame."
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "git log --oneline --graph --all --decorate",
+              "desc": "A map of every branch and tag",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log --oneline -5",
+              "desc": "Just the last five commits",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log --grep=\"login\" --oneline",
+              "desc": "Commits whose message mentions a word",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log -G\"password\" --oneline",
+              "desc": "Commits whose changed lines match a pattern",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log -- src/login.js",
+              "desc": "History of one file or folder",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log --diff-filter=D --name-only --oneline",
+              "desc": "Commits that deleted files, and which files",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log --pretty=format:\"%h %an %ar %s\" -3",
+              "desc": "Choose exactly what each log line shows",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log --merges --oneline",
+              "desc": "Only the merge commits",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log --no-merges --oneline",
+              "desc": "Everything except merge commits",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log main..feature-login --oneline",
+              "desc": "Commits on feature-login that main lacks",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log -1 --format=%H",
+              "desc": "The full hash of the latest commit",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git blame -L 10,20 app.js",
+              "desc": "Who changed lines 10 to 20",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git blame -w -C app.js",
+              "desc": "Blame, ignoring spaces and moved code",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git grep -n \"TODO\"",
+              "desc": "Search tracked files and show line numbers",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git grep -c \"TODO\"",
+              "desc": "Count matches per file",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git grep \"login\" v1.0.0",
+              "desc": "Search the code as it was at a tag",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git diff --name-status main",
+              "desc": "Which files differ, and added/modified/deleted",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git diff --word-diff",
+              "desc": "Show changes word by word instead of line by line",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git diff HEAD~3 HEAD -- src/",
+              "desc": "Compare a folder across three commits",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git show --stat abc1234",
+              "desc": "A commit's message plus the files it touched",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git show abc1234:src/app.js",
+              "desc": "A file exactly as it was in that commit",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git ls-files \"*.js\"",
+              "desc": "List tracked files matching a pattern",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git rev-parse --short HEAD",
+              "desc": "The short hash of where you are",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git rev-parse --abbrev-ref HEAD",
+              "desc": "The name of the current branch",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git branch --merged main",
+              "desc": "Branches already merged into main (safe to delete)",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git branch --no-merged main",
+              "desc": "Branches with work main does not have",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git for-each-ref --sort=-committerdate refs/heads --count=5",
+              "desc": "Your five most recently used branches",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git cat-file -p HEAD",
+              "desc": "Peek inside the latest commit object",
+              "noRun": "a terminal command: run it inside a Git project"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "stash",
       "title": "Stashing",
       "blurb": "Shelve unfinished work for a moment.",
@@ -668,6 +879,26 @@ export const gitSheet: CheatSheet = {
             {
               "code": "git stash clear",
               "desc": "Delete every stash",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git stash push -p",
+              "desc": "Choose which pieces of a file to stash",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git stash push --include-untracked -m \"wip\"",
+              "desc": "Stash new, untracked files too",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git stash push -- src/app.js",
+              "desc": "Stash just one file",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git stash show --stat",
+              "desc": "See which files the newest stash touches",
               "noRun": "a terminal command: run it inside a Git project"
             }
           ]
@@ -980,6 +1211,386 @@ export const gitSheet: CheatSheet = {
       ]
     },
     {
+      "id": "history-tools",
+      "title": "Advanced history tools",
+      "level": "hard",
+      "blurb": "Move commits around, hunt bugs automatically, and keep a big repo healthy.",
+      "tutor": [
+        "These are power tools for when history gets complicated. cherry-pick copies one commit, bisect finds a bug by binary search, and rebase --exec runs your tests on every commit as it replays.",
+        "git bisect run is the star: give it a command that exits 0 for good and non-zero for bad, and Git finds the guilty commit for you without any clicking. It is a bit like magic the first time.",
+        "Be careful with anything that rewrites history on commits others already have. Practise on a throwaway branch first, and remember git reflog can rescue you from most mistakes."
+      ],
+      "tryIt": {
+        "code": "git bisect start\ngit bisect bad\ngit bisect good v1.0.0\ngit bisect run npm test\ngit bisect reset",
+        "task": "Imagine a bug appeared sometime after v1.0.0. Read each line and say what Git does."
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "git cherry-pick -x abc1234",
+              "desc": "Copy a commit and note where it came from",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git cherry-pick --no-commit abc1234",
+              "desc": "Apply a commit's changes without committing yet",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git cherry-pick abc1234^..def5678",
+              "desc": "Copy a whole range of commits",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git cherry-pick -m 1 abc1234",
+              "desc": "Copy a merge commit, following parent 1",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git rebase --exec \"npm test\" main",
+              "desc": "Run your tests on every commit as it is replayed",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git rebase --root -i",
+              "desc": "Edit even the very first commit",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git rebase -i --rebase-merges main",
+              "desc": "Rebase and keep the merge structure",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git bisect run npm test",
+              "desc": "Let Git find the bad commit by running a command",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git bisect skip",
+              "desc": "Skip a commit you cannot test",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git bisect log",
+              "desc": "Show what you told bisect so far",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git notes add -m \"reviewed by Sam\" abc1234",
+              "desc": "Attach a note to a commit without changing it",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git range-diff main old-feature new-feature",
+              "desc": "Compare two versions of a rebased branch",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global rerere.enabled true",
+              "desc": "Remember conflict fixes and reuse them",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git rev-list --count HEAD",
+              "desc": "How many commits are in this history",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git merge-base --is-ancestor abc1234 main",
+              "desc": "Is this commit already part of main",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git commit --amend --author=\"Ada <ada@example.com>\" --no-edit",
+              "desc": "Change who is credited on the last commit",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git archive --format=zip -o release.zip HEAD",
+              "desc": "Export a clean zip of the code, no .git folder",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git bundle create repo.bundle --all",
+              "desc": "Pack a whole repo into one file you can email",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git count-objects -vH",
+              "desc": "How much space the repo uses",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git gc",
+              "desc": "Clean up and compress the repository",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git reflog expire --expire=30.days --all",
+              "desc": "Forget reflog entries older than 30 days",
+              "noRun": "a terminal command: run it inside a Git project"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forks-big-repos",
+      "title": "Forks, submodules and big repos",
+      "level": "hard",
+      "blurb": "Work on projects you do not own, include other repos, and handle very large ones.",
+      "tutor": [
+        "On open source you usually fork a repo (your own copy on GitHub), clone your fork, and add the original as a second remote named upstream. You pull updates from upstream and push your work to origin, then open a pull request.",
+        "A submodule pins another repository at an exact commit inside yours. A worktree gives you a second folder for another branch without a second clone. Sparse checkout and partial clone let you work with a huge repo without downloading all of it.",
+        "Common mistake: cloning a repo that has submodules and getting empty folders. Add --recurse-submodules, or run git submodule update --init --recursive afterwards."
+      ],
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "git remote rename origin upstream",
+              "desc": "Give a remote a new name",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git remote show origin",
+              "desc": "Details about a remote and how branches track it",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git remote prune origin",
+              "desc": "Forget remote branches that were deleted",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git fetch upstream && git merge upstream/main",
+              "desc": "Bring the original project's changes into yours",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git pull upstream main --rebase",
+              "desc": "Update your branch from the original, replaying your work",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git push origin HEAD",
+              "desc": "Push the current branch under the same name",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git push origin main:release",
+              "desc": "Push local main to a differently named remote branch",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git push --force-with-lease origin feature-login",
+              "desc": "Force-push only if nobody else pushed meanwhile",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git remote set-head origin -a",
+              "desc": "Refresh which branch the remote calls its default",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git clone --recurse-submodules https://github.com/user/repo.git",
+              "desc": "Clone a repo and its submodules together",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git submodule add https://github.com/user/lib.git libs/lib",
+              "desc": "Include another repo inside yours",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git submodule update --init --recursive",
+              "desc": "Download the submodules after a plain clone",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git submodule status",
+              "desc": "Which commit each submodule is pinned to",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git submodule foreach git pull origin main",
+              "desc": "Run a command inside every submodule",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git submodule deinit -f libs/lib",
+              "desc": "Stop using a submodule",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git worktree list",
+              "desc": "Show every folder checked out from this repo",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git worktree remove ../hotfix",
+              "desc": "Delete an extra working folder",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git worktree prune",
+              "desc": "Clean up records of deleted worktrees",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git sparse-checkout init --cone",
+              "desc": "Start checking out only some folders",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git sparse-checkout set src docs",
+              "desc": "Choose which folders appear on disk",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git sparse-checkout disable",
+              "desc": "Go back to checking out everything",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git clone --filter=blob:none https://github.com/user/repo.git",
+              "desc": "Partial clone: download file contents only when needed",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git fetch --unshallow",
+              "desc": "Turn a shallow clone into a full one",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git maintenance start",
+              "desc": "Keep a big repo fast with background upkeep",
+              "noRun": "a terminal command: run it inside a Git project"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-signing",
+      "title": "Config, hooks and signing",
+      "level": "hard",
+      "blurb": "Tune Git to your habits, run checks before commits, and prove who wrote a commit.",
+      "tutor": [
+        "git config changes how Git behaves: your name, your editor, aliases (shortcuts), and defaults like always rebasing on pull. --global applies to every project on your computer, no flag means just this repo, and --system is for everyone on the machine.",
+        "Hooks are small scripts Git runs for you, for example before every commit to run a linter or tests. Put them in a folder in your repo (like .githooks) and point core.hooksPath at it so the whole team shares them.",
+        "Signing commits adds a badge on GitHub that proves the commit really came from you. Set user.signingkey, turn on commit.gpgsign, and Git signs automatically. Line endings are the other classic trouble: core.autocrlf settles Windows versus Mac arguments."
+      ],
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "git config core.hooksPath .githooks",
+              "desc": "Use shared hook scripts kept in your repo",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global alias.lg \"log --graph --oneline --decorate --all\"",
+              "desc": "Make git lg a shortcut for a long command",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --get-regexp alias",
+              "desc": "List every alias you have set",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global --unset alias.st",
+              "desc": "Remove a setting",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global --edit",
+              "desc": "Open your global config file in an editor",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global core.autocrlf input",
+              "desc": "Normalise line endings on Mac and Linux",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config core.fileMode false",
+              "desc": "Ignore executable-bit changes",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global merge.conflictstyle zdiff3",
+              "desc": "Show the original text in conflict markers",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global fetch.prune true",
+              "desc": "Prune deleted remote branches on every fetch",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global pull.ff only",
+              "desc": "Refuse pulls that would create a merge commit",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global core.pager \"less -FRX\"",
+              "desc": "Choose how long output is paged",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global credential.helper osxkeychain",
+              "desc": "Remember your login in the macOS keychain",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global user.signingkey ABCD1234EF567890",
+              "desc": "Tell Git which key signs your commits",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global commit.gpgsign true",
+              "desc": "Sign every commit automatically",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git config --global gpg.format ssh",
+              "desc": "Sign with an SSH key instead of GPG",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git commit -S -m \"Signed commit\"",
+              "desc": "Sign just this one commit",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git log --show-signature -1",
+              "desc": "Check whether the last commit is signed",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git check-attr -a README.md",
+              "desc": "Show which .gitattributes rules apply to a file",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git add --renormalize .",
+              "desc": "Re-apply line-ending rules to every file",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git ls-files --eol",
+              "desc": "See each file's line-ending style",
+              "noRun": "a terminal command: run it inside a Git project"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "rescue",
       "title": "When something goes wrong",
       "blurb": "Calm steps for the most common emergencies.",
@@ -1040,6 +1651,26 @@ export const gitSheet: CheatSheet = {
             {
               "code": "git fsck --lost-found",
               "desc": "Search for dangling commits and files",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git switch --detach v1.0.0",
+              "desc": "Look at an old version without a branch (detached HEAD)",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git branch --contains abc1234",
+              "desc": "Which branches include this commit",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git branch -f feature abc1234",
+              "desc": "Move a branch label to a different commit",
+              "noRun": "a terminal command: run it inside a Git project"
+            },
+            {
+              "code": "git reset --keep HEAD~1",
+              "desc": "Undo a commit but keep local edits safe",
               "noRun": "a terminal command: run it inside a Git project"
             }
           ]

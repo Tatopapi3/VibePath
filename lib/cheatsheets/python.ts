@@ -563,6 +563,132 @@ export const pythonSheet: CheatSheet = {
               "run": {
                 "out": "She said \"hi\""
               }
+            },
+            {
+              "code": "price = 1234567.891\nprint(f\"{price:,.2f}\")",
+              "desc": "Thousands separators and 2 decimals",
+              "run": {
+                "out": "1,234,567.89"
+              }
+            },
+            {
+              "code": "print(f\"{0.256:.1%}\")",
+              "desc": "Show a fraction as a percentage",
+              "run": {
+                "out": "25.6%"
+              }
+            },
+            {
+              "code": "print(f\"[{'hi':>6}] [{'hi':<6}] [{'hi':^6}]\")",
+              "desc": "Right, left and centre inside a width",
+              "run": {
+                "out": "[    hi] [hi    ] [  hi  ]"
+              }
+            },
+            {
+              "code": "print(f\"{42:05d} {255:x} {5:b}\")",
+              "desc": "Zero-pad, hex and binary",
+              "run": {
+                "out": "00042 ff 101"
+              }
+            },
+            {
+              "code": "name = \"Ann\"\nprint(f\"{name!r}\")",
+              "desc": "!r shows the value with quotes, as code would",
+              "run": {
+                "out": "'Ann'"
+              }
+            },
+            {
+              "code": "x = 7\nprint(f\"{x=}\")",
+              "desc": "f\"{x=}\" prints the name and the value (great for debugging)",
+              "run": {
+                "out": "x=7"
+              }
+            },
+            {
+              "code": "print(\"{} is {} years old\".format(\"Ann\", 30))",
+              "desc": "The older .format() style",
+              "run": {
+                "out": "Ann is 30 years old"
+              }
+            },
+            {
+              "code": "print(\"%s has %d items\" % (\"Cart\", 3))",
+              "desc": "The oldest style, still common in old code",
+              "run": {
+                "out": "Cart has 3 items"
+              }
+            },
+            {
+              "code": "text = \"\"\"one\ntwo\"\"\"\nprint(text.splitlines())",
+              "desc": "Triple quotes make multi-line text",
+              "run": {
+                "out": "['one', 'two']"
+              }
+            },
+            {
+              "code": "print(r\"C:\\new\\table\")",
+              "desc": "A raw string keeps backslashes as they are",
+              "run": {
+                "out": "C:\\new\\table"
+              }
+            },
+            {
+              "code": "print(\"center\".center(12, \"*\"), \"42\".zfill(5))",
+              "desc": "Centre with a fill character; pad with zeros",
+              "run": {
+                "out": "***center*** 00042"
+              }
+            },
+            {
+              "code": "print(\"x\".ljust(3, \".\") + \"|\", \"x\".rjust(3, \".\") + \"|\")",
+              "desc": "Pad to a width on either side",
+              "run": {
+                "out": "x..| ..x|"
+              }
+            },
+            {
+              "code": "print(\"one two\".partition(\" \"))",
+              "desc": "Split into before, separator, after",
+              "run": {
+                "out": "('one', ' ', 'two')"
+              }
+            },
+            {
+              "code": "print(\"Hello World\".swapcase())",
+              "desc": "Flip upper and lower case",
+              "run": {
+                "out": "hELLO wORLD"
+              }
+            },
+            {
+              "code": "print(\" \".join(w.capitalize() for w in \"make me a title\".split()))",
+              "desc": "Capitalise every word",
+              "run": {
+                "out": "Make Me A Title"
+              }
+            },
+            {
+              "code": "print(\"level\" == \"level\"[::-1])",
+              "desc": "Palindrome test with a reversed slice",
+              "run": {
+                "out": "True"
+              }
+            },
+            {
+              "code": "print(len(\"é\"), len(\"é\".encode(\"utf-8\")))",
+              "desc": "Characters are not bytes: 1 character, 2 bytes",
+              "run": {
+                "out": "1 2"
+              }
+            },
+            {
+              "code": "print(\"abc\" < \"abd\", \"Z\" < \"a\")",
+              "desc": "Text compares by character code, capitals first",
+              "run": {
+                "out": "True True"
+              }
             }
           ]
         }
@@ -690,6 +816,125 @@ export const pythonSheet: CheatSheet = {
               "desc": "How many items?",
               "run": {
                 "out": "3"
+              }
+            },
+            {
+              "code": "first, *rest = [1, 2, 3, 4]\nprint(first, rest)",
+              "desc": "Unpack the first item and collect the rest",
+              "run": {
+                "out": "1 [2, 3, 4]"
+              }
+            },
+            {
+              "code": "a = {\"x\": 1}\nb = {\"y\": 2}\nprint({**a, **b})",
+              "desc": "Merge two dictionaries",
+              "run": {
+                "out": "{'x': 1, 'y': 2}"
+              }
+            },
+            {
+              "code": "print(dict(zip([\"a\", \"b\"], [1, 2])))",
+              "desc": "Build a dictionary from two lists",
+              "run": {
+                "out": "{'a': 1, 'b': 2}"
+              }
+            },
+            {
+              "code": "d = {\"b\": 2, \"a\": 1}\nprint(sorted(d.items()))",
+              "desc": "Sort a dictionary by its keys",
+              "run": {
+                "out": "[('a', 1), ('b', 2)]"
+              }
+            },
+            {
+              "code": "d = {\"a\": 1}\nd.setdefault(\"b\", 5)\nprint(d)",
+              "desc": "Add a key only if it is missing",
+              "run": {
+                "out": "{'a': 1, 'b': 5}"
+              }
+            },
+            {
+              "code": "d = {\"a\": 1}\nd.update({\"a\": 2, \"c\": 3})\nprint(d)",
+              "desc": "Merge another dictionary into this one",
+              "run": {
+                "out": "{'a': 2, 'c': 3}"
+              }
+            },
+            {
+              "code": "d = {\"a\": 1, \"b\": 2}\nprint(d.pop(\"a\"), d)",
+              "desc": "Remove a key and get its value",
+              "run": {
+                "out": "1 {'b': 2}"
+              }
+            },
+            {
+              "code": "nums = [1, 2, 3, 4, 5, 6]\nprint(nums[::2], nums[::-1])",
+              "desc": "Slice with a step; step -1 reverses",
+              "run": {
+                "out": "[1, 3, 5] [6, 5, 4, 3, 2, 1]"
+              }
+            },
+            {
+              "code": "matrix = [[1, 2], [3, 4]]\nprint(list(zip(*matrix)))",
+              "desc": "Flip rows and columns (transpose)",
+              "run": {
+                "out": "[(1, 3), (2, 4)]"
+              }
+            },
+            {
+              "code": "print(max([\"aa\", \"b\", \"cccc\"], key=len))",
+              "desc": "max() with a key: the longest word",
+              "run": {
+                "out": "cccc"
+              }
+            },
+            {
+              "code": "print(sorted([3, 1, 2], reverse=True))",
+              "desc": "Sort biggest first",
+              "run": {
+                "out": "[3, 2, 1]"
+              }
+            },
+            {
+              "code": "print(list(reversed([1, 2, 3])))",
+              "desc": "Walk a list backwards",
+              "run": {
+                "out": "[3, 2, 1]"
+              }
+            },
+            {
+              "code": "words = [\"b\", \"a\"]\nprint(words.sort() is None)",
+              "desc": "sort() changes the list and returns None",
+              "run": {
+                "out": "True"
+              }
+            },
+            {
+              "code": "print([0] * 3, [[0] * 2 for _ in range(2)])",
+              "desc": "Make a list of zeros, or a grid of them",
+              "run": {
+                "out": "[0, 0, 0] [[0, 0], [0, 0]]"
+              }
+            },
+            {
+              "code": "print(len(set(\"hello\")))",
+              "desc": "How many different letters",
+              "run": {
+                "out": "4"
+              }
+            },
+            {
+              "code": "print(sorted({1, 2, 3} - {2}), sorted({1, 2} ^ {2, 3}))",
+              "desc": "Set difference and symmetric difference",
+              "run": {
+                "out": "[1, 3] [1, 3]"
+              }
+            },
+            {
+              "code": "print(list(enumerate(['a', 'b'], start=1)))",
+              "desc": "Number items starting from 1",
+              "run": {
+                "out": "[(1, 'a'), (2, 'b')]"
               }
             }
           ]
@@ -961,6 +1206,34 @@ export const pythonSheet: CheatSheet = {
               "run": {
                 "out": "no evens"
               }
+            },
+            {
+              "code": "if (n := len(\"hello\")) > 3:\n    print(n)",
+              "desc": "Walrus := saves a value while testing it",
+              "run": {
+                "out": "5"
+              }
+            },
+            {
+              "code": "for i, x in enumerate(['a', 'b'], start=1):\n    print(i, x)",
+              "desc": "A counter that starts at 1",
+              "run": {
+                "out": "1 a\n2 b"
+              }
+            },
+            {
+              "code": "for x in reversed(range(3)):\n    print(x)",
+              "desc": "Count backwards",
+              "run": {
+                "out": "2\n1\n0"
+              }
+            },
+            {
+              "code": "n = 0\nwhile True:\n    n += 1\n    if n == 3:\n        break\nprint(n)",
+              "desc": "Loop forever until you break out",
+              "run": {
+                "out": "3"
+              }
             }
           ]
         }
@@ -1102,6 +1375,83 @@ export const pythonSheet: CheatSheet = {
               "desc": "any: at least one? all: every one?",
               "run": {
                 "out": "True False"
+              }
+            },
+            {
+              "code": "def add(a, b):\n    return a + b\n\nprint(add(*[2, 3]))",
+              "desc": "* spreads a list into arguments",
+              "run": {
+                "out": "5"
+              }
+            },
+            {
+              "code": "def add(a, b):\n    return a + b\n\nprint(add(**{\"a\": 1, \"b\": 2}))",
+              "desc": "** spreads a dictionary into keyword arguments",
+              "run": {
+                "out": "3"
+              }
+            },
+            {
+              "code": "def add_item(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add_item(1), add_item(2))",
+              "desc": "Trap: a default list is shared between calls",
+              "run": {
+                "out": "[1, 2] [1, 2]"
+              }
+            },
+            {
+              "code": "def add_item(x, items=None):\n    items = items if items is not None else []\n    items.append(x)\n    return items\n\nprint(add_item(1), add_item(2))",
+              "desc": "The safe pattern: default to None, make the list inside",
+              "run": {
+                "out": "[1] [2]"
+              }
+            },
+            {
+              "code": "count = 0\n\ndef bump():\n    global count\n    count += 1\n\nbump()\nprint(count)",
+              "desc": "global lets a function change an outer variable",
+              "run": {
+                "out": "1"
+              }
+            },
+            {
+              "code": "def outer():\n    n = 0\n    def inner():\n        nonlocal n\n        n += 1\n    inner(); inner()\n    return n\nprint(outer())",
+              "desc": "nonlocal: an inner function updates its parent's variable",
+              "run": {
+                "out": "2"
+              }
+            },
+            {
+              "code": "from functools import reduce\nprint(reduce(lambda a, b: a * b, [1, 2, 3, 4]))",
+              "desc": "Fold a list down to one value",
+              "run": {
+                "out": "24"
+              }
+            },
+            {
+              "code": "from functools import partial\nhex2 = partial(int, base=2)\nprint(hex2('101'))",
+              "desc": "Pre-fill an argument to make a new function",
+              "run": {
+                "out": "5"
+              }
+            },
+            {
+              "code": "print(sorted([\"b\", \"A\", \"c\"], key=str.lower))",
+              "desc": "Sort ignoring upper and lower case",
+              "run": {
+                "out": "['A', 'b', 'c']"
+              }
+            },
+            {
+              "code": "if __name__ == \"__main__\":\n    print(\"running directly\")",
+              "desc": "Run code only when the file is the program",
+              "run": {
+                "out": "running directly"
+              }
+            },
+            {
+              "code": "from typing import List, Optional\n\ndef first(xs: List[int]) -> Optional[int]:\n    return xs[0] if xs else None\n\nprint(first([]), first([7]))",
+              "desc": "Type hints: documentation that tools can check",
+              "run": {
+                "out": "None 7"
               }
             }
           ]
@@ -1561,6 +1911,286 @@ export const pythonSheet: CheatSheet = {
       ]
     },
     {
+      "id": "deeper",
+      "title": "Going deeper: generators, decorators and context managers",
+      "level": "medium",
+      "blurb": "The patterns that show up in real Python code once the basics click.",
+      "tutor": [
+        "These are the patterns you see in real Python projects. A generator produces values one at a time instead of building a whole list. A decorator wraps a function to add behaviour. A context manager (the with statement) sets something up and always cleans up afterwards.",
+        "You do not need these on day one, but you will meet them in other people's code, so it helps to know the shapes. Read each row, then change one thing and run it in the Try it box.",
+        "Common mistake: forgetting that a generator is used up after one pass. Loop over it twice and the second loop is empty. If you need the values again, make a list from it first."
+      ],
+      "tryIt": {
+        "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(countdown(3)))",
+        "task": "Change countdown so it yields n, then stops at 1 (try countdown(5) and predict the output)."
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(countdown(3)))",
+              "desc": "yield makes a generator: values on demand",
+              "run": {
+                "out": "[3, 2, 1]"
+              }
+            },
+            {
+              "code": "gen = (n * n for n in range(4))\nprint(next(gen), next(gen))",
+              "desc": "A generator expression, read one value at a time",
+              "run": {
+                "out": "0 1"
+              }
+            },
+            {
+              "code": "gen = (n for n in range(3))\nprint(list(gen), list(gen))",
+              "desc": "A generator is used up after one pass",
+              "run": {
+                "out": "[0, 1, 2] []"
+              }
+            },
+            {
+              "code": "def pairs():\n    yield 1\n    yield 2\n\nit = iter(pairs())\nprint(next(it), next(it))",
+              "desc": "iter() and next() step through any iterable",
+              "run": {
+                "out": "1 2"
+              }
+            },
+            {
+              "code": "def shout(fn):\n    def wrapper(name): return fn(name).upper()\n    return wrapper\n@shout\ndef hi(name): return 'hi ' + name\nprint(hi('ann'))",
+              "desc": "A decorator wraps a function to change it",
+              "run": {
+                "out": "HI ANN"
+              }
+            },
+            {
+              "code": "def log_calls(fn):\n    def wrapper(*a, **k):\n        print('calling', fn.__name__)\n        return fn(*a, **k)\n    return wrapper\n@log_calls\ndef add(a, b): return a + b\nprint(add(2, 3))",
+              "desc": "A decorator that passes any arguments through",
+              "run": {
+                "out": "calling add\n5"
+              }
+            },
+            {
+              "code": "class Tag:\n    def __enter__(self):\n        print('open')\n    def __exit__(self, *exc):\n        print('close')\nwith Tag():\n    print('inside')",
+              "desc": "A context manager runs setup and cleanup around a block",
+              "run": {
+                "out": "open\ninside\nclose"
+              }
+            },
+            {
+              "code": "from contextlib import contextmanager\n@contextmanager\ndef quiet():\n    print('start')\n    yield\n    print('end')\nwith quiet():\n    print('work')",
+              "desc": "Write a context manager as a generator",
+              "run": {
+                "out": "start\nwork\nend"
+              }
+            },
+            {
+              "code": "def make_adder(n):\n    return lambda x: x + n\n\nadd5 = make_adder(5)\nprint(add5(10))",
+              "desc": "A closure remembers the variable it was made with",
+              "run": {
+                "out": "15"
+              }
+            },
+            {
+              "code": "fns = [lambda x, i=i: x * i for i in range(3)]\nprint([f(10) for f in fns])",
+              "desc": "Trap: capture the loop variable with a default",
+              "run": {
+                "out": "[0, 10, 20]"
+              }
+            },
+            {
+              "code": "def f(*args, **kwargs):\n    return args, kwargs\n\nprint(f(1, 2, a=3))",
+              "desc": "*args and **kwargs collect whatever you pass",
+              "run": {
+                "out": "((1, 2), {'a': 3})"
+              }
+            },
+            {
+              "code": "def first_word(text):\n    return text.split()[0]\n\nprint(list(map(first_word, ['hi there', 'big world'])))",
+              "desc": "Hand your own function to map()",
+              "run": {
+                "out": "['hi', 'big']"
+              }
+            },
+            {
+              "code": "from dataclasses import dataclass, field\n@dataclass\nclass Cart:\n    items: list = field(default_factory=list)\nc = Cart()\nc.items.append('pen')\nprint(c)",
+              "desc": "dataclass with a safe list default",
+              "run": {
+                "out": "Cart(items=['pen'])"
+              }
+            },
+            {
+              "code": "class Temp:\n    def __init__(self, c): self.c = c\n    def __repr__(self): return f'Temp({self.c})'\n    def __eq__(self, o): return self.c == o.c\nprint(Temp(5), Temp(5) == Temp(5))",
+              "desc": "Special methods control printing and ==",
+              "run": {
+                "out": "Temp(5) True"
+              }
+            },
+            {
+              "code": "class Stack:\n    def __init__(self): self.items = [1, 2]\n    def __len__(self): return len(self.items)\n    def __iter__(self): return iter(self.items)\ns = Stack()\nprint(len(s), list(s))",
+              "desc": "__len__ and __iter__ make your class act like a list",
+              "run": {
+                "out": "2 [1, 2]"
+              }
+            },
+            {
+              "code": "try:\n    try:\n        int('x')\n    except ValueError as e:\n        raise RuntimeError('bad config') from e\nexcept RuntimeError as err:\n    print(err, '<-', type(err.__cause__).__name__)",
+              "desc": "raise ... from keeps the original cause",
+              "run": {
+                "out": "bad config <- ValueError"
+              }
+            },
+            {
+              "code": "import contextlib\nwith contextlib.suppress(KeyError):\n    {}['missing']\nprint('carried on')",
+              "desc": "suppress ignores one kind of error, on purpose",
+              "run": {
+                "out": "carried on"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "title": "Copies, identity and common traps",
+      "level": "medium",
+      "blurb": "The surprises that trip up almost everyone once, shown safely.",
+      "tutor": [
+        "Python variables are labels stuck on objects, not boxes holding copies. Write b = a for a list and both names point at the same list, so changing one changes the other. Most of the surprises on this page come from that one idea.",
+        "== asks 'do these have the same value?' while is asks 'are these the exact same object?'. Use == for values and is only for None. A shallow copy copies the outer list, a deep copy copies everything inside too.",
+        "Common mistake: modifying a list while looping over it, or using a mutable default argument. The rows show each trap and its fix. Try the Try it box and predict the output before you run it."
+      ],
+      "tryIt": {
+        "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)\nc = a.copy()\nc.append(4)\nprint(a, c)",
+        "task": "Predict both lines of output first, then run it. Why did the first change a?"
+      },
+      "tables": [
+        {
+          "rows": [
+            {
+              "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+              "desc": "b = a does not copy: both names share one list",
+              "run": {
+                "out": "[1, 2, 3]"
+              }
+            },
+            {
+              "code": "a = [1, 2]\nb = a.copy()\nb.append(3)\nprint(a, b)",
+              "desc": "copy() makes a separate list",
+              "run": {
+                "out": "[1, 2] [1, 2, 3]"
+              }
+            },
+            {
+              "code": "import copy\na = [[1], [2]]\nb = copy.copy(a)\nb[0].append(9)\nprint(a)",
+              "desc": "A shallow copy still shares the inner lists",
+              "run": {
+                "out": "[[1, 9], [2]]"
+              }
+            },
+            {
+              "code": "import copy\na = [[1], [2]]\nb = copy.deepcopy(a)\nb[0].append(9)\nprint(a)",
+              "desc": "A deep copy copies the inner lists too",
+              "run": {
+                "out": "[[1], [2]]"
+              }
+            },
+            {
+              "code": "a = [1]\nb = [1]\nprint(a == b, a is b)",
+              "desc": "== compares values, is compares identity",
+              "run": {
+                "out": "True False"
+              }
+            },
+            {
+              "code": "x = None\nprint(x is None, x == None)",
+              "desc": "Use is None, never == None, to test for None",
+              "run": {
+                "out": "True True"
+              }
+            },
+            {
+              "code": "nums = [1, 2, 3, 4]\nfor n in nums[:]:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)",
+              "desc": "Loop over a copy when you change the list",
+              "run": {
+                "out": "[1, 3]"
+              }
+            },
+            {
+              "code": "print(sorted(['b1', 'a2', 'a1'], key=lambda s: s[0]))",
+              "desc": "Sorting is stable: ties keep their original order",
+              "run": {
+                "out": "['a2', 'a1', 'b1']"
+              }
+            },
+            {
+              "code": "t = ([1], [2])\nt[0].append(9)\nprint(t)",
+              "desc": "A tuple is fixed, but a list inside it can change",
+              "run": {
+                "out": "([1, 9], [2])"
+              }
+            },
+            {
+              "code": "print(0.1 + 0.2, round(0.1 + 0.2, 2))",
+              "desc": "Decimals are approximate: round before comparing",
+              "run": {
+                "out": "0.30000000000000004 0.3"
+              }
+            },
+            {
+              "code": "print(int('7') + int('3'), '7' + '3')",
+              "desc": "Numbers add, text joins: convert first",
+              "run": {
+                "out": "10 73"
+              }
+            },
+            {
+              "code": "print(bool([]), bool([0]), bool(''), bool(' '))",
+              "desc": "Empty things are False; anything inside makes True",
+              "run": {
+                "out": "False True False True"
+              }
+            },
+            {
+              "code": "print(10 // 3, -10 // 3, 10 % 3, -10 % 3)",
+              "desc": "Floor division rounds down, even for negatives",
+              "run": {
+                "out": "3 -4 1 2"
+              }
+            },
+            {
+              "code": "print(round(2.5), round(3.5), round(-2.5))",
+              "desc": "round() goes to the nearest even number on .5",
+              "run": {
+                "out": "2 4 -2"
+              }
+            },
+            {
+              "code": "print(1_000_000 == 1000000, 0b101, 0o17, 0xff)",
+              "desc": "Underscores in numbers, and binary/octal/hex",
+              "run": {
+                "out": "True 5 15 255"
+              }
+            },
+            {
+              "code": "data = [3, 1, 2]\nprint(sorted(data), data)",
+              "desc": "sorted() returns a new list; the original stays",
+              "run": {
+                "out": "[1, 2, 3] [3, 1, 2]"
+              }
+            },
+            {
+              "code": "print('a' * 3 + 'b', [1] * 2 + [2], (1, 2) + (3,))",
+              "desc": "Operators work on text, lists and tuples too",
+              "run": {
+                "out": "aaab [1, 1, 2] (1, 2, 3)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "standard-library",
       "title": "The standard library you will meet",
       "blurb": "Tools that come with Python: math, dates, JSON, counting and more.",
@@ -1716,6 +2346,128 @@ export const pythonSheet: CheatSheet = {
               "code": "import sys\nargs = sys.argv",
               "desc": "Words typed after the program name",
               "noRun": "needs a command line"
+            },
+            {
+              "code": "from itertools import product\nprint(list(product('ab', [1, 2])))",
+              "desc": "Every pairing of two lists",
+              "run": {
+                "out": "[('a', 1), ('a', 2), ('b', 1), ('b', 2)]"
+              }
+            },
+            {
+              "code": "from itertools import permutations, combinations\nprint(len(list(permutations('abc'))), list(combinations('abc', 2)))",
+              "desc": "Orderings and choose-2 groups",
+              "run": {
+                "out": "6 [('a', 'b'), ('a', 'c'), ('b', 'c')]"
+              }
+            },
+            {
+              "code": "from itertools import groupby\nrows = ['apple', 'avocado', 'bean']\nprint([(k, list(g)) for k, g in groupby(rows, key=lambda w: w[0])])",
+              "desc": "Group neighbouring items by a key",
+              "run": {
+                "out": "[('a', ['apple', 'avocado']), ('b', ['bean'])]"
+              }
+            },
+            {
+              "code": "from itertools import islice, count\nprint(list(islice(count(10), 3)))",
+              "desc": "Take the first few items of an endless stream",
+              "run": {
+                "out": "[10, 11, 12]"
+              }
+            },
+            {
+              "code": "from itertools import accumulate\nprint(list(accumulate([1, 2, 3, 4])))",
+              "desc": "Running totals",
+              "run": {
+                "out": "[1, 3, 6, 10]"
+              }
+            },
+            {
+              "code": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(30))",
+              "desc": "Cache results so repeat calls are instant",
+              "run": {
+                "out": "832040"
+              }
+            },
+            {
+              "code": "from collections import namedtuple\nPoint = namedtuple('Point', 'x y')\np = Point(3, 4)\nprint(p.x, p.y)",
+              "desc": "A tuple whose fields have names",
+              "run": {
+                "out": "3 4"
+              }
+            },
+            {
+              "code": "from collections import Counter\nc = Counter('hello')\nc.update('lo')\nprint(c['l'])",
+              "desc": "Counter keeps counting when you update it",
+              "run": {
+                "out": "3"
+              }
+            },
+            {
+              "code": "import heapq\nheap = [5, 1, 3]\nheapq.heapify(heap)\nprint(heapq.heappop(heap))",
+              "desc": "Always pop the smallest item first",
+              "run": {
+                "out": "1"
+              }
+            },
+            {
+              "code": "from datetime import datetime\nd = datetime(2026, 1, 31, 14, 5)\nprint(d.strftime('%H:%M on %d %b %Y'))",
+              "desc": "Format a date and time",
+              "run": {
+                "out": "14:05 on 31 Jan 2026"
+              }
+            },
+            {
+              "code": "from datetime import datetime\nd = datetime.strptime('2026-03-01', '%Y-%m-%d')\nprint(d.weekday())",
+              "desc": "Read text into a date (0 = Monday)",
+              "run": {
+                "out": "6"
+              }
+            },
+            {
+              "code": "from datetime import date\nprint(date.fromisoformat('2026-03-01') > date(2026, 2, 1))",
+              "desc": "Dates compare like numbers",
+              "run": {
+                "out": "True"
+              }
+            },
+            {
+              "code": "import json\nprint(json.dumps({'b': 2, 'a': [1, 2]}, indent=2, sort_keys=True))",
+              "desc": "Pretty-print JSON with sorted keys",
+              "run": {
+                "out": "{\n  \"a\": [\n    1,\n    2\n  ],\n  \"b\": 2\n}"
+              }
+            },
+            {
+              "code": "import json\ndata = {'name': 'Ann', 'tags': ['x', 'y']}\nprint(json.loads(json.dumps(data)) == data)",
+              "desc": "A JSON round trip gives back the same data",
+              "run": {
+                "out": "True"
+              }
+            },
+            {
+              "code": "import enum\nclass Color(enum.Enum):\n    RED = 1\n    BLUE = 2\nprint(Color.RED.name, Color(2).name)",
+              "desc": "Enum: a fixed set of named values",
+              "run": {
+                "out": "RED BLUE"
+              }
+            },
+            {
+              "code": "import string\nprint(string.ascii_lowercase[:5], string.digits)",
+              "desc": "Handy ready-made character sets",
+              "run": {
+                "out": "abcde 0123456789"
+              }
+            },
+            {
+              "code": "import os\nvalue = os.environ.get('HOME')",
+              "desc": "Read an environment variable (None if missing)",
+              "noRun": "depends on your computer"
+            },
+            {
+              "code": "import sys\nprint(sys.argv[1:])",
+              "desc": "Command-line arguments passed to your script",
+              "noRun": "needs arguments from a terminal"
             }
           ]
         }
