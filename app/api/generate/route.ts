@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { SYSTEM_PROMPT } from "@/lib/prompts";
 import { TRUNCATION_MARKER } from "@/lib/truncationMarker";
 import { MAX_PROMPT_CHARS, clientIp, rateLimit, readJsonObject, tooManyRequests } from "@/lib/apiGuard";
+import { buildEditPrompt, validateGenerateRequest } from "@/lib/builder/request";
 
 // Vercel's Node runtime allows up to 300s on every plan (Hobby included);
 // Pro/Enterprise can go higher with per-function config. 300 gives a big
@@ -18,14 +19,10 @@ export async function POST(req: Request) {
   if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
   const body = await readJsonObject(req);
-  const prompt = body?.prompt;
-
-  if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
-    return Response.json({ error: "Missing prompt" }, { status: 400 });
-  }
-  if (prompt.length > MAX_PROMPT_CHARS) {
-    return Response.json({ error: `Prompt is too long (max ${MAX_PROMPT_CHARS} characters)` }, { status: 413 });
-  }
+  // `previousCode` (optional) means "change this app" instead of "build a new one".
+  const parsed = validateGenerateRequest(body, MAX_PROMPT_CHARS);
+  if (!parsed.ok) return Response.json({ error: parsed.error }, { status: parsed.status });
+  const userMessage = parsed.previousCode ? buildEditPrompt(parsed.previousCode, parsed.prompt) : parsed.prompt;
 
   let stream;
   try {
@@ -37,7 +34,7 @@ export async function POST(req: Request) {
       // is a runaway-response backstop, not the thing bounding app size.
       max_tokens: 24000,
       system: SYSTEM_PROMPT,
-      messages: [{ role: "user", content: prompt }],
+      messages: [{ role: "user", content: userMessage }],
     });
   } catch (err) {
     console.error("Failed to start generation stream:", err);

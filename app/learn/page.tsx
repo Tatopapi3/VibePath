@@ -170,6 +170,7 @@ export default function LearnPage() {
           <span className="text-gray-500 dark:text-gray-400 text-sm">Learn</span>
         </div>
         <div className="flex items-center gap-3">
+          <Link href="/learn/my-app" className="text-xs font-bold text-fuchsia-600 dark:text-fuchsia-300 hover:text-fuchsia-500 transition-colors">My apps</Link>
           <Link href="/journey" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Journey</Link>
           <Link href="/roadmap" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Roadmap</Link>
           <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>

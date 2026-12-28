@@ -119,12 +119,27 @@ export const PREVIEW_STORAGE_SHIM = `<script>
     el.textContent = 'This app hit an error while starting up:\\n\\n' + message;
     document.documentElement.appendChild(el);
   }
+  // Tell the page around the preview (the builder) about runtime errors, so it can offer "Try to fix it".
+  // Capped and de-duplicated: an error inside a render loop must not flood the parent.
+  var __vpSeen = {}, __vpSent = 0;
+  function reportError(message) {
+    try {
+      var text = String(message).slice(0, 700);
+      if (__vpSeen[text] || __vpSent >= 5) return;
+      __vpSeen[text] = true; __vpSent++;
+      window.parent.postMessage({ __vp: 'preview-error', message: text }, '*');
+    } catch (err) {}
+  }
   window.addEventListener('error', function(e) {
-    showFatalError((e.error && (e.error.stack || e.error.message)) || e.message || String(e));
+    var message = (e.error && (e.error.stack || e.error.message)) || e.message || String(e);
+    reportError((e.error && e.error.message) || e.message || message);
+    showFatalError(message);
   });
   window.addEventListener('unhandledrejection', function(e) {
     var reason = e.reason;
-    showFatalError('Unhandled promise rejection: ' + (reason && reason.message ? reason.message : String(reason)));
+    var message = 'Unhandled promise rejection: ' + (reason && reason.message ? reason.message : String(reason));
+    reportError(message);
+    showFatalError(message);
   });
 })();
 </script>`;
