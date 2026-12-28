@@ -81,7 +81,7 @@ describe("full-mode accounts migration", () => {
     await db.exec(UP);
   });
 
-  it.each(["m2_projects", "m3_leagues", "m4_classrooms", "m5_billing"])("planned draft %s is valid SQL on top of the migration", async (f) => {
+  it.each(["m3_leagues", "m4_classrooms", "m5_billing"])("planned draft %s is valid SQL on top of the migration", async (f) => {
     const d = await fresh(); await d.exec(UP);
     await d.exec(read(`planned/${f}.sql`));
   }, 60000);

@@ -113,9 +113,10 @@ export default function ProjectsView({ repo, userId }: { repo: ProjectRepo; user
         )}
         {shown && shown.length > 0 && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {shown.map((p, i) => (
-              <ProjectCard key={p.id} p={p} repo={repo} first={i === 0} onRename={(t) => rename(p, t)} onDuplicate={() => void duplicate(p)} onDelete={() => void remove(p)} onShare={() => setSharing(p.id)} />
-            ))}
+            {shown.map((p, i) => {
+              const card = <ProjectCard p={p} repo={repo} onRename={(t) => rename(p, t)} onDuplicate={() => void duplicate(p)} onDelete={() => void remove(p)} onShare={() => setSharing(p.id)} />;
+              return i === 0 ? <div key={p.id} data-guide="projects-card">{card}</div> : <div key={p.id}>{card}</div>;
+            })}
           </div>
         )}
         {stale && <p className="mt-4 text-xs text-gray-500">This list may be out of date until you are back online.</p>}

@@ -7,8 +7,8 @@ import { relativeTime } from "@/lib/projects/logic";
 import type { ProjectRepo, ProjectSummary } from "@/lib/projects/types";
 
 /** One project in the library. The preview is the real app in a sealed iframe, loaded only while the card is on screen. */
-export default function ProjectCard({ p, repo, first, onRename, onDuplicate, onDelete, onShare }: {
-  p: ProjectSummary; repo: ProjectRepo; first: boolean;
+export default function ProjectCard({ p, repo, onRename, onDuplicate, onDelete, onShare }: {
+  p: ProjectSummary; repo: ProjectRepo;
   onRename: (title: string) => Promise<void>; onDuplicate: () => void; onDelete: () => void; onShare: () => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -56,7 +56,7 @@ export default function ProjectCard({ p, repo, first, onRename, onDuplicate, onD
 
   const item = "block w-full text-left px-3 py-2 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg";
   return (
-    <article data-guide={first ? "projects-card" : undefined} className="rounded-2xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] overflow-hidden flex flex-col">
+    <article className="h-full rounded-2xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] overflow-hidden flex flex-col">
       <div ref={box} className="relative h-40 bg-gray-100 dark:bg-gray-900 overflow-hidden" aria-hidden={!code}>
         {visible && code ? (
           <iframe title={`Preview of ${p.title}`} tabIndex={-1} sandbox="allow-scripts" srcDoc={PREVIEW_STORAGE_SHIM + addCrossOriginToExternalScripts(code)}

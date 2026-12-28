@@ -23,7 +23,16 @@ In the demo build every full-mode path is inert: no sign-in link, no cookies, no
 - Lesson completion also writes `lesson_progress` for signed-in learners (the demo's `user_progress` rows keep working and are copied over by the import step).
 - Migration `supabase/migrations/20261228000100_full_mode_accounts.sql` (+ rollback): `profiles` (auto-created at sign-up), `user_state`, `lesson_progress`, `xp_events`. RLS on every table; verified in `tests/migrations.test.ts` against an in-process Postgres.
 
-**2. My Projects library** (`supabase/planned/m2_projects.sql`): every app a learner builds saved to their account with full version history (today's Undo/Improve-it history, persisted), rename/delete, shareable read-only link, "continue where I left off" from any device. Game Lab code (`vp-lab-v2:*`) joins sync here because it needs per-item timestamps rather than a blind merge. Free plan limit (5 projects) enforced once billing exists.
+**2. My Projects library (built, on `feat/full-my-projects`)**
+- Migration `supabase/migrations/20261228000200_full_mode_projects.sql` (+ rollback): `projects` (current code, optional personal curriculum and lesson progress, soft delete, share slug), `project_versions` (immutable history, newest 50 kept), RLS owner-only on both. Functions: `vp_create_project` (atomic project + v1, idempotent by content hash), `vp_save_version` (optimistic: a save based on a stale version fails with `version_conflict` instead of overwriting), `vp_get_shared_project` (the only way anonymous visitors read anything). 100-project sanity cap (`vp_project_limit`; the free-plan limit replaces its body in milestone 5).
+- **Sharing has no anonymous table access.** `/p/<32-char slug>` calls `vp_get_shared_project`; nobody can list public projects. Turning sharing off (or deleting) makes the link 404 immediately (the page is never cached or indexed), and the app renders in a sandboxed iframe without same-origin access.
+- `lib/projects/`: one `ProjectRepo` interface with a browser implementation (guests in the full build; the demo never touches it) and an account implementation. Pure logic (titles, search, sort, import planning) is unit tested; the SQL, RLS, conflicts, pruning and rollback are tested on the in-process Postgres (`tests/projects_migration.test.ts`).
+- Builder: every new version autosaves on top of the project's history (toggle in the toolbar); failures never block the builder (the app stays on screen, retried when back online or on the next change); a conflict with another device keeps their version and puts yours on top. `/build?project=<id>` reopens a project with its history. Guests save to this browser, with a prompt to sign in.
+- `/projects`: search, sort, live previews (loaded only while visible), rename, copy, delete with undo (purged for good after an hour), share dialog, empty/loading/error states, last list shown offline. Linked from the builder, home and Learn navs and from `/account`, in full mode only. Tutor walkthrough `PROJECTS_GUIDE`.
+- Sign-in import now also offers "projects saved on this device" and moves them (with history) to the account after consent; learners who accepted the milestone-1 import get their built apps moved into My Projects once, silently, because they already agreed to upload those apps. Nothing is ever deleted from the device and the content hash makes re-imports a no-op.
+- `/learn/my-app` resolves from the account copy when signed in (the curriculum and lesson progress live on the project row); guests and the demo are unchanged.
+- Browser test with a fake Supabase: `scripts/e2e/` (31 checks full mode, 10 demo regression).
+- Still open for this milestone: Game Lab code (`vp-lab-v2:*`) is not synced yet (needs per-item timestamps), and the free-plan project limit waits for billing.
 
 **3. Streaks, leagues, leaderboards** (`m3_leagues.sql`): weekly Monday-to-Sunday (UTC) leagues of about 30 learners ranked by XP from `xp_events`; top ranks promote, bottom ranks demote, 10 tiers; streak freezes. XP that counts for a leaderboard is written by a server function that validates it (client-written XP in milestone 1 is for display only). A weekly close job (Vercel Cron or `pg_cron`) fills `league_members.result` and builds next week's cohorts. Leaderboards show display name and weekly XP only, never email, and only for learners who opted in.
 
@@ -60,10 +69,15 @@ All rows are readable and writable only by their owner (`user_id = (select auth.
 The existing demo project keeps no `NEXT_PUBLIC_VP_MODE` and needs no new variables.
 6. Later milestones add: a Stripe account, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, price ids (milestone 5), and a cron secret (milestone 3).
 
+## Owner checklist additions for milestone 2
+
+7. **Review and apply** `supabase/migrations/20261228000200_full_mode_projects.sql` after the milestone-1 migration (same place, same way). Rollback: `supabase/rollback/20261228000200_full_mode_projects.down.sql` (this deletes every saved project).
+8. Nothing else to configure: sharing uses the anonymous key through a function, so no new env vars. Public share links use the full build's own domain (`/p/<slug>`).
+
 ## Known limits in milestone 1
 
 - Un-ticking a roadmap step on one device doesn't propagate (merges only add).
 - `xp_events` is client-written, so it is not trustworthy for leaderboards until milestone 3.
-- Game Lab code and personal "mine" games are not synced yet (milestone 2).
+- Game Lab code and personal "mine" games are not synced yet (needs per-item timestamps).
 - A learner who signs in on a device already holding a *different* guest's progress can import it into their account; "Not now" is the safe default.
 - Deleting an account needs the service-role key and the env flag above; the user must also have signed in within the last 10 minutes and retype their email.
