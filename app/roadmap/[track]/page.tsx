@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import RoadmapNav from "@/components/roadmap/RoadmapNav";
+import RoadmapGuide from "@/components/roadmap/RoadmapGuide";
 import RoadmapGrid, { type SlimWeek } from "@/components/roadmap/RoadmapGrid";
 import { TRACKS, getTrack, phasesOf, slugSafe, phaseStyle, studyDays } from "@/lib/roadmap/tracks";
 
@@ -33,6 +34,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
       <RoadmapNav trail={[{ label: track.title }]} />
+      <RoadmapGuide kind="track" />
       <div className="sticky top-[53px] z-10 px-4 sm:px-6 py-2 border-b border-black/5 dark:border-white/5 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm">
         <div className="max-w-5xl mx-auto flex gap-2 overflow-x-auto" aria-label="Jump to a phase">
           {phases.map((p) => (

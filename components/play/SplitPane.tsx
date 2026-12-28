@@ -50,7 +50,7 @@ export default function SplitPane({
       </div>
 
       <div ref={wrap} className="lg:flex lg:items-start" style={{ ["--lw" as string]: `${pct}%` }}>
-        <div className={`${tab === "left" ? "block" : "hidden"} ${collapsed ? "lg:hidden" : "lg:block"} lg:w-[var(--lw)] lg:shrink-0 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-2 space-y-4`}>
+        <div data-guide="split-left" className={`${tab === "left" ? "block" : "hidden"} ${collapsed ? "lg:hidden" : "lg:block"} lg:w-[var(--lw)] lg:shrink-0 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-2 space-y-4`}>
           {left}
         </div>
 
@@ -82,7 +82,7 @@ export default function SplitPane({
           </button>
         </div>
 
-        <div className={`${tab === "right" ? "block" : "hidden"} lg:block lg:flex-1 min-w-0`}>{right}</div>
+        <div data-guide="split-right" className={`${tab === "right" ? "block" : "hidden"} lg:block lg:flex-1 min-w-0`}>{right}</div>
       </div>
     </div>
   );

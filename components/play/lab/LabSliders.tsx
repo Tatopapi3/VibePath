@@ -6,7 +6,7 @@ import type { LabSlider } from "@/lib/play/labtools";
 export default function LabSliders({ sliders, onChange }: { sliders: LabSlider[]; onChange: (s: LabSlider, value: number) => void }) {
   if (!sliders.length) return null;
   return (
-    <div className="rounded-xl border border-black/10 dark:border-white/10 p-3">
+    <div data-guide="lab-sliders" className="rounded-xl border border-black/10 dark:border-white/10 p-3">
       <div className="text-[10px] font-bold uppercase tracking-widest text-gray-400">🎚️ Tweak it: drag, watch the game change</div>
       <div className="mt-2 grid sm:grid-cols-2 gap-x-5 gap-y-2">
         {sliders.map((s) => (

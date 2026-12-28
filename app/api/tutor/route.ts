@@ -16,7 +16,7 @@ interface ChatMessage {
 }
 
 interface PageContext {
-  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "generic";
+  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "cheatsheet" | "generic";
   title?: string;
   detail?: string;
 }
@@ -60,6 +60,11 @@ If they ask to be quizzed, ask exactly ONE interview-style question about today'
       ctx.detail ? `\n\n--- LESSON ---\n${ctx.detail.slice(0, 7000)}` : ""
     }`;
   }
+  if (ctx.kind === "cheatsheet") {
+    return `\n\nThe learner is reading a cheat sheet${ctx.title ? `: "${ctx.title}"` : ""}, a short code reference they read BEFORE the lessons and coding exercises. They may be a complete beginner: use plain words, define any term in one phrase, and never assume they remember an earlier row. When they ask about a row, say what it does, show what it prints for a tiny example, and give one common mistake. If they ask to be quizzed, ask exactly ONE short question about the section and wait. Keep replies under about 150 words and end by pointing at the next thing to try.${
+      ctx.detail ? `\n\n--- WHAT IS ON THEIR SCREEN ---\n${ctx.detail.slice(0, 6000)}` : ""
+    }`;
+  }
   if (ctx.kind === "learn" || ctx.kind === "journey") {
     return `\n\nThe learner is browsing the curriculum. Help them figure out what to study next and answer questions about concepts.`;
   }
@@ -91,7 +96,7 @@ export async function POST(req: Request) {
   // be loaded, the tutor simply answers without it.
   let grounding = "";
   try {
-    const index = body.context?.kind === "roadmap" ? null : await getCurriculumIndex();
+    const index = body.context?.kind === "roadmap" || body.context?.kind === "cheatsheet" ? null : await getCurriculumIndex();
     if (index) {
       const query = `${messages[messages.length - 1].content} ${body.context?.title ?? ""}`;
       grounding = groundingBlock(search(index, query, 3));

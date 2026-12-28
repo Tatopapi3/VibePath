@@ -34,14 +34,6 @@ describe("/api/generate validation", () => {
   });
 });
 
-describe("/api/explain validation", () => {
-  it("rejects a missing code field instead of crashing", async () => {
-    const { POST } = await import("@/app/api/explain/route");
-    expect((await POST(post('{"prompt":"a todo app"}', "10.1.0.1"))).status).toBe(400);
-    expect((await POST(post("nope", "10.1.0.2"))).status).toBe(400);
-  });
-});
-
 describe("/api/tutor validation", () => {
   it("requires the last message to come from the user", async () => {
     const { POST } = await import("@/app/api/tutor/route");

@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import GuideButton from "@/components/tutor/GuideButton";
+import { useGuide } from "@/lib/tutor/useGuide";
+import { LAB_GUIDE } from "@/lib/tutor/pageGuides";
 import CodeEditor from "@/components/play/CodeEditor";
 import SplitPane from "@/components/play/SplitPane";
 import LabStage from "@/components/play/lab/LabStage";
@@ -64,6 +67,8 @@ export default function GameLab() {
   const currentMine = mineId ? mine.find((m) => m.id === mineId) : undefined;
 
   useTutorContext("play", `Game Lab: ${currentMine?.name ?? game.title}`, `${lang} game being edited:\n${code.slice(0, 6000)}`);
+
+  useGuide(LAB_GUIDE, { auto: true, maxAuto: 2, delayMs: 1800 });
 
   const flash = useCallback((msg: string) => { setNotice(msg); setTimeout(() => setNotice(null), 2500); }, []);
 
@@ -223,7 +228,7 @@ export default function GameLab() {
       <LabSliders sliders={sliders} onChange={changeSlider} />
       {isText ? (error && <div role="alert" className="rounded-xl bg-rose-500/10 border border-rose-500/30 px-4 py-3 text-sm text-rose-700 dark:text-rose-300 whitespace-pre-wrap">{error.message}</div>) : <LabConsole logs={logs} error={error} onClear={() => { setLogs([]); setError(null); }} />}
 
-      <div className="rounded-2xl border border-black/10 dark:border-white/10 p-4">
+      <div data-guide="lab-side" className="rounded-2xl border border-black/10 dark:border-white/10 p-4">
         <div className="inline-flex rounded-full bg-black/5 dark:bg-white/10 p-1 text-xs" role="tablist">
           {(["missions", "docs"] as const).map((t) => (
             <button key={t} role="tab" aria-selected={side === t} onClick={() => setSide(t)} className={`px-3 py-1.5 rounded-full font-bold ${side === t ? "bg-gradient-to-r from-violet-500 to-fuchsia-600 text-white" : "text-gray-500 dark:text-gray-400"}`}>
@@ -244,6 +249,7 @@ export default function GameLab() {
         <Link href="/play" className="flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-violet-500">← Adventure map</Link>
         <div className="flex items-center gap-3 text-xs font-bold">
           <span className="text-violet-500">⚡ {progress.xp} XP</span>
+          <GuideButton />
           <ThemeToggle />
         </div>
       </nav>

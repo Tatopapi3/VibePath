@@ -2,15 +2,21 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import LearningPanel from "@/components/learning/LearningPanel";
+import WhatNext from "@/components/build/WhatNext";
+import ChangeRequest from "@/components/build/ChangeRequest";
+import PreviewErrorBanner from "@/components/build/PreviewErrorBanner";
+import ShareMenu from "@/components/build/ShareMenu";
+import PromptTips from "@/components/build/PromptTips";
+import { addVersion, restoreVersion, undoTarget, type AppVersion } from "@/lib/builder/versions";
+import { decodeApp, tokenFromHash } from "@/lib/builder/share";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { EXAMPLE_PROMPTS } from "@/lib/prompts";
 import { PREVIEW_STORAGE_SHIM, addCrossOriginToExternalScripts } from "@/lib/previewShim";
 import { TRUNCATION_MARKER } from "@/lib/truncationMarker";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
-import Tour from "@/components/tour/Tour";
-import TourButton from "@/components/tour/TourButton";
-import { BUILD_TOUR } from "@/components/tour/tours";
+import GuideButton from "@/components/tutor/GuideButton";
+import { useGuide } from "@/lib/tutor/useGuide";
+import { BUILD_DONE_GUIDE, BUILD_START_GUIDE } from "@/lib/tutor/pageGuides";
 
 type Phase = "choose" | "simple" | "prd" | "generating" | "done" | "error";
 type Tab = "preview" | "code";
@@ -47,7 +53,17 @@ export default function BuildPage() {
   const [simpleInput, setSimpleInput] = useState("");
   const [generatedCode, setGeneratedCode] = useState("");
   const [activeTab, setActiveTab] = useState<Tab>("preview");
-  const [showLearningPanel, setShowLearningPanel] = useState(false);
+  const [whatNextOpen, setWhatNextOpen] = useState(false);
+  const [versions, setVersions] = useState<AppVersion[]>([]);
+  const [refineError, setRefineError] = useState<string | null>(null);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const [sharedApp, setSharedApp] = useState(false);
+  const [shareFailed, setShareFailed] = useState(false);
+  const [promptHelp, setPromptHelp] = useState(false);
+  const [failedChange, setFailedChange] = useState<string | null>(null);
+  const previewRef = useRef<HTMLIFrameElement>(null);
+  const versionNo = useRef(0);
+  const refineInputRef = useRef<HTMLInputElement>(null);
   const [prompt, setPrompt] = useState("");
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,6 +71,36 @@ export default function BuildPage() {
   const simpleInputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const generatingCodeRef = useRef<HTMLPreElement>(null);
+
+  // Runtime errors from the app inside the preview iframe (see PREVIEW_STORAGE_SHIM).
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== previewRef.current?.contentWindow) return;
+      const d = e.data as { __vp?: string; message?: unknown } | null;
+      if (d?.__vp === "preview-error" && typeof d.message === "string") setPreviewError(d.message.slice(0, 700));
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
+  // Opening a shared link (/build#app=...): show the app read-only first.
+  useEffect(() => {
+    const token = tokenFromHash(window.location.hash);
+    if (!token) return;
+    let alive = true;
+    decodeApp(token).then((app) => {
+      if (!alive) return;
+      history.replaceState(null, "", window.location.pathname);
+      if (!app) { setShareFailed(true); return; }
+      setPrompt(app.prompt);
+      setGeneratedCode(app.code);
+      setVersions([]);
+      setSharedApp(true);
+      setActiveTab("preview");
+      setPhase("done");
+    });
+    return () => { alive = false; };
+  }, []);
 
   useEffect(() => {
     if (phase === "prd") prdInputRef.current?.focus();
@@ -65,10 +111,14 @@ export default function BuildPage() {
     generatingCodeRef.current?.scrollTo({ top: generatingCodeRef.current.scrollHeight });
   }, [generatedCode]);
 
-  const generate = useCallback(async (finalPrompt: string) => {
+  // `previous` is the current app when the user asks for a change instead of starting over.
+  const generate = useCallback(async (finalPrompt: string, previous?: string) => {
     setPhase("generating");
     setGeneratedCode("");
     setError(null);
+    setRefineError(null);
+    setPreviewError(null);
+    setFailedChange(null);
     abortRef.current = new AbortController();
     const startedAt = Date.now();
 
@@ -76,7 +126,7 @@ export default function BuildPage() {
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: finalPrompt }),
+        body: JSON.stringify(previous ? { prompt: finalPrompt, previousCode: previous } : { prompt: finalPrompt }),
         signal: abortRef.current.signal,
       });
       if (!res.ok) {
@@ -111,10 +161,21 @@ export default function BuildPage() {
       }
       setPhase("done");
       setActiveTab("preview");
-      setTimeout(() => setShowLearningPanel(true), 5000);
+      versionNo.current = previous ? versionNo.current + 1 : 1;
+      setVersions((v) => (previous ? addVersion(v, html, finalPrompt, versionNo.current) : addVersion([], html, `Original idea: ${finalPrompt}`, 1)));
+      if (!previous) setWhatNextOpen(true);
     } catch (err: unknown) {
       if (err instanceof Error && err.name === "AbortError") return;
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      const message = err instanceof Error ? err.message : "Something went wrong";
+      if (previous) {
+        // a failed change must never cost the learner their working app
+        setGeneratedCode(previous);
+        setRefineError(message);
+        setFailedChange(finalPrompt);
+        setPhase("done");
+        return;
+      }
+      setError(message);
       setPhase("error");
     }
   }, []);
@@ -154,15 +215,64 @@ export default function BuildPage() {
     setSimpleInput("");
     setGeneratedCode("");
     setPrompt("");
-    setShowLearningPanel(false);
+    setWhatNextOpen(false);
+    setSharedApp(false);
+    setPreviewError(null);
+    setFailedChange(null);
+    setVersions([]);
+    setRefineError(null);
+    versionNo.current = 0;
     setError(null);
+  }
+
+  /** Restoring never rewrites history: the old code comes back as a brand new version on top. */
+  function handleRestore(label: string) {
+    const next = restoreVersion(versions, label, versionNo.current + 1);
+    if (!next) return;
+    versionNo.current += 1;
+    setVersions(next);
+    setGeneratedCode(next[next.length - 1].code);
+    setRefineError(null);
+    setPreviewError(null);
+  }
+
+  function handleUndo() {
+    const target = undoTarget(versions);
+    if (target) handleRestore(target.label);
+  }
+
+  function fixPreviewError() {
+    if (!previewError) return;
+    generate(`Fix this error in the app: ${previewError}`, generatedCode);
+  }
+
+  // After a failed change: ask again, but smaller, so it can finish.
+  function retrySmaller() {
+    if (!failedChange) return;
+    generate(`${failedChange}\n\n(Keep this change small and keep the whole file short enough to finish.)`, generatedCode);
+  }
+
+  function editSharedCopy() {
+    setSharedApp(false);
+    versionNo.current = 1;
+    setVersions(addVersion([], generatedCode, "A copy of a shared app", 1));
+    setWhatNextOpen(false);
+  }
+
+  function focusChangeBox() {
+    setActiveTab("preview");
+    setTimeout(() => refineInputRef.current?.focus(), 50);
   }
 
   const progress = ((prdStep + 1) / 3) * 100;
   const showSidebar = phase === "choose" || phase === "simple";
 
   // Give the tutor the finished app code so "explain this" is grounded.
-  useTutorContext("build", "App Builder", phase === "done" ? generatedCode : undefined);
+  const promptHelpText = `NOT CODE: the learner has not built anything yet and is still writing what to ask for. Their draft description is: "${simpleInput.trim() || "(empty so far)"}". Help them improve the DESCRIPTION: say what the app is, who it is for and the ONE key action; suggest asking for one change at a time; replace placeholders like "lorem ipsum" with real wording; then give a rewritten version they can paste. Keep it short and friendly.`;
+  useTutorContext("build", "App Builder", phase === "done" ? generatedCode : promptHelp && (phase === "simple" || phase === "choose") ? promptHelpText : undefined);
+
+  // The tutor offers a walkthrough: how to start (auto on the first visits), and what to do with a finished app.
+  useGuide(phase === "done" ? BUILD_DONE_GUIDE : BUILD_START_GUIDE, { auto: phase === "choose", maxAuto: 2, delayMs: 1000 });
 
   return (
     <div className="h-screen bg-white dark:bg-gray-950 flex flex-col">
@@ -182,7 +292,7 @@ export default function BuildPage() {
           <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>
           <Link href="/practice" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Practice</Link>
           <Link href="/learn" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Go to Learning →</Link>
-          <TourButton tourKey="vp-tour-build" />
+          <GuideButton />
           {(phase === "done" || phase === "error") && (
             <button onClick={handleNewApp} className="text-xs bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-gray-900 dark:text-white px-3 py-1.5 rounded-lg transition-colors font-medium">+ New App</button>
           )}
@@ -283,6 +393,8 @@ export default function BuildPage() {
                     className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold px-6 py-2.5 rounded-xl transition-all"
                   >Build it ✨</button>
                 </div>
+                <PromptTips draft={simpleInput} onAskTutor={() => setPromptHelp(true)} />
+                {shareFailed && <p role="alert" className="mt-3 text-xs text-rose-600 dark:text-rose-300">That share link could not be opened. It may be cut off or damaged.</p>}
               </div>
             </div>
           )}
@@ -388,8 +500,12 @@ export default function BuildPage() {
                 >Start over</button>
                 <button
                   onClick={() => generate(prompt)}
-                  className="text-xs bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+                  className="text-xs bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-gray-900 dark:text-white px-4 py-2 rounded-lg transition-colors font-medium"
                 >Try again</button>
+                <button
+                  onClick={() => generate(`${prompt}\n\n(Keep it simple and short: fewer features, so the whole app can finish.)`)}
+                  className="text-xs bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+                >🔧 Try to fix it (simpler)</button>
               </div>
             </div>
           )}
@@ -398,7 +514,7 @@ export default function BuildPage() {
           {phase === "done" && (
             <div className="flex-1 flex flex-col overflow-hidden">
               {/* Tab bar */}
-              <div className="flex items-center gap-1 px-4 py-2 border-b border-black/5 dark:border-white/5 bg-gray-50 dark:bg-gray-900/50">
+              <div data-guide="build-tabs" className="flex items-center gap-1 px-4 py-2 border-b border-black/5 dark:border-white/5 bg-gray-50 dark:bg-gray-900/50">
                 {(["preview", "code"] as Tab[]).map((t) => (
                   <button
                     key={t}
@@ -409,6 +525,10 @@ export default function BuildPage() {
                   >{t}</button>
                 ))}
                 <div className="flex-1" />
+                <ShareMenu code={generatedCode} prompt={prompt} />
+                {!whatNextOpen && !sharedApp && (
+                  <button onClick={() => setWhatNextOpen(true)} className="text-xs font-bold text-violet-600 dark:text-violet-300 px-3 py-1.5 rounded-lg hover:bg-violet-500/10">What next?</button>
+                )}
                 <button
                   onClick={() => { navigator.clipboard.writeText(generatedCode); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
                   className="text-xs text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
@@ -417,10 +537,37 @@ export default function BuildPage() {
                 </button>
               </div>
 
+              {sharedApp && (
+                <div role="status" className="mx-4 mt-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 flex flex-wrap items-center gap-3">
+                  <p className="text-xs text-amber-900 dark:text-amber-100 flex-1 min-w-[14rem]"><b>Someone shared this app.</b> Read the code before you trust it. It runs in a sealed box, but you should still look at what it does.</p>
+                  <button onClick={() => setActiveTab("code")} className="text-xs font-bold text-amber-800 dark:text-amber-200 underline">Read the code</button>
+                  <button onClick={editSharedCopy} className="px-3 py-1.5 rounded-lg text-xs font-black text-white bg-gradient-to-r from-violet-600 to-fuchsia-600">✏️ Edit a copy</button>
+                </div>
+              )}
+              {previewError && activeTab === "preview" && !sharedApp && <PreviewErrorBanner message={previewError} onFix={fixPreviewError} onDismiss={() => setPreviewError(null)} />}
+              {!sharedApp && whatNextOpen && <WhatNext code={generatedCode} prompt={prompt} onImprove={focusChangeBox} onDismiss={() => setWhatNextOpen(false)} />}
+              {!sharedApp && (
+                <>
+                  <div className="mt-3" />
+                  <ChangeRequest
+                    onSubmit={(t) => generate(t, generatedCode)}
+                    busy={false}
+                    versions={versions}
+                    canUndo={versions.length > 1}
+                    onUndo={handleUndo}
+                    onRestore={handleRestore}
+                    error={refineError}
+                    onRetry={failedChange ? retrySmaller : undefined}
+                    inputRef={refineInputRef}
+                  />
+                </>
+              )}
+
               {/* Content */}
-              <div className="flex-1 overflow-hidden">
+              <div data-guide="build-preview" className="flex-1 overflow-hidden">
                 {activeTab === "preview" && (
                   <iframe
+                    ref={previewRef}
                     srcDoc={PREVIEW_STORAGE_SHIM + addCrossOriginToExternalScripts(generatedCode)}
                     className="w-full h-full border-0 bg-white"
                     sandbox="allow-scripts"
@@ -438,15 +585,6 @@ export default function BuildPage() {
         </main>
       </div>
 
-      {showLearningPanel && (
-        <LearningPanel
-          code={generatedCode}
-          prompt={prompt}
-          onClose={() => setShowLearningPanel(false)}
-        />
-      )}
-
-      <Tour steps={BUILD_TOUR} storageKey="vp-tour-build" />
     </div>
   );
 }

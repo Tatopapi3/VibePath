@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import GuideButton from "@/components/tutor/GuideButton";
+import { useGuide } from "@/lib/tutor/useGuide";
+import { PLAY_GUIDE } from "@/lib/tutor/pageGuides";
 import PixelChest from "@/components/play/PixelChest";
 import { CHESTS } from "@/lib/play/chests";
 import { DIFFICULTIES, DIFFICULTY_CLASS, DIFFICULTY_EMOJI, DIFFICULTY_LABEL } from "@/lib/play/difficulty";
@@ -16,6 +19,7 @@ export default function PlayHome() {
   const { progress, ready, setSkipBasics } = usePlayProgress();
   const [lang, setLang] = useState<Lang>("python");
   useTutorContext("play", "Code Quest map");
+  useGuide(PLAY_GUIDE, { auto: true, maxAuto: 2, delayMs: 1500 });
 
   useEffect(() => {
     try { const s = localStorage.getItem("vp-play-lang"); if (s === "python" || s === "javascript") setLang(s); } catch { /* ignore */ }
@@ -43,13 +47,14 @@ export default function PlayHome() {
         <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
           <Link href="/learn" className="hover:text-gray-900 dark:hover:text-white">Learn</Link>
           <Link href="/practice" className="hover:text-gray-900 dark:hover:text-white">Practice</Link>
+          <GuideButton />
           <ThemeToggle />
         </div>
       </nav>
 
       <main className="max-w-2xl mx-auto px-4 pb-24">
         {/* stats bar */}
-        <div className="sticky top-0 z-10 -mx-4 px-4 py-3 bg-white/85 dark:bg-gray-950/85 backdrop-blur border-b border-black/5 dark:border-white/5 flex items-center justify-between gap-3 text-sm font-black">
+        <div data-guide="play-stats" className="sticky top-0 z-10 -mx-4 px-4 py-3 bg-white/85 dark:bg-gray-950/85 backdrop-blur border-b border-black/5 dark:border-white/5 flex items-center justify-between gap-3 text-sm font-black">
           <div className="inline-flex rounded-full bg-black/5 dark:bg-white/10 p-1 text-xs" role="tablist" aria-label="Language">
             {(["python", "javascript"] as Lang[]).map((l) => (
               <button key={l} role="tab" aria-selected={lang === l} onClick={() => pick(l)} className={`px-3 py-1.5 rounded-full font-bold transition ${lang === l ? "bg-gradient-to-r from-violet-500 to-fuchsia-600 text-white shadow" : "text-gray-500 dark:text-gray-400"}`}>
@@ -65,7 +70,7 @@ export default function PlayHome() {
           </div>
         </div>
 
-        <header className="text-center pt-8 pb-4">
+        <header data-guide="play-start" className="text-center pt-8 pb-4">
           <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight">
             Code <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Quest</span>
           </h1>

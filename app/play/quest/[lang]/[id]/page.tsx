@@ -4,6 +4,9 @@ import { useCallback } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import GuideButton from "@/components/tutor/GuideButton";
+import { useGuide } from "@/lib/tutor/useGuide";
+import { QUEST_GUIDE } from "@/lib/tutor/pageGuides";
 import LessonSteps from "@/components/play/LessonSteps";
 import SplitPane from "@/components/play/SplitPane";
 import StoryPanel from "@/components/play/StoryPanel";
@@ -25,6 +28,8 @@ export default function QuestPage() {
   useTutorContext("play", level ? `Code Quest: ${level.title}` : undefined, level && lang ? `${lang} ${level.track} level about ${level.concept}. Goal: ${level.goal}` : undefined);
 
   const onComplete = useCallback((stars: number) => (level && lang ? complete(lang, level.id, stars) : 0), [level, lang, complete]);
+
+  useGuide(level && lang ? QUEST_GUIDE : null, { auto: true, maxAuto: 1, delayMs: 1800 });
 
   if (!level || !lang) {
     return (
@@ -106,6 +111,7 @@ function Shell({ children, xp, lang }: { children: React.ReactNode; xp: number; 
         <div className="flex items-center gap-3 text-xs font-bold">
           {lang && <span className="px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-300">{lang}</span>}
           <span className="text-violet-500">⚡ {xp} XP</span>
+          <GuideButton />
           <ThemeToggle />
         </div>
       </nav>

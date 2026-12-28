@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import RoadmapNav from "@/components/roadmap/RoadmapNav";
+import RoadmapGuide from "@/components/roadmap/RoadmapGuide";
 import { TRACKS, studyDays } from "@/lib/roadmap/tracks";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export default function RoadmapIndex() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
       <RoadmapNav />
+      <RoadmapGuide kind="index" />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10 pb-24">
         <p className="inline-block text-[11px] font-bold uppercase tracking-widest text-violet-700 dark:text-violet-300 bg-violet-500/10 border border-violet-500/25 rounded-full px-3 py-1">Roadmaps</p>
         <h1 className="mt-4 text-4xl sm:text-5xl font-black tracking-tight text-gray-900 dark:text-white leading-[1.05]">
@@ -21,7 +23,7 @@ export default function RoadmapIndex() {
           Each roadmap is one focused task a day, a checkpoint at the end of every phase, and a coach on every lesson that explains it simply or quizzes you like an interviewer would. Your progress is saved in this browser.
         </p>
 
-        <div className="mt-10 grid sm:grid-cols-2 gap-5">
+        <div data-guide="roadmap-cards" className="mt-10 grid sm:grid-cols-2 gap-5">
           {TRACKS.map((t) => {
             const live = t.status === "live";
             const body = (
