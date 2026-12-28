@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { getDeviceId } from "@/lib/deviceId";
+import { fetchCompletedLessonIds } from "@/lib/sync/lessons";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import GuideButton from "@/components/tutor/GuideButton";
@@ -70,18 +70,7 @@ export default function LearnPage() {
         }
       );
 
-    supabase
-      .from("user_progress")
-      .select("lesson_id")
-      .eq("device_id", getDeviceId())
-      .then(
-        ({ data }) => {
-          if (data) setCompletedIds(new Set(data.map((r) => r.lesson_id)));
-        },
-        () => {
-          /* progress is non-critical — silently skip if it fails */
-        }
-      );
+    void fetchCompletedLessonIds(supabase).then((ids) => setCompletedIds(ids));
   }, []);
 
   const effectiveSlug = section === "foundations" ? FOUNDATIONS_SLUG : activeSlug;

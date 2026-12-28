@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { getDeviceId } from "@/lib/deviceId";
+import { fetchCompletedLessonIds } from "@/lib/sync/lessons";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
@@ -54,15 +54,14 @@ export default function JourneyPage() {
 
     const run = async () => {
       try {
-        const deviceId = getDeviceId();
-        const [langsRes, unitsRes, progressRes] = await Promise.all([
+        const [langsRes, unitsRes, doneIds] = await Promise.all([
           supabase.from("languages").select("*").order("display_order"),
           supabase.from("units").select("*, lessons(*)").order("display_order"),
-          supabase.from("user_progress").select("lesson_id").eq("device_id", deviceId),
+          fetchCompletedLessonIds(supabase),
         ]);
         if (langsRes.error || unitsRes.error) throw new Error("query failed");
 
-        const done = new Set<string>((progressRes.data ?? []).map((r) => r.lesson_id));
+        const done = doneIds;
         setCompletedIds(done);
         const unitsByLang = new Map<string, (Unit & { lessons: Lesson[] })[]>();
         for (const u of (unitsRes.data ?? []) as (Unit & { lessons: Lesson[] })[]) {

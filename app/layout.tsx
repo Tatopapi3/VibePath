@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import TutorMount from "@/components/tutor/TutorMount";
+import SyncRunner from "@/components/auth/SyncRunner";
 
 export const metadata: Metadata = {
   title: "VibePath — Build it. Learn it. Master it.",
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white antialiased" suppressHydrationWarning>
         {children}
         <TutorMount />
+        <SyncRunner />
       </body>
     </html>
   );
