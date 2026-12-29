@@ -82,7 +82,7 @@ export const mergeGuideSeen = (a: GuideSeenDoc, b: GuideSeenDoc): GuideSeenDoc =
 export interface AppsDoc { records: AppCurriculumRecord[] }
 export const sanitizeApps = (raw: unknown): AppsDoc => ({ records: isObj(raw) && Array.isArray(raw.records) ? parseRecords(JSON.stringify(raw.records)) : [] });
 
-function mergeLessonProgress(a: Record<string, LessonProgress>, b: Record<string, LessonProgress>): Record<string, LessonProgress> {
+export function mergeLessonProgress(a: Record<string, LessonProgress>, b: Record<string, LessonProgress>): Record<string, LessonProgress> {
   const out: Record<string, LessonProgress> = { ...a };
   for (const [id, p] of Object.entries(b)) {
     const q = out[id];

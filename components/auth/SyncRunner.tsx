@@ -10,6 +10,9 @@ import { fetchDeviceLessons, importDeviceLessons, supabaseRemote } from "@/lib/s
 import type { LocalIO } from "@/lib/sync/specs";
 import { useSyncStore } from "@/lib/sync/store";
 import ImportPrompt from "@/components/auth/ImportPrompt";
+import { collectDeviceProjects, importDeviceProjects, projectsImportedKey } from "@/lib/projects/device";
+import { createLocalRepo } from "@/lib/projects/local";
+import { createRemoteRepo } from "@/lib/projects/remote";
 
 const browserIO: LocalIO = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -78,6 +81,8 @@ function Runner() {
         const lessons = await fetchDeviceLessons(supabase, getDeviceId());
         const summary = summarizeLocal(browserIO);
         if (lessons.length) summary.unshift({ label: "lessons completed", count: lessons.length });
+        const savedProjects = (await createLocalRepo(browserIO).list()).length;
+        if (savedProjects) summary.push({ label: "projects saved on this device", count: savedProjects });
         if (stopped) return;
         if (summary.length > 0) {
           const accepted = await new Promise<boolean>((resolve) => set({ state: "needs-import", importSummary: summary, answerImport: resolve }));
@@ -85,6 +90,10 @@ function Runner() {
           if (stopped) return;
           if (!accepted) { set({ state: "paused" }); return; } // asked again next visit; nothing is changed or deleted
           try { await importDeviceLessons(supabase, userId!, lessons); } catch { /* lessons can be imported on the next sign-in; the rest still syncs */ }
+          try {
+            const res = await importDeviceProjects(createRemoteRepo(supabase), await collectDeviceProjects(browserIO));
+            if (!res.limitReached) localStorage.setItem(projectsImportedKey(userId!), "1");
+          } catch { /* projects are retried the next time My Projects opens */ }
         }
         try { localStorage.setItem(importedKey, "1"); } catch { /* ignore */ }
       }

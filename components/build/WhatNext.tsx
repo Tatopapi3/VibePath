@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { detectLearnLang } from "@/lib/builder/detect";
-import { createRecord } from "@/lib/appcurriculum/storage";
+import { addCurriculum } from "@/lib/projects/curricula";
 import type { AppCurriculum } from "@/lib/appcurriculum/types";
 import { useTutorStore } from "@/lib/tutor/store";
 import { BUILD_DONE_GUIDE } from "@/lib/tutor/pageGuides";
@@ -12,7 +12,7 @@ import { BUILD_DONE_GUIDE } from "@/lib/tutor/pageGuides";
 const LANG_NAME = { html: "HTML", css: "CSS", javascript: "JavaScript" } as const;
 
 /** After a build: a calm card with three ways forward. Never a modal, and it stays out of the way once dismissed. */
-export default function WhatNext({ code, prompt, onImprove, onDismiss }: { code: string; prompt: string; onImprove: () => void; onDismiss: () => void }) {
+export default function WhatNext({ code, prompt, projectId, onImprove, onDismiss }: { code: string; prompt: string; /** the saved project this app belongs to (full build, signed in) */ projectId?: string | null; onImprove: () => void; onDismiss: () => void }) {
   const router = useRouter();
   const startGuide = useTutorStore((s) => s.startGuide);
   const { lang, reason } = useMemo(() => detectLearnLang(code), [code]);
@@ -26,8 +26,8 @@ export default function WhatNext({ code, prompt, onImprove, onDismiss }: { code:
       const res = await fetch("/api/app-curriculum", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, prompt }) });
       const data = (await res.json().catch(() => null)) as { curriculum?: AppCurriculum; error?: string } | null;
       if (!res.ok || !data?.curriculum) throw new Error(data?.error || "Couldn't build your lessons. Please try again.");
-      const rec = createRecord(prompt, code, data.curriculum);
-      router.push(`/learn/my-app/${rec.id}`);
+      const id = await addCurriculum(prompt, code, data.curriculum, projectId);
+      router.push(`/learn/my-app/${id}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
       setBusy(false);

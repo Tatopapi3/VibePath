@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import MyAppNav from "@/components/myapp/MyAppNav";
-import { deleteRecord, doneCount, loadRecords } from "@/lib/appcurriculum/storage";
+import { doneCount, listCurricula, removeCurriculum } from "@/lib/projects/curricula";
 import type { AppCurriculumRecord } from "@/lib/appcurriculum/types";
 import type { Guide } from "@/lib/tutor/store";
 import { useGuide } from "@/lib/tutor/useGuide";
@@ -11,7 +11,7 @@ import { useTutorContext } from "@/lib/tutor/useTutorContext";
 
 export default function MyApps() {
   const [records, setRecords] = useState<AppCurriculumRecord[] | null>(null);
-  useEffect(() => { setRecords(loadRecords()); }, []);
+  useEffect(() => { let alive = true; listCurricula().then((r) => { if (alive) setRecords(r); }, () => { if (alive) setRecords([]); }); return () => { alive = false; }; }, []);
   useTutorContext("learn", "My apps");
 
   const guide = useMemo<Guide>(() => ({
@@ -60,7 +60,7 @@ export default function MyApps() {
                 <div className="mt-3 flex items-center gap-3">
                   <Link href={`/learn/my-app/${r.id}`} className="px-4 py-2 rounded-xl text-xs font-black text-white bg-gradient-to-r from-violet-600 to-fuchsia-600">{done === 0 ? "Start" : done === total ? "Review" : "Continue"} →</Link>
                   <span className="text-[11px] text-gray-400">{new Date(r.createdAt).toLocaleDateString()}</span>
-                  <button onClick={() => { if (window.confirm(`Delete "${r.curriculum.title}" and its progress?`)) setRecords(deleteRecord(r.id)); }} className="ml-auto text-xs font-bold text-gray-400 hover:text-rose-500">Delete</button>
+                  <button onClick={() => { if (window.confirm(`Delete "${r.curriculum.title}" and its progress?`)) void removeCurriculum(r.id).then(setRecords, () => {}); }} className="ml-auto text-xs font-bold text-gray-400 hover:text-rose-500">Delete</button>
                 </div>
               </article>
             );
