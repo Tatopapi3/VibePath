@@ -223,9 +223,6 @@ export default function LearnPage() {
           </div>
         ) : null}
 
-        {section === "languages" && activeLang && !loadError && (
-          <StartHere slug={activeLang.slug} firstUnitHref={units[0]?.lessons[0] ? `/lesson/${units[0].lessons[0].id}` : undefined} />
-        )}
 
         {loadError ? (
           <div className="text-center py-20 max-w-sm mx-auto">
@@ -239,6 +236,7 @@ export default function LearnPage() {
           </div>
         ) : loading ? (
           <div className="space-y-3">
+            {section === "languages" && activeLang && <StartHere slug={activeLang.slug} color={activeLang.color} />}
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="h-16 rounded-2xl bg-gray-200/60 dark:bg-gray-800/40 animate-pulse" />
             ))}
@@ -250,6 +248,9 @@ export default function LearnPage() {
           </div>
         ) : (
           <div className="space-y-3">
+            {section === "languages" && activeLang && (
+              <StartHere slug={activeLang.slug} color={activeLang.color} firstUnitHref={units[0]?.lessons[0] ? `/lesson/${units[0].lessons[0].id}` : undefined} />
+            )}
             {units.map((unit, idx) => {
               const isOpen = expandedUnit === unit.id;
               return (

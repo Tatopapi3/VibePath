@@ -107,6 +107,14 @@ export default function PlayHome() {
             </div>
             <div className="text-xs font-bold text-pink-500">{chestsOpened}/{CHESTS.length}</div>
           </div>
+          <div data-testid="play-cheat-first" className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-3">
+            <span className="text-2xl" aria-hidden>📋</span>
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-black text-gray-900 dark:text-white">Start with the {lang === "python" ? "Python" : "JavaScript"} cheat sheet <span className="ml-1 text-[9px] font-black uppercase tracking-widest text-violet-600 dark:text-violet-300">Start here</span></div>
+              <p className="text-[11px] text-gray-600 dark:text-gray-400">Every chest begins with the part of the cheat sheet it needs, so nothing is a surprise.</p>
+            </div>
+            <Link href={`/cheatsheet/${lang}?start=1&next=${encodeURIComponent("/play")}`} className="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-2 text-xs font-black text-white hover:brightness-110">🧭 Walk me through it</Link>
+          </div>
           {DIFFICULTIES.map((d) => (
             <div key={d} className="mt-4">
               <div className={`inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-widest ${DIFFICULTY_CLASS[d]}`}>{DIFFICULTY_EMOJI[d]} {DIFFICULTY_LABEL[d]}</div>
