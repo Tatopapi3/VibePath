@@ -5,6 +5,10 @@ import crypto from "node:crypto";
 const PORT = Number(process.env.MOCK_PORT || 54399);
 export const USER = { id: "11111111-1111-4111-8111-111111111111", aud: "authenticated", role: "authenticated", email: "ann@example.com", app_metadata: { provider: "email", providers: ["email"] }, user_metadata: { full_name: "Ann Tester" }, identities: [{ provider: "email" }], created_at: "2026-12-01T00:00:00Z" };
 const db = { projects: [], versions: [], user_state: [], calls: [] };
+// the free plan: same number and same rule as supabase/migrations/20261231000300_free_plan_project_limit.sql (soft-deleted ones do not count)
+const FREE_LIMIT = Number(process.env.FREE_LIMIT || 3);
+const liveCount = () => db.projects.filter((x) => !x.deleted_at).length;
+const limitError = (res) => send(res, 400, { code: "P0001", message: "project_limit", hint: "Delete a project or upgrade your plan." });
 const uuid = () => crypto.randomUUID();
 const slug = () => uuid().replace(/-/g, "");
 const now = () => new Date().toISOString();
@@ -85,6 +89,7 @@ const server = http.createServer(async (req, res) => {
   if (p === "/rest/v1/rpc/vp_create_project") {
     if (db.failNext) { db.failNext = false; return send(res, 500, { message: "boom", code: "XX000" }); }
     if (json.p_hash) { const dup = db.projects.find((x) => x.content_hash === json.p_hash); if (dup) return send(res, 200, dup); }
+    if (liveCount() >= FREE_LIMIT) return limitError(res);
     const row = newProject({ title: json.p_title, prompt: json.p_prompt, language: json.p_language, code: json.p_code, curriculum: json.p_curriculum, progress: json.p_progress }, json.p_hash, json.p_created_at || undefined);
     db.projects.push(row);
     db.versions.push({ project_id: row.id, version: 1, code: json.p_code, note: json.p_note || "", created_at: now() });
@@ -108,7 +113,7 @@ const server = http.createServer(async (req, res) => {
   if (table === "projects") {
     const fs = filters(url);
     if (req.method === "GET") { let rows = order(db.projects.filter((r) => match(r, fs)), url); const lim = Number(url.searchParams.get("limit")); if (lim) rows = rows.slice(0, lim); return send(res, 200, rows.map((r) => project(r, sel))); }
-    if (req.method === "PATCH") { const rows = db.projects.filter((r) => match(r, fs)); rows.forEach((r) => Object.assign(r, json, { updated_at: now() })); return send(res, 200, rows.map((r) => project(r, sel))); }
+    if (req.method === "PATCH") { const rows = db.projects.filter((r) => match(r, fs)); if (json && json.deleted_at === null && rows.some((r) => r.deleted_at) && liveCount() >= FREE_LIMIT) return limitError(res); rows.forEach((r) => Object.assign(r, json, { updated_at: now() })); return send(res, 200, rows.map((r) => project(r, sel))); }
     if (req.method === "DELETE") { const gone = db.projects.filter((r) => match(r, fs)); db.projects = db.projects.filter((r) => !gone.includes(r)); db.versions = db.versions.filter((v) => !gone.some((g) => g.id === v.project_id)); return send(res, 204); }
   }
   if (table === "project_versions" && req.method === "GET") {

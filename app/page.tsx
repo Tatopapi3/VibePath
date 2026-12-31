@@ -20,7 +20,7 @@ const FLOATERS = [
 ];
 
 const PATHS = [
-  { href: "/build", icon: "🚀", tag: "Build + Learn", title: "Describe it. Build it. Understand it.", body: "Tell Claude the app you want. It generates a working app, then teaches you the exact code it wrote.", cta: "Start building", grad: "from-violet-500 to-fuchsia-600", accent: "text-violet-400" },
+  { href: "/projects", icon: "🚀", tag: "Build + Learn", title: "Describe it. Build it. Understand it.", body: "Tell Claude the app you want. It generates a working app, then teaches you the exact code it wrote.", cta: "Start building", grad: "from-violet-500 to-fuchsia-600", accent: "text-violet-400" },
   { href: "/play", icon: "🥷", tag: "New: Code Quest", title: "Learn Python & JavaScript by playing", body: "Fight monsters with functions you write, build a real game piece by piece, and solve real-world coding jobs. Python or JavaScript.", cta: "Play now", grad: "from-emerald-400 to-teal-600", accent: "text-emerald-400" },
   { href: "/learn", icon: "🎓", tag: "Structured path", title: "A real curriculum, not a pile of videos", body: "Lessons, checkpoint quizzes and auto-graded coding challenges that run in your browser.", cta: "Open the curriculum", grad: "from-cyan-500 to-blue-600", accent: "text-cyan-400" },
 ];
@@ -107,7 +107,7 @@ export default function Home() {
           <span className="font-black text-gray-900 dark:text-white tracking-tight">VibePath</span>
         </div>
         <div className="flex items-center gap-3 sm:gap-5 text-sm text-gray-500 dark:text-gray-400">
-          <Link href="/build" className={nav}>Builder</Link>
+          <Link href="/projects" className={nav}>Builder</Link>
           <Link href="/learn" className={nav}>Learn</Link>
           <Link href="/play" className="font-bold text-emerald-500 hover:text-emerald-400">Play</Link>
           <Link href="/journey" className={`${nav} hidden sm:block`}>Journey</Link>
@@ -133,7 +133,7 @@ export default function Home() {
           VibePath puts it all in one place: AI builds your app, a lesson explains every line, and a pixel-art game makes the concepts stick. No setup, no login.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link href="/build" className="px-7 py-3.5 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600 shadow-xl shadow-violet-500/30 hover:brightness-110 transition">🚀 Build an app</Link>
+          <Link href="/projects" className="px-7 py-3.5 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600 shadow-xl shadow-violet-500/30 hover:brightness-110 transition">🚀 Build an app</Link>
           <Link href="/play" className="px-7 py-3.5 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 shadow-xl shadow-emerald-500/25 hover:brightness-110 transition">🥷 Play Code Quest</Link>
           <Link href="/learn" className="px-7 py-3.5 rounded-2xl font-bold text-sm text-gray-800 dark:text-white border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/5 backdrop-blur hover:bg-black/5 dark:hover:bg-white/10 transition">Browse lessons</Link>
         </div>

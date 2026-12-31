@@ -155,7 +155,7 @@ export default function LearnPage() {
       <SectionNav
         current="learn"
         section="Learn"
-        back={{ href: "/build", label: "Builder" }}
+        back={{ href: "/projects", label: "Builder" }}
         actions={<Link href="/learn/my-app" className="text-xs font-bold text-fuchsia-600 dark:text-fuchsia-300 hover:text-fuchsia-500 transition-colors">My apps</Link>}
       />
 

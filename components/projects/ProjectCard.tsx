@@ -7,8 +7,12 @@ import { relativeTime } from "@/lib/projects/logic";
 import type { ProjectRepo, ProjectSummary } from "@/lib/projects/types";
 
 /** One project in the library. The preview is the real app in a sealed iframe, loaded only while the card is on screen. */
-export default function ProjectCard({ p, repo, onRename, onDuplicate, onDelete, onShare }: {
+export default function ProjectCard({ p, repo, owner, onOpen, onRename, onDuplicate, onDelete, onShare }: {
   p: ProjectSummary; repo: ProjectRepo;
+  /** the learner's display name, for the small avatar; empty for a guest or the demo */
+  owner?: string;
+  /** called when the learner opens the project, so "Recently viewed" can remember it */
+  onOpen?: () => void;
   onRename: (title: string) => Promise<void>; onDuplicate: () => void; onDelete: () => void; onShare: () => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -62,7 +66,8 @@ export default function ProjectCard({ p, repo, onRename, onDuplicate, onDelete, 
           <iframe title={`Preview of ${p.title}`} tabIndex={-1} sandbox="allow-scripts" srcDoc={PREVIEW_STORAGE_SHIM + addCrossOriginToExternalScripts(code)}
             className="absolute top-0 left-0 border-0 bg-white pointer-events-none origin-top-left" style={{ width: "400%", height: "400%", transform: "scale(0.25)" }} />
         ) : <div className="h-full w-full animate-pulse" />}
-        <Link href={`/build?project=${p.id}`} aria-label={`Open ${p.title} in the builder`} className="absolute inset-0" />
+        <Link href={`/build?project=${p.id}`} onClick={onOpen} aria-label={`Open ${p.title} in the builder`} className="absolute inset-0" />
+        {p.isPublic && <span className="pointer-events-none absolute left-2 top-2 rounded-md bg-emerald-600 px-1.5 py-0.5 text-[10px] font-black text-white shadow">Published</span>}
       </div>
       <div className="p-3.5 flex-1 flex flex-col gap-2">
         <div className="flex items-start gap-2">
@@ -90,11 +95,11 @@ export default function ProjectCard({ p, repo, onRename, onDuplicate, onDelete, 
         <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-gray-500 dark:text-gray-400">
           <span className="px-1.5 py-0.5 rounded-md bg-black/5 dark:bg-white/10 uppercase">{p.language}</span>
           <span className="px-1.5 py-0.5 rounded-md bg-violet-500/10 text-violet-700 dark:text-violet-300 tabular-nums">v{p.currentVersion}</span>
-          {p.isPublic && <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Shared</span>}
-          <span className="ml-auto font-medium" title={new Date(p.updatedAt).toLocaleString()}>Edited {relativeTime(p.updatedAt)}</span>
+                    <span className="ml-auto font-medium" title={new Date(p.updatedAt).toLocaleString()}>Edited {relativeTime(p.updatedAt)}</span>
         </div>
         <div className="mt-auto pt-1 flex items-center gap-3">
-          <Link href={`/build?project=${p.id}`} className="px-3.5 py-1.5 rounded-xl text-xs font-black text-white bg-gradient-to-r from-violet-600 to-fuchsia-600">Open →</Link>
+          <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full bg-violet-500/15 text-[10px] font-black text-violet-700 dark:text-violet-300" title={owner || "You"}>{(owner || "You").trim().charAt(0).toUpperCase()}</span>
+          <Link href={`/build?project=${p.id}`} onClick={onOpen} className="px-3.5 py-1.5 rounded-xl text-xs font-black text-white bg-gradient-to-r from-violet-600 to-fuchsia-600">Open →</Link>
           {p.hasCurriculum && <Link href={`/learn/my-app/${p.id}`} className="text-xs font-bold text-violet-600 dark:text-violet-300 hover:underline">📚 My lessons</Link>}
         </div>
       </div>

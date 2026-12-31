@@ -37,7 +37,7 @@ export default function MyApps() {
               <div className="text-4xl" aria-hidden>🎯</div>
               <h2 className="mt-2 text-lg font-black text-gray-900 dark:text-white">No personal curriculum yet</h2>
               <p className="mt-1 text-sm text-gray-500 dark:text-gray-400 max-w-sm mx-auto">Build an app, then choose &quot;Build my personal curriculum&quot;. Lessons about your own code will show up here.</p>
-              <Link href="/build" className="inline-block mt-4 px-5 py-2.5 rounded-xl text-sm font-black text-white bg-gradient-to-r from-violet-600 to-fuchsia-600">Build an app →</Link>
+              <Link href="/projects" className="inline-block mt-4 px-5 py-2.5 rounded-xl text-sm font-black text-white bg-gradient-to-r from-violet-600 to-fuchsia-600">Build an app →</Link>
             </div>
           )}
           {records?.map((r) => {
