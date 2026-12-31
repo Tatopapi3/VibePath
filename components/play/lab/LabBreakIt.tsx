@@ -109,7 +109,7 @@ export default function LabBreakIt({ lang, gameId, gameTitle, isText, original, 
   };
 
   return (
-    <section data-testid="break-it" aria-label="Break it sandbox" className="rounded-3xl border border-rose-500/30 bg-gradient-to-br from-rose-500/[0.06] via-transparent to-amber-500/[0.06] p-4 sm:p-5">
+    <section data-testid="break-it" data-guide="lab-break" aria-label="Break it sandbox" className="rounded-3xl border border-rose-500/30 bg-gradient-to-br from-rose-500/[0.06] via-transparent to-amber-500/[0.06] p-4 sm:p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-rose-600 dark:text-rose-300">Extra sandbox</div>

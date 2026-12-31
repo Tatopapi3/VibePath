@@ -16,6 +16,7 @@ import CodePlayground from "@/components/practice/CodePlayground";
 import { canAutoGrade, isRunnable } from "@/lib/practice/grade";
 import type { Lesson, LessonContent, QuizContent, ChallengeContent } from "@/lib/content/types";
 import SectionNav from "@/components/ui/SectionNav";
+import { PROVE_IT_GUIDE } from "@/lib/tutor/pageGuides";
 import ProveIt from "@/components/lesson/ProveIt";
 import { useProveSet } from "@/components/lesson/useProveSet";
 import { recordProven } from "@/lib/proveit/storage";
@@ -109,7 +110,7 @@ export default function LessonPage() {
     const cheat = { id: "cheat", title: "The cheat sheet is always here", say: ["Forgot a command? This button opens the cheat sheet right beside your work, so you never lose your place.", "And if something still does not make sense, ask me in the box. I can see this lesson."], selector: '[data-guide="cheat-button"]' };
     if (kind === "lesson") return { id: "lesson-cards", title: "How a lesson works", steps: [
       { id: "card", title: "Read one card at a time", say: ["Each lesson is a short stack of cards. Read a card, think about it, then move on. Nothing is graded yet, so there is no pressure.", "If a card has code, read it slowly: the code is the point of the card."], selector: '[data-guide="lesson-card"]' },
-      { id: "next", title: "Move forward when you are ready", say: ["Press Next when you are done with a card. On the very last card the button says Complete, and you get your XP."], selector: '[data-guide="lesson-next"]' },
+      { id: "next", title: "Move forward when you are ready", say: ["Press Next when you are done with a card. On the very last card the button says Prove it: a short check (a few questions, then a little code) that makes the lesson count and earns your XP."], selector: '[data-guide="lesson-next"]' },
       cheat,
     ] };
     if (kind === "quiz") return { id: "lesson-quiz", title: "How a quiz works", steps: [
@@ -124,7 +125,7 @@ export default function LessonPage() {
       cheat,
     ] };
   }, [kind]);
-  useGuide(guide, { auto: true, maxAuto: 2, delayMs: 1100, ready: !!lesson && !loading && !gate.show && gate.ready });
+  useGuide(proving && kind === "lesson" ? PROVE_IT_GUIDE : guide, { auto: true, maxAuto: 2, delayMs: 1100, ready: !!lesson && !loading && !gate.show && gate.ready });
 
   if (loading) {
     return (

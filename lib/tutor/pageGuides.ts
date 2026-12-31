@@ -40,6 +40,7 @@ export const JOURNEY_GUIDE: Guide = {
   title: "How the Journey works",
   steps: [
     { id: "what", title: "Your whole path in one list", say: ["The Journey is every lesson in order, so you can see how far you have come and what is next.", "Completed lessons are ticked. The next one is highlighted. Click any lesson to open it."], selector: "main" },
+    { id: "cheat", title: "Cheat sheet first", say: ["Open any language and the first row is its cheat sheet. Read it before the lessons: it is a short map of the code you will use, and I walk you through it."], selector: '[data-testid="journey-cheat"]' },
     { id: "next", title: "Not sure where to go?", say: ["Follow the highlighted lesson, or ask me \"what should I do next?\" and I will look at your progress and suggest one."] },
   ],
 };
@@ -49,6 +50,7 @@ export const PLAY_GUIDE: Guide = {
   title: "How Code Quest works",
   steps: [
     { id: "welcome", title: "Learn to code by playing", say: ["Code Quest teaches real Python or JavaScript through a game. You write the code, and the code decides what happens on screen.", "Start at the top. Each part is a little harder than the last, and it unlocks as you go."], selector: '[data-guide="play-start"]' },
+    { id: "cheat", title: "Cheat sheet first", say: ["Before the chests, read the cheat sheet for the language you picked. Every chest also opens it at the part it needs, so nothing is a surprise."], selector: '[data-guide="play-cheat"]' },
     { id: "stats", title: "Pick your language and see your score", say: ["Choose Python or JavaScript at the top-left. The same levels exist in both, so you can switch any time. The numbers show your streak, stars, chests opened and XP."], selector: '[data-guide="play-stats"]' },
     { id: "chests", title: "Treasure chests: learn first", say: ["Each chest teaches one idea: a short lesson, a small coding task, then a quiz. They are in order, and some game levels are locked until you open the chest that teaches what they use.", "Already comfortable with code? Use the Already coding? Unlock everything link."], selector: 'section[aria-label="Treasure room"]' },
     { id: "duel", title: "Duel Arena", say: ["Here you write the brain of a ninja called Kai. Your code decides each move in a fight. It is a fun way to learn if/else, loops, functions and more, one level at a time."], selector: 'section[aria-label="Duel Arena"]' },
@@ -72,7 +74,7 @@ export const CHEST_GUIDE: Guide = {
   id: "treasure-chest",
   title: "How a treasure chest works",
   steps: [
-    { id: "steps", title: "Four short steps", say: ["Open the chest, read the short lesson, prove it with a little code, then pass the quiz. The bar at the top shows where you are.", "In the quiz you may miss one question and still open the last lock."], selector: 'ol[aria-label="Chest progress"]' },
+    { id: "steps", title: "Five short steps", say: ["Open the chest, look at the cheat sheet, read the short lesson, prove it with a little code, then pass the quiz. The bar at the top shows where you are.", "In the quiz you may miss one question and still open the last lock."], selector: 'ol[aria-label="Chest progress"]' },
     { id: "cheat", title: "Need a reminder?", say: ["Every language has a cheat sheet with the commands in one place. It is in the Cheat sheets page, and I can walk you through it."], cta: { label: "Open the cheat sheets", href: "/cheatsheet" } },
   ],
 };
@@ -85,6 +87,7 @@ export const LAB_GUIDE: Guide = {
     { id: "editor", title: "The code", say: ["This is the whole game. It saves itself as you type, and with live reload on, the game restarts a moment after you stop typing. Press Cmd or Ctrl + Enter to run it right away."], selector: '[data-guide="split-left"]' },
     { id: "game", title: "The game", say: ["Click the game first, then use the keyboard (or the on-screen pad on a phone). If your code has a mistake, the error appears below the screen with the line number."], selector: '[role="application"]' },
     { id: "sliders", title: "Sliders", say: ["Numbers marked with the slider comment become sliders. Drag one and the game restarts with the new value, so you can feel what each number does without typing."], selector: '[data-guide="lab-sliders"]' },
+    { id: "break", title: "Break it", say: ["Below the game is a second sandbox with a scratch copy of your game. Press Break it on an experiment to make a mistake on purpose, then read what the error means in plain words.", "Reset to working version and Restore last working are always there, so you can never lose your game. The recommendations list gives you ideas for what to try next."], selector: '[data-guide="lab-break"]' },
     { id: "missions", title: "Missions and docs", say: ["Missions are small challenges from easy to hard. Some tick themselves when you reach the goal in the game. The Docs tab lists everything you can call, with a search box."], selector: '[data-guide="lab-side"]' },
   ],
 };
@@ -135,5 +138,16 @@ export const PROJECTS_GUIDE: Guide = {
     { id: "find", title: "Find and sort", say: ["Type a few words from the name or the idea to find a project. You can also sort by last edited, newest, or name."], selector: '[data-guide="projects-search"]' },
     { id: "card", title: "A project card", say: ["The preview is your app, running. Open continues in the builder from your newest version. History is saved there too, so you can always go back.", "Use the menu to rename, copy, share or delete. Deleted projects can be undone for a short while."], selector: '[data-guide="projects-card"]' },
     { id: "new", title: "Start something new", say: ["Press New app to build another one. It is saved here by itself as soon as it is ready."], selector: '[data-guide="projects-new"]' },
+  ],
+};
+
+export const PROVE_IT_GUIDE: Guide = {
+  id: "prove-it",
+  title: "How Prove it works",
+  steps: [
+    { id: "what", title: "Show you can use it", say: ["After every lesson you prove you can use what it taught. It is not a trap: it is how the idea sticks.", "First a few multiple-choice questions, then a couple of small coding questions with real tests."], selector: '[data-testid="prove-it"]' },
+    { id: "mc", title: "Questions first", say: ["Answer each one, and read the explanation even when you are right. You can miss one and still move on, and the answers change order if you try again."] },
+    { id: "code", title: "Then code", say: ["The coding questions run in the same sandbox as everywhere else. Press Check to run the tests, use Hints when you are stuck, and peek at a solution only as a last step (it lowers your stars).", "Every question is checked against a known-good solution before you see it."] },
+    { id: "skip", title: "Never stuck", say: ["You can re-read the lesson or skip for now. Skipping just means the lesson is not marked as proven yet, and you can come back any time."], selector: '[data-testid="prove-skip"]' },
   ],
 };

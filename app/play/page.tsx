@@ -107,7 +107,7 @@ export default function PlayHome() {
             </div>
             <div className="text-xs font-bold text-pink-500">{chestsOpened}/{CHESTS.length}</div>
           </div>
-          <div data-testid="play-cheat-first" className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-3">
+          <div data-testid="play-cheat-first" data-guide="play-cheat" className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-3">
             <span className="text-2xl" aria-hidden>📋</span>
             <div className="min-w-0 flex-1">
               <div className="text-xs font-black text-gray-900 dark:text-white">Start with the {lang === "python" ? "Python" : "JavaScript"} cheat sheet <span className="ml-1 text-[9px] font-black uppercase tracking-widest text-violet-600 dark:text-violet-300">Start here</span></div>
