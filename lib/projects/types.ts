@@ -51,6 +51,8 @@ export class ProjectError extends Error {
 export interface ProjectRepo {
   /** "account" = saved to the signed-in account; "local" = saved in this browser only */
   readonly kind: "account" | "local";
+  /** How many live projects this repo allows (the free plan). Shown in the usage meter; the account build also enforces it in the database. */
+  readonly limit: number;
   /** Newest first, without deleted ones. */
   list(): Promise<ProjectSummary[]>;
   get(id: string): Promise<Project | null>;

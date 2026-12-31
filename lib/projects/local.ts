@@ -5,10 +5,12 @@ import type { LocalIO } from "@/lib/sync/specs";
 import type { AppCurriculum, LessonProgress } from "@/lib/appcurriculum/types";
 import { normalizeCurriculum } from "@/lib/appcurriculum/validate";
 import { clampPrompt, clampTitle, codeTooBig, deriveTitle } from "./logic";
+import { FREE_PROJECT_LIMIT, limitMessage } from "./limits";
 import { MAX_VERSIONS, ProjectError, type NewProject, type Project, type ProjectLang, type ProjectRepo, type ProjectSummary, type ProjectVersion } from "./types";
 
 export const LOCAL_KEY = "vp-projects-v1";
-export const MAX_LOCAL_PROJECTS = 20;
+/** The same free-plan number the account build enforces, so the demo and guests mirror the real build. */
+export const MAX_LOCAL_PROJECTS = FREE_PROJECT_LIMIT;
 
 interface Stored extends Project { deletedAt?: number }
 
@@ -66,7 +68,7 @@ const summary = (p: Stored): ProjectSummary => ({
 const full = (p: Stored): Project => { const { deletedAt: _d, ...rest } = p; void _d; return { ...rest, hasCurriculum: !!p.curriculum }; };
 const newId = () => `l_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
-export function createLocalRepo(io: LocalIO, now: () => number = Date.now): ProjectRepo {
+export function createLocalRepo(io: LocalIO, now: () => number = Date.now, limit: number = FREE_PROJECT_LIMIT): ProjectRepo {
   const read = () => parseStored(io.get(LOCAL_KEY));
   /** Writes the list; if the browser is full, sheds the oldest history first, then the oldest versions, rather than losing work silently. */
   function write(list: Stored[]) {
@@ -90,13 +92,14 @@ export function createLocalRepo(io: LocalIO, now: () => number = Date.now): Proj
 
   const repo: ProjectRepo = {
     kind: "local",
+    limit,
     async list() { return live().sort((a, b) => b.updatedAt - a.updatedAt).map(summary); },
     async get(id) { const p = find(id); return p && p.deletedAt === undefined ? full(p) : null; },
     async create(input: NewProject) {
       if (codeTooBig(input.code)) throw new ProjectError("invalid", "This app is too large to save.");
       const all = read();
       if (input.hash) { const dup = all.find((p) => p.hash === input.hash && p.deletedAt === undefined); if (dup) return full(dup); }
-      if (all.filter((p) => p.deletedAt === undefined).length >= MAX_LOCAL_PROJECTS) throw new ProjectError("limit", `This browser keeps up to ${MAX_LOCAL_PROJECTS} projects. Sign in to keep more, or delete one.`);
+      if (all.filter((p) => p.deletedAt === undefined).length >= limit) throw new ProjectError("limit", limitMessage(limit));
       const t = now();
       const cur = input.curriculum ? normalizeCurriculum(input.curriculum, input.code) : null;
       const p: Stored = {
@@ -123,7 +126,10 @@ export function createLocalRepo(io: LocalIO, now: () => number = Date.now): Proj
       return repo.create({ title: clampTitle(`Copy of ${p.title}`), prompt: p.prompt, language: p.language, code: p.code, note: `Copy of ${p.title} (v${p.currentVersion})` });
     },
     async remove(id) { mutate(id, (p) => ({ ...p, deletedAt: now() })); },
-    async restore(id) { mutate(id, (p) => { const { deletedAt: _d, ...rest } = p; void _d; return rest; }); },
+    async restore(id) {
+      if (live().length >= limit) throw new ProjectError("limit", limitMessage(limit));   // Undo cannot sneak past the free-plan limit
+      mutate(id, (p) => { const { deletedAt: _d, ...rest } = p; void _d; return rest; });
+    },
     async purge(olderThanMs) { const t = now(); write(read().filter((p) => p.deletedAt === undefined || t - p.deletedAt < olderThanMs)); },
     async setSharing() { throw new ProjectError("invalid", "Sign in to share a project with a link."); },
     async setCurriculum(id, curriculum: AppCurriculum | null) { mutate(id, (p) => ({ ...p, curriculum, progress: curriculum ? p.progress : {}, hasCurriculum: !!curriculum })); },

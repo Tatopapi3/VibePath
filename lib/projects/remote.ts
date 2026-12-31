@@ -5,6 +5,7 @@ import { mergeLessonProgress } from "@/lib/sync/merge";
 import type { AppCurriculum, LessonProgress } from "@/lib/appcurriculum/types";
 import { normalizeCurriculum } from "@/lib/appcurriculum/validate";
 import { clampPrompt, clampTitle, codeTooBig, deriveTitle } from "./logic";
+import { FREE_PROJECT_LIMIT, limitMessage } from "./limits";
 import { MAX_VERSIONS, ProjectError, type NewProject, type Project, type ProjectLang, type ProjectRepo, type ProjectSummary } from "./types";
 
 type Row = {
@@ -23,7 +24,7 @@ function toError(e: unknown): ProjectError {
   const text = `${x.message ?? ""} ${x.details ?? ""}`;
   if (x.code === "40001" || /version_conflict/.test(text)) return new ProjectError("conflict", "This project changed on another device.");
   if (x.code === "P0002" || /project_not_found|PGRST116/.test(text) || x.code === "PGRST116") return new ProjectError("not_found", "That project no longer exists.");
-  if (/project_limit/.test(text)) return new ProjectError("limit", "You have reached the project limit. Delete one you no longer need to save a new one.");
+  if (/project_limit/.test(text)) return new ProjectError("limit", limitMessage());
   if (/Failed to fetch|NetworkError|network|fetch failed|Load failed/i.test(text)) return new ProjectError("offline", "You appear to be offline. Your app is still here; we will save it when you are back online.");
   if (x.code === "23514") return new ProjectError("invalid", "That doesn't fit the allowed size or format.");
   return new ProjectError("unknown", x.message || "Something went wrong saving your project.");
@@ -76,6 +77,7 @@ export function createRemoteRepo(supabase: SupabaseClient): ProjectRepo {
 
   const repo: ProjectRepo = {
     kind: "account",
+    limit: FREE_PROJECT_LIMIT,
     async list() {
       const { data, error } = await supabase.from("projects").select(SUMMARY_COLS).is("deleted_at", null).order("updated_at", { ascending: false }).limit(200);
       if (error) throw toError(error);
