@@ -10,6 +10,7 @@ import StartHere from "@/components/learn/StartHere";
 import { useGuide } from "@/lib/tutor/useGuide";
 import type { Guide } from "@/lib/tutor/store";
 import type { Language, Unit, Lesson } from "@/lib/content/types";
+import { getRecords } from "@/lib/proveit/storage";
 import SectionNav from "@/components/ui/SectionNav";
 
 const LANG_ICONS: Record<string, string> = {
@@ -35,6 +36,8 @@ export default function LearnPage() {
   const [loading, setLoading] = useState(true);
   const [languagesLoaded, setLanguagesLoaded] = useState(false);
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
+  const [proven, setProven] = useState<Record<string, { stars: number }>>({});
+  useEffect(() => { setProven(getRecords()); }, []);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [section, setSection] = useState<Section>("languages");
 
@@ -297,7 +300,7 @@ export default function LearnPage() {
                           </div>
                           <div className="flex items-center gap-2 flex-shrink-0">
                             {completedIds.has(lesson.id) && (
-                              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold" title="Completed">✓</span>
+                              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold" title={proven[lesson.id] ? `Proven, ${proven[lesson.id].stars} of 3 stars` : "Completed"}>✓{proven[lesson.id] ? <span className="ml-0.5 text-amber-500">{"★".repeat(proven[lesson.id].stars)}</span> : null}</span>
                             )}
                             <span className="text-[10px] text-yellow-600 dark:text-yellow-500 font-bold">+{lesson.xp_reward} XP</span>
                             <span className="text-gray-400 dark:text-gray-600 group-hover:text-gray-600 dark:group-hover:text-gray-400 transition-colors text-sm">→</span>

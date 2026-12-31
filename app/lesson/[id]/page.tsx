@@ -16,6 +16,9 @@ import CodePlayground from "@/components/practice/CodePlayground";
 import { canAutoGrade, isRunnable } from "@/lib/practice/grade";
 import type { Lesson, LessonContent, QuizContent, ChallengeContent } from "@/lib/content/types";
 import SectionNav from "@/components/ui/SectionNav";
+import ProveIt from "@/components/lesson/ProveIt";
+import { useProveSet } from "@/components/lesson/useProveSet";
+import { recordProven } from "@/lib/proveit/storage";
 
 type TryIt = Record<string, { lang: "python" | "javascript"; code: string[] }>;
 
@@ -33,6 +36,9 @@ export default function LessonPage() {
   const [tryIt, setTryIt] = useState<TryIt | null>(null);
   const [challengePassed, setChallengePassed] = useState(false);
   const [langSlug, setLangSlug] = useState<string | null>(null);
+  const [unitTitle, setUnitTitle] = useState("");
+  const [proving, setProving] = useState(false);
+  const [stars, setStars] = useState<number | null>(null);
 
   // Quiz "prove it" snippets are code-split: only quiz pages download them.
   useEffect(() => {
@@ -51,13 +57,14 @@ export default function LessonPage() {
       setLoading(false);
       return;
     }
-    supabase.from("lessons").select("*, units(languages(slug))").eq("id", id).single().then(
+    supabase.from("lessons").select("*, units(title, languages(slug))").eq("id", id).single().then(
       ({ data, error }) => {
         if (error) setLoadError(true);
         else {
-          const { units, ...row } = data as typeof data & { units?: { languages?: { slug?: string } | null } | null };
+          const { units, ...row } = data as typeof data & { units?: { title?: string; languages?: { slug?: string } | null } | null };
           setLesson(row as Lesson);
           setLangSlug(units?.languages?.slug ?? null);
+          setUnitTitle(units?.title ?? "");
         }
         setLoading(false);
       },
@@ -90,6 +97,10 @@ export default function LessonPage() {
   const gateEl = gate.show && gate.sheet && lesson ? (
     <CheatSheetGate sheet={gate.sheet} backTo={`/lesson/${lesson.id}`} lessonType={lesson.type} onSkip={gate.skip} onLater={gate.postpone} />
   ) : null;
+
+  // "Prove it" for reading lessons: the check is prepared while the learner reaches the last cards.
+  const totalCards = lesson?.type === "lesson" ? (lesson.content_json as LessonContent).cards.length : 0;
+  const prove = useProveSet(lesson, langSlug, unitTitle, lesson?.type === "lesson" && (proving || cardIndex >= Math.max(0, totalCards - 2)));
 
   // Then a short tutor walkthrough of how this kind of lesson works (the first couple of times).
   const kind = lesson?.type;
@@ -146,7 +157,22 @@ export default function LessonPage() {
     const isLast = cardIndex === cards.length - 1;
 
     if (done) {
-      return <CompletionScreen lesson={lesson} onBack={() => router.push("/learn")} />;
+      return <CompletionScreen lesson={lesson} stars={stars} onBack={() => router.push("/learn")} />;
+    }
+
+    if (proving) {
+      return (
+        <PageShell lesson={lesson} slug={langSlug} gate={gateEl}>
+          <ProveIt
+            lesson={lesson}
+            state={prove}
+            langName={langSlug ?? "code"}
+            onReread={() => { setProving(false); setCardIndex(0); }}
+            onSkip={() => router.push("/learn")}
+            onProven={(s, source, counted) => { if (counted) { recordProven(lesson.id, { stars: s, source }); setStars(s); } setDone(true); }}
+          />
+        </PageShell>
+      );
     }
 
     return (
@@ -171,9 +197,9 @@ export default function LessonPage() {
         <div className="flex justify-between">
           <button onClick={() => setCardIndex((i) => i - 1)} disabled={cardIndex === 0}
             className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white disabled:opacity-30 px-4 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors">← Back</button>
-          <button data-guide="lesson-next" onClick={() => isLast ? setDone(true) : setCardIndex((i) => i + 1)}
+          <button data-guide="lesson-next" data-testid="lesson-next" onClick={() => isLast ? setProving(true) : setCardIndex((i) => i + 1)}
             className="text-sm font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white px-6 py-2.5 rounded-xl transition-all">
-            {isLast ? "Complete ✓" : "Next →"}
+            {isLast ? "Prove it →" : "Next →"}
           </button>
         </div>
       </PageShell>
@@ -322,7 +348,7 @@ function PageShell({ lesson, slug, gate, children }: { lesson: Lesson; slug: str
   );
 }
 
-function CompletionScreen({ lesson, score, total, onBack }: { lesson: Lesson; score?: number; total?: number; onBack: () => void }) {
+function CompletionScreen({ lesson, score, total, stars, onBack }: { lesson: Lesson; score?: number; total?: number; stars?: number | null; onBack: () => void }) {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col items-center justify-center px-4 text-center">
       <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-violet-500/20 to-fuchsia-600/20 border border-violet-500/20 flex items-center justify-center text-4xl mb-6">🎉</div>
@@ -330,6 +356,7 @@ function CompletionScreen({ lesson, score, total, onBack }: { lesson: Lesson; sc
         {score !== undefined ? `${score}/${total} Correct!` : "Lesson Complete!"}
       </h2>
       <p className="text-gray-500 dark:text-gray-400 text-sm mb-2">{lesson.title}</p>
+      {stars ? <div className="text-2xl tracking-widest mb-2" aria-label={`Proven with ${stars} of 3 stars`}>{[1, 2, 3].map((n) => <span key={n} className={n <= stars ? "text-amber-400" : "text-gray-300 dark:text-gray-700"}>★</span>)}</div> : null}
       <div className="flex items-center gap-4 mb-8">
         <span className="text-yellow-600 dark:text-yellow-400 font-bold">+{lesson.xp_reward} XP</span>
         <span className="text-amber-600 dark:text-amber-400 font-bold">+{lesson.coin_reward} coins</span>
