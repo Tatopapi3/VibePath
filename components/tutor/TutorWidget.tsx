@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { getDeviceId } from "@/lib/deviceId";
 import { useTutorStore } from "@/lib/tutor/store";
+import { SECTIONS, effectiveContext, headerLine } from "@/lib/tutor/sections";
 import GuidePanel from "./GuidePanel";
 
 interface Msg {
@@ -18,30 +20,6 @@ interface Convo {
   context_label: string | null;
   updated_at: string;
 }
-
-const CONTEXT_LABEL: Record<string, string> = {
-  build: "App Builder",
-  lesson: "Lesson",
-  learn: "Curriculum",
-  practice: "Practice",
-  play: "Code Quest",
-  journey: "Journey",
-  roadmap: "AI Engineer roadmap",
-  cheatsheet: "Cheat sheet",
-  generic: "",
-};
-
-const SUGGESTIONS: Record<string, string[]> = {
-  build: ["Explain the code in my preview", "What does this JavaScript do?", "How would I add a dark mode toggle?"],
-  lesson: ["Explain this a different way", "Give me another example", "Quiz me on this"],
-  practice: ["I'm stuck — give me a hint", "Why is my answer wrong?", "Explain the concept behind this"],
-  play: ["Give me a hint without the answer", "Why did my ninja stop?", "What does a loop do?"],
-  learn: ["What should I learn first?", "What's the difference between HTML and CSS?", "How long until I can build my own app?"],
-  journey: ["What should I focus on next?", "Explain where I am in the journey"],
-  roadmap: ["Explain this like I'm new to it", "Quiz me with one interview question", "What should I build to practice this?"],
-  cheatsheet: ["Explain this section like I'm new", "Which of these do I need first?", "Quiz me on this section"],
-  generic: ["How do I start learning to code?", "What's a variable?", "Explain functions simply"],
-};
 
 /** Split assistant text into prose / fenced-code segments for light rendering. */
 function renderContent(text: string) {
@@ -86,6 +64,10 @@ export default function TutorWidget() {
   const pageGuide = useTutorStore((s) => s.pageGuide);
   const startGuide = useTutorStore((s) => s.startGuide);
   const docked = open && !!guide;
+  const pathname = usePathname();
+  const epoch = useTutorStore((s) => s.epoch);
+  const eff = effectiveContext(context, pathname);
+  const sectionInfo = SECTIONS[eff.section];
 
   const [view, setView] = useState<"chat" | "history">("chat");
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -104,6 +86,17 @@ export default function TutorWidget() {
       return null;
     }
   }, []);
+
+  // Entering another section starts a fresh chat there: the last section's answers (and quick actions) don't belong here.
+  const firstEpoch = useRef(epoch);
+  useEffect(() => {
+    if (firstEpoch.current === epoch) return;
+    firstEpoch.current = epoch;
+    setMessages([]);
+    setConvoId(null);
+    setView("chat");
+    setInput("");
+  }, [epoch]);
 
   // Load history when the panel opens.
   useEffect(() => {
@@ -154,7 +147,7 @@ export default function TutorWidget() {
         .eq("id", id);
     } else {
       const { data } = await sb.from("tutor_conversations")
-        .insert({ device_id: getDeviceId(), title, context_label: CONTEXT_LABEL[context.kind] || null, messages: next })
+        .insert({ device_id: getDeviceId(), title, context_label: eff.label || null, messages: next })
         .select("id")
         .single();
       if (data?.id) setConvoId(data.id as string);
@@ -173,7 +166,7 @@ export default function TutorWidget() {
       const res = await fetch("/api/tutor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: base, context: guide?.steps[stepIndex]?.context ? { ...context, ...guide.steps[stepIndex].context } : context }),
+        body: JSON.stringify({ messages: base, context: { ...(guide?.steps[stepIndex]?.context ? { ...context, ...guide.steps[stepIndex].context } : context), kind: eff.kind, section: eff.label } }),
       });
       if (!res.ok || !res.body) {
         const err = await res.json().catch(() => null);
@@ -219,8 +212,8 @@ export default function TutorWidget() {
     }
   }
 
-  const label = CONTEXT_LABEL[context.kind];
-  const suggestions = SUGGESTIONS[context.kind] ?? SUGGESTIONS.generic;
+  const label = eff.label;
+  const suggestions = sectionInfo.suggestions;
 
   if (!open) {
     return (
@@ -251,7 +244,7 @@ export default function TutorWidget() {
           <span className="text-base">🎓</span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-bold text-gray-900 dark:text-white leading-tight">Tutor</p>
-            {label && <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate">{context.title ? `${label} · ${context.title}` : label}</p>}
+            {label && <p data-testid="tutor-section" className="text-[11px] text-gray-500 dark:text-gray-400 truncate">{headerLine(label, context.title)}</p>}
           </div>
           <button
             onClick={() => setView(view === "history" ? "chat" : "history")}
@@ -298,10 +291,7 @@ export default function TutorWidget() {
                 <p className="text-[11px] text-gray-400 dark:text-gray-500 text-center pt-1">Ask me anything about this part below, or press Next.</p>
               ) : messages.length === 0 ? (
                 <div className="pt-6">
-                  <p className="text-sm text-gray-700 dark:text-gray-300 font-medium mb-1">Hi! I&apos;m your tutor.</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
-                    Ask me anything about {label ? label.toLowerCase() : "what you're learning"} — concepts, errors, or where to go next.
-                  </p>
+                  <p data-testid="tutor-hello" className="text-sm text-gray-700 dark:text-gray-300 font-medium mb-4">{sectionInfo.hello}</p>
                   {pageGuide && (
                     <button
                       onClick={() => startGuide(pageGuide)}

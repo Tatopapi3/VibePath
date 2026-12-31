@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
 import { PRACTICE_GUIDE } from "@/lib/tutor/pageGuides";
 import QuizDrill, { type DrillQuestion } from "@/components/practice/QuizDrill";
@@ -12,6 +9,7 @@ import CodePlayground, { type PlaygroundChallenge } from "@/components/practice/
 import { isRunnable, type PracticeLang } from "@/lib/practice/grade";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import type { ChallengeContent, QuizContent } from "@/lib/content/types";
+import SectionNav from "@/components/ui/SectionNav";
 
 type Mode = "menu" | "drill" | "play";
 
@@ -127,24 +125,7 @@ export default function PracticePage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
-      <nav className="flex items-center justify-between px-6 py-3.5 border-b border-black/5 dark:border-white/5 sticky top-0 z-20 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-xs font-bold text-white">V</div>
-            <span className="font-bold text-gray-900 dark:text-white text-sm">VibePath</span>
-          </Link>
-          <span className="text-gray-300 dark:text-gray-700">/</span>
-          <span className="text-gray-500 dark:text-gray-400 text-sm">Practice</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link href="/journey" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Journey</Link>
-          <Link href="/roadmap" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Roadmap</Link>
-          <Link href="/learn" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Curriculum</Link>
-          <Link href="/build" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Builder</Link>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav current="practice" section="Practice" back={{ href: "/learn", label: "Curriculum" }} />
 
       <main className="flex-1 max-w-3xl mx-auto w-full px-4 py-6">
         {loadError ? (

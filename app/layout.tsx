@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import TutorMount from "@/components/tutor/TutorMount";
+import NavTracker from "@/components/ui/NavTracker";
 import SyncRunner from "@/components/auth/SyncRunner";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white antialiased" suppressHydrationWarning>
         {children}
+        <NavTracker />
         <TutorMount />
         <SyncRunner />
       </body>

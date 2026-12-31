@@ -9,19 +9,18 @@ import ShareMenu from "@/components/build/ShareMenu";
 import PromptTips from "@/components/build/PromptTips";
 import { addVersion, restoreVersion, undoTarget, type AppVersion } from "@/lib/builder/versions";
 import { decodeApp, tokenFromHash } from "@/lib/builder/share";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 import { EXAMPLE_PROMPTS } from "@/lib/prompts";
 import { PREVIEW_STORAGE_SHIM, addCrossOriginToExternalScripts } from "@/lib/previewShim";
 import { TRUNCATION_MARKER } from "@/lib/truncationMarker";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
-import { isFull } from "@/lib/mode";
+import { } from "@/lib/mode";
 import { useProjectRepo } from "@/lib/projects/useProjectRepo";
 import { useBuilderProject } from "@/lib/projects/useBuilderProject";
 import { versionsToBuilder } from "@/lib/projects/logic";
 import SaveChip from "@/components/projects/SaveChip";
 import { BUILD_DONE_GUIDE, BUILD_START_GUIDE } from "@/lib/tutor/pageGuides";
+import SectionNav from "@/components/ui/SectionNav";
 
 type Phase = "choose" | "simple" | "prd" | "generating" | "done" | "error";
 type Tab = "preview" | "code";
@@ -317,29 +316,15 @@ export default function BuildPage() {
   return (
     <div className="h-screen bg-white dark:bg-gray-950 flex flex-col">
       {/* Nav */}
-      <nav className="flex items-center justify-between px-6 py-3.5 border-b border-black/5 dark:border-white/5 flex-shrink-0">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-xs font-bold text-white">V</div>
-            <span className="font-bold text-gray-900 dark:text-white text-sm">VibePath</span>
-          </Link>
-          <span className="text-gray-300 dark:text-gray-700">/</span>
-          <span className="text-gray-500 dark:text-gray-400 text-sm">Builder</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link href="/journey" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Journey</Link>
-          <Link href="/roadmap" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Roadmap</Link>
-          <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>
-          <Link href="/practice" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Practice</Link>
-          {isFull() && <Link href="/projects" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">My Projects</Link>}
-          <Link href="/learn" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Go to Learning →</Link>
-          <GuideButton />
-          {(phase === "done" || phase === "error") && (
-            <button onClick={handleNewApp} className="text-xs bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-gray-900 dark:text-white px-3 py-1.5 rounded-lg transition-colors font-medium">+ New App</button>
-          )}
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav
+        current="build"
+        section="Builder"
+        sticky={false}
+        back={{ href: "/" }}
+        actions={(phase === "done" || phase === "error") && (
+          <button onClick={handleNewApp} className="text-xs bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-gray-900 dark:text-white px-3 py-1.5 rounded-lg transition-colors font-medium">+ New App</button>
+        )}
+      />
 
       {openError && (
         <div role="alert" className="px-6 py-2 text-xs bg-rose-500/10 text-rose-700 dark:text-rose-300 border-b border-rose-500/20 flex items-center gap-3">

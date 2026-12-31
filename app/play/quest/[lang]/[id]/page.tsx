@@ -3,8 +3,6 @@
 import { useCallback } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
 import { QUEST_GUIDE } from "@/lib/tutor/pageGuides";
 import LessonSteps from "@/components/play/LessonSteps";
@@ -18,6 +16,7 @@ import { levelLock } from "@/lib/play/path";
 import { ACTS, REALMS, levelById, levelsOf, type Lang } from "@/lib/play/quest";
 import { usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
+import SectionNav from "@/components/ui/SectionNav";
 
 export default function QuestPage() {
   const params = useParams<{ lang: string; id: string }>();
@@ -106,15 +105,7 @@ export default function QuestPage() {
 function Shell({ children, xp, lang }: { children: React.ReactNode; xp: number; lang?: string }) {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
-      <nav className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-black/5 dark:border-white/5">
-        <Link href="/play" className="flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-violet-500">← Adventure map</Link>
-        <div className="flex items-center gap-3 text-xs font-bold">
-          {lang && <span className="px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-300">{lang}</span>}
-          <span className="text-violet-500">⚡ {xp} XP</span>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav current="play" section="Code Quest" back={{ href: "/play", label: "Adventure map" }} crumbs={[{ label: "Level" }]} actions={<>{lang && <span className="px-2.5 py-1 rounded-full bg-violet-500/10 text-xs font-bold text-violet-600 dark:text-violet-300">{lang}</span>}<span className="text-xs font-bold text-violet-500">⚡ {xp} XP</span></>} />
       {children}
     </div>
   );

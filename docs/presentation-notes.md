@@ -70,7 +70,7 @@ See the home page. At last count: Python 11 units, JavaScript 16 units, every un
 - **Touch controls** (`components/play/lab/LabTouchPad.tsx`, logic in `lib/play/labpad.ts`): shown only for `(pointer: coarse)`. A d-pad (slide the thumb for diagonals) plus A = Space and B = Enter, multi-touch safe (a key is released only when the last finger lets go), `touch-action: none` so nothing scrolls or zooms, and keys are released on cancel, blur and hide. The game and pad stay pinned to the top of a phone screen while the console, missions and docs scroll under them. Unit tests cover the key mapping and multi-finger rules; a Playwright run with real touch events checks it on a 390 x 844 phone.
 - The landing page's Code Quest section now describes the 20-level story arena, the lesson-chest ladder and the Forge, and has a Game Lab showcase.
 
-## Roadmaps (AI Engineer, folded in from ai-engineer-roadmap)
+## AI Roadmap (AI Engineer track, folded in from ai-engineer-roadmap)
 - `/roadmap` lists tracks; `/roadmap/ai-engineer` is the overview (phases, weeks, progress, "continue"); `/roadmap/ai-engineer/<week>/<day>` is one lesson (markdown, resources, interview tip, mark done, prev/next). All 70 lesson pages are statically generated; lesson bodies are rendered on the server so the overview and the browser bundle stay small.
 - Data: `lib/roadmap/ai-engineer.ts`. Tracks: `lib/roadmap/tracks.ts` (add the AI Product Engineer weeks as a new file and a `live` entry). Progress is localStorage (`vp-roadmap-v1`), same no-login model as Code Quest.
 - The old standalone coach API was dropped: the existing VibePath tutor takes a new `roadmap` context (the day's lesson) with the original coach prompt (quiz with exactly one question, under ~180 words, never invent links).

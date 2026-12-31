@@ -2,16 +2,15 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { isFull } from "@/lib/mode";
+import { } from "@/lib/mode";
 import { createClient } from "@/lib/supabase/client";
 import { fetchCompletedLessonIds } from "@/lib/sync/lessons";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
-import GuideButton from "@/components/tutor/GuideButton";
 import StartHere from "@/components/learn/StartHere";
 import { useGuide } from "@/lib/tutor/useGuide";
 import type { Guide } from "@/lib/tutor/store";
 import type { Language, Unit, Lesson } from "@/lib/content/types";
+import SectionNav from "@/components/ui/SectionNav";
 
 const LANG_ICONS: Record<string, string> = {
   python: "🐍", javascript: "⚡", typescript: "🔷", html: "🌐",
@@ -150,27 +149,12 @@ export default function LearnPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
       {/* Nav */}
-      <nav className="flex items-center justify-between px-6 py-3.5 border-b border-black/5 dark:border-white/5 sticky top-0 z-20 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-xs font-bold text-white">V</div>
-            <span className="font-bold text-gray-900 dark:text-white text-sm">VibePath</span>
-          </Link>
-          <span className="text-gray-300 dark:text-gray-700">/</span>
-          <span className="text-gray-500 dark:text-gray-400 text-sm">Learn</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link href="/learn/my-app" className="text-xs font-bold text-fuchsia-600 dark:text-fuchsia-300 hover:text-fuchsia-500 transition-colors">My apps</Link>
-          <Link href="/journey" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Journey</Link>
-          {isFull() && <Link href="/projects" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">My Projects</Link>}
-          <Link href="/roadmap" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Roadmap</Link>
-          <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>
-          <Link href="/practice" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Practice</Link>
-          <Link href="/build" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">← Builder</Link>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav
+        current="learn"
+        section="Learn"
+        back={{ href: "/build", label: "Builder" }}
+        actions={<Link href="/learn/my-app" className="text-xs font-bold text-fuchsia-600 dark:text-fuchsia-300 hover:text-fuchsia-500 transition-colors">My apps</Link>}
+      />
 
       {/* Section switch + language tabs */}
       <div className="border-b border-black/5 dark:border-white/5 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm sticky top-[53px] z-10">

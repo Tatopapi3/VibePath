@@ -5,8 +5,6 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { recordLesson } from "@/lib/sync/lessons";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import { useGuide } from "@/lib/tutor/useGuide";
 import type { Guide } from "@/lib/tutor/store";
@@ -17,6 +15,7 @@ import QuizWorkspace from "@/components/practice/QuizWorkspace";
 import CodePlayground from "@/components/practice/CodePlayground";
 import { canAutoGrade, isRunnable } from "@/lib/practice/grade";
 import type { Lesson, LessonContent, QuizContent, ChallengeContent } from "@/lib/content/types";
+import SectionNav from "@/components/ui/SectionNav";
 
 type TryIt = Record<string, { lang: "python" | "javascript"; code: string[] }>;
 
@@ -310,17 +309,13 @@ export default function LessonPage() {
 function PageShell({ lesson, slug, gate, children }: { lesson: Lesson; slug: string | null; gate: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
-      <nav className="flex items-center gap-3 px-6 py-3.5 border-b border-black/5 dark:border-white/5 sticky top-0 z-10 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm">
-        <Link href="/learn" className="text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors text-sm">← Back</Link>
-        <span className="text-gray-300 dark:text-gray-700">/</span>
-        <span className="text-gray-900 dark:text-white text-sm font-semibold truncate">{lesson.title}</span>
-        <div className="ml-auto flex items-center gap-2">
-          <span className="text-[10px] font-bold text-yellow-600 dark:text-yellow-500">+{lesson.xp_reward} XP</span>
-          <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">+{lesson.coin_reward} coins</span>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav
+        current="learn"
+        section="Learn"
+        back={{ href: "/learn", label: "Curriculum" }}
+        crumbs={[{ label: lesson.title }]}
+        actions={<><span className="hidden sm:inline text-[10px] font-bold text-yellow-600 dark:text-yellow-500">+{lesson.xp_reward} XP</span><span className="hidden sm:inline text-[10px] font-bold text-amber-600 dark:text-amber-400">+{lesson.coin_reward} coins</span></>}
+      />
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-8">{gate ?? children}</main>
       {!gate && <CheatSheetDrawer slug={slug} />}
     </div>

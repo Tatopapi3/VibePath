@@ -19,6 +19,8 @@ interface PageContext {
   kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "cheatsheet" | "generic";
   title?: string;
   detail?: string;
+  /** The app section the learner is in right now (for example "AI Roadmap"): the tutor must stay in it. */
+  section?: string;
 }
 
 const BASE_SYSTEM = `You are the VibePath tutor — a warm, encouraging coding teacher for people learning to build apps.
@@ -30,6 +32,11 @@ Style:
 - If they paste an error, explain what it means in plain language, then the fix.
 - Never be condescending. It's fine to say "great question".
 - Keep answers focused; a few sentences to a few short paragraphs unless they ask for depth.`;
+
+function sectionLine(ctx?: PageContext): string {
+  const label = typeof ctx?.section === "string" ? ctx.section.replace(/[^\w &'·-]/g, "").slice(0, 40).trim() : "";
+  return label ? `\n\nThe learner is currently in the "${label}" section of VibePath. Answer for this section, and do not refer to other sections' pages as if they were on screen.` : "";
+}
 
 function contextBlock(ctx?: PageContext): string {
   if (!ctx || ctx.kind === "generic") return "";
@@ -52,7 +59,7 @@ function contextBlock(ctx?: PageContext): string {
     return `\n\nThe learner is in the Practice area (quiz drills and a code playground). Help them reason it out — nudge toward the answer rather than just handing it over.`;
   }
   if (ctx.kind === "roadmap") {
-    return `\n\nThe learner is on a day of the AI Engineer roadmap (a build-first path to shipping production AI). You are the coach for this day${
+    return `\n\nThe learner is on a day of the AI Roadmap, the AI Engineer track (a build-first path to shipping production AI). You are the coach for this day${
       ctx.title ? `: "${ctx.title}"` : ""
     }. Stay grounded in the lesson below. If they ask something outside it, answer briefly and point back to today's topic. Never invent links, libraries or version numbers; if you aren't sure, say so.
 Be direct and concrete, like a good senior teammate: short paragraphs, a tiny code snippet when it helps, one next step rather than a list of ten. Keep replies under about 180 words unless they ask for depth.
@@ -65,8 +72,11 @@ If they ask to be quizzed, ask exactly ONE interview-style question about today'
       ctx.detail ? `\n\n--- WHAT IS ON THEIR SCREEN ---\n${ctx.detail.slice(0, 6000)}` : ""
     }`;
   }
-  if (ctx.kind === "learn" || ctx.kind === "journey") {
-    return `\n\nThe learner is browsing the curriculum. Help them figure out what to study next and answer questions about concepts.`;
+  if (ctx.kind === "journey") {
+    return `\n\nThe learner is on the Journey page, which lists every lesson in order with their progress. Help them decide what to do next.`;
+  }
+  if (ctx.kind === "learn") {
+    return `\n\nThe learner is browsing the curriculum (or their saved projects). Each language starts with its cheat sheet. Help them figure out what to study next and answer questions about concepts.`;
   }
   return "";
 }
@@ -110,7 +120,7 @@ export async function POST(req: Request) {
     stream = anthropic.messages.stream({
       model: MODEL,
       max_tokens: 1200,
-      system: BASE_SYSTEM + contextBlock(body.context) + grounding,
+      system: BASE_SYSTEM + sectionLine(body.context) + contextBlock(body.context) + grounding,
       messages,
     });
   } catch (err) {

@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
 import { CHEST_GUIDE } from "@/lib/tutor/pageGuides";
 import PixelChest from "@/components/play/PixelChest";
@@ -16,6 +14,7 @@ import { chestLock } from "@/lib/play/path";
 import type { Lang } from "@/lib/play/quest";
 import { chestKey, usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
+import SectionNav from "@/components/ui/SectionNav";
 
 type Stage = "closed" | "opening" | "lesson" | "code" | "quiz" | "loot";
 
@@ -312,18 +311,7 @@ function RichInline({ text }: { text: string }) {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
-      <nav className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-black/5 dark:border-white/5">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-sm font-bold text-white">V</div>
-          <span className="font-bold text-gray-900 dark:text-white tracking-tight">VibePath</span>
-        </Link>
-        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-          <Link href="/play" className="hover:text-gray-900 dark:hover:text-white">Play</Link>
-          <Link href="/learn" className="hover:text-gray-900 dark:hover:text-white">Learn</Link>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav current="play" section="Code Quest" back={{ href: "/play", label: "Adventure map" }} crumbs={[{ label: "Treasure chest" }]} />
       {children}
     </div>
   );

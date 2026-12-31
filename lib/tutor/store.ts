@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { sectionFor, type SectionKey } from "./sections";
 
 export interface TutorContext {
   kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "cheatsheet" | "generic";
@@ -43,6 +44,13 @@ interface TutorState {
   /** The "walk me through this page" guide the current page offers. */
   pageGuide: Guide | null;
   setPageGuide: (g: Guide | null) => void;
+  /** Pathname the running walkthrough was started on (a walkthrough belongs to one page). */
+  guidePath: string | null;
+  /** The section the tutor is currently in, and a counter that bumps whenever the section changes (the chat resets on it). */
+  section: SectionKey;
+  epoch: number;
+  /** Called by TutorMount on every navigation: ends a walkthrough from another page and starts a fresh chat in a new section. */
+  enterRoute: (pathname: string) => void;
   startGuide: (g: Guide, at?: number) => void;
   goStep: (i: number) => void;
   nextStep: () => void;
@@ -60,9 +68,21 @@ export const useTutorStore = create<TutorState>((set, get) => ({
   stepIndex: 0,
   pageGuide: null,
   setPageGuide: (pageGuide) => set({ pageGuide }),
+  guidePath: null,
+  section: "home",
+  epoch: 0,
+  enterRoute: (pathname) => {
+    const { guide, guidePath, section, epoch } = get();
+    const next = sectionFor(pathname).key;
+    const patch: Partial<TutorState> = {};
+    // A walkthrough that started on this very page (the cheat-sheet walkthrough opens right after arriving) stays; any other ends.
+    if (guide && guidePath !== pathname) { patch.guide = null; patch.stepIndex = 0; patch.guidePath = null; patch.open = false; }
+    if (next !== section) { patch.section = next; patch.epoch = epoch + 1; }
+    if (Object.keys(patch).length) set(patch);
+  },
   startGuide: (guide, at = 0) => {
     const i = Math.max(0, Math.min(at, guide.steps.length - 1));
-    set({ guide, stepIndex: i, open: true });
+    set({ guide, stepIndex: i, open: true, guidePath: typeof window !== "undefined" ? window.location.pathname : null });
     guide.onStep?.(i, guide.steps[i]);
   },
   goStep: (i) => {
@@ -81,7 +101,7 @@ export const useTutorStore = create<TutorState>((set, get) => ({
   prevStep: () => get().goStep(get().stepIndex - 1),
   endGuide: (completed = false) => {
     const { guide } = get();
-    set({ guide: null, stepIndex: 0 });
+    set({ guide: null, stepIndex: 0, guidePath: null });
     if (completed) guide?.onDone?.();
   },
 }));

@@ -91,16 +91,16 @@ export const LAB_GUIDE: Guide = {
 
 export const ROADMAP_INDEX_GUIDE: Guide = {
   id: "roadmap-index",
-  title: "How roadmaps work",
+  title: "How the AI Roadmap works",
   steps: [
-    { id: "what", title: "A path, not a pile of videos", say: ["A roadmap is a week-by-week plan with one focused task a day and a checkpoint at the end of each phase. Pick the one that matches the job you want."], selector: '[data-guide="roadmap-cards"]' },
+    { id: "what", title: "A path, not a pile of videos", say: ["The AI Roadmap is a week-by-week plan with one focused task a day and a checkpoint at the end of each phase. Pick the one that matches the job you want."], selector: '[data-guide="roadmap-cards"]' },
     { id: "more", title: "More coming", say: ["The AI Engineer roadmap is ready now. The AI Product Engineer roadmap is on its way."] },
   ],
 };
 
 export const ROADMAP_TRACK_GUIDE: Guide = {
   id: "roadmap-track",
-  title: "How the roadmap works",
+  title: "How this AI Roadmap track works",
   steps: [
     { id: "progress", title: "Your progress", say: ["This bar tracks the lessons you have finished. The big button always jumps to your next lesson, so you never have to wonder where you stopped."], selector: '[data-guide="roadmap-progress"]' },
     { id: "phases", title: "Phases", say: ["The coloured chips jump to each phase of the journey, from foundations to getting hired."], selector: '[aria-label="Jump to a phase"]' },
@@ -110,7 +110,7 @@ export const ROADMAP_TRACK_GUIDE: Guide = {
 
 export const ROADMAP_DAY_GUIDE: Guide = {
   id: "roadmap-day",
-  title: "How a roadmap day works",
+  title: "How an AI Roadmap day works",
   steps: [
     { id: "lesson", title: "Today's lesson", say: ["Start with the task at the top, then read the lesson. It is written to be done in an hour or two, not rushed."], selector: '[data-guide="roadmap-lesson"]' },
     { id: "resources", title: "Resources and the interview tip", say: ["The links go deeper if you want more. The interview tip is how to explain this topic out loud, which is what interviewers actually ask."], selector: '[aria-label="Resources"]' },

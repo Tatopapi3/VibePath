@@ -1,9 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
 import { LAB_GUIDE } from "@/lib/tutor/pageGuides";
 import CodeEditor from "@/components/play/CodeEditor";
@@ -20,6 +17,7 @@ import { runPyScript } from "@/lib/play/engine";
 import { usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import type { Lang } from "@/lib/play/quest";
+import SectionNav from "@/components/ui/SectionNav";
 
 const K = {
   code: (l: Lang, g: string) => `vp-lab-v2:code:${l}:${g}`,
@@ -245,14 +243,7 @@ export default function GameLab() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
-      <nav className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-black/5 dark:border-white/5">
-        <Link href="/play" className="flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-violet-500">← Adventure map</Link>
-        <div className="flex items-center gap-3 text-xs font-bold">
-          <span className="text-violet-500">⚡ {progress.xp} XP</span>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav current="play" section="Code Quest" back={{ href: "/play", label: "Adventure map" }} crumbs={[{ label: "Game Lab" }]} actions={<span className="text-xs font-bold text-violet-500">⚡ {progress.xp} XP</span>} />
 
       <main className="max-w-[92rem] mx-auto px-4 sm:px-6 py-6">
         <div className="flex flex-wrap items-end justify-between gap-3">

@@ -5,7 +5,7 @@ import RoadmapGuide from "@/components/roadmap/RoadmapGuide";
 import { TRACKS, studyDays } from "@/lib/roadmap/tracks";
 
 export const metadata: Metadata = {
-  title: "Roadmaps | VibePath",
+  title: "AI Roadmap | VibePath",
   description: "Build-first learning paths: one focused task a day, checkpoints, and a coach on every lesson. Start with the 14-week AI Engineer roadmap.",
 };
 
@@ -15,7 +15,7 @@ export default function RoadmapIndex() {
       <RoadmapNav />
       <RoadmapGuide kind="index" />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10 pb-24">
-        <p className="inline-block text-[11px] font-bold uppercase tracking-widest text-violet-700 dark:text-violet-300 bg-violet-500/10 border border-violet-500/25 rounded-full px-3 py-1">Roadmaps</p>
+        <p className="inline-block text-[11px] font-bold uppercase tracking-widest text-violet-700 dark:text-violet-300 bg-violet-500/10 border border-violet-500/25 rounded-full px-3 py-1">AI Roadmap</p>
         <h1 className="mt-4 text-4xl sm:text-5xl font-black tracking-tight text-gray-900 dark:text-white leading-[1.05]">
           Pick a path. <span className="bg-gradient-to-r from-violet-500 to-fuchsia-500 bg-clip-text text-transparent">Build your way through it.</span>
         </h1>
