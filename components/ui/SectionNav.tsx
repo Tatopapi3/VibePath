@@ -55,28 +55,31 @@ export default function SectionNav({
             <span className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-600 text-xs font-bold text-white">V</span>
             <span className="hidden font-bold text-gray-900 dark:text-white sm:inline">VibePath</span>
           </Link>
+          {/* the trail needs room: with the tutor docked beside the page it gives way to the links */}
+          <div className="hidden min-w-0 items-center gap-2 @4xl:flex">
           {section && (
-            <>
-              <span className="text-gray-300 dark:text-gray-700">/</span>
-              {crumbs.length === 0 ? <span className="truncate font-semibold text-gray-700 dark:text-gray-200" aria-current="page">{section}</span> : <span className="truncate text-gray-500 dark:text-gray-400">{section}</span>}
-            </>
-          )}
-          {crumbs.map((c, i) => (
-            <span key={`${c.label}-${i}`} className="flex min-w-0 items-center gap-2">
-              <span className="text-gray-300 dark:text-gray-700">/</span>
-              {c.href && i < crumbs.length - 1 ? <Link href={c.href} className="truncate text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">{c.label}</Link> : <span className="truncate font-semibold text-gray-700 dark:text-gray-200" aria-current={i === crumbs.length - 1 ? "page" : undefined}>{c.label}</span>}
-            </span>
-          ))}
+              <>
+                <span className="text-gray-300 dark:text-gray-700">/</span>
+                {crumbs.length === 0 ? <span className="truncate font-semibold text-gray-700 dark:text-gray-200" aria-current="page">{section}</span> : <span className="truncate text-gray-500 dark:text-gray-400">{section}</span>}
+              </>
+            )}
+            {crumbs.map((c, i) => (
+              <span key={`${c.label}-${i}`} className="flex min-w-0 items-center gap-2">
+                <span className="text-gray-300 dark:text-gray-700">/</span>
+                {c.href && i < crumbs.length - 1 ? <Link href={c.href} className="truncate text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">{c.label}</Link> : <span className="truncate font-semibold text-gray-700 dark:text-gray-200" aria-current={i === crumbs.length - 1 ? "page" : undefined}>{c.label}</span>}
+              </span>
+            ))}
+          </div>
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          <div className="hidden items-center gap-3 @5xl:flex">
+          <div className="hidden items-center gap-3 @3xl:flex">
             {links.map((l) => <Link key={l.key} href={l.href} aria-current={l.key === current ? "page" : undefined} className={linkCls(l)}>{l.label}</Link>)}
           </div>
           {actions}
           <GuideButton />
           <button
             type="button"
-            className="rounded-lg px-2 py-1 text-xs font-bold text-gray-600 hover:bg-black/5 dark:text-gray-300 dark:hover:bg-white/10 @5xl:hidden"
+            className="rounded-lg px-2 py-1 text-xs font-bold text-gray-600 hover:bg-black/5 dark:text-gray-300 dark:hover:bg-white/10 @3xl:hidden"
             aria-expanded={menu}
             aria-controls="vp-nav-menu"
             onClick={() => setMenu((v) => !v)}
@@ -85,7 +88,7 @@ export default function SectionNav({
         </div>
       </nav>
       {menu && (
-        <div id="vp-nav-menu" className="grid grid-cols-2 gap-1 border-t border-black/5 px-4 py-2 dark:border-white/5 @xl:grid-cols-3 @5xl:hidden">
+        <div id="vp-nav-menu" className="grid grid-cols-2 gap-1 border-t border-black/5 px-4 py-2 dark:border-white/5 @xl:grid-cols-3 @3xl:hidden">
           {links.map((l) => <Link key={l.key} href={l.href} onClick={() => setMenu(false)} aria-current={l.key === current ? "page" : undefined} className={`rounded-lg px-3 py-2 ${linkCls(l)} hover:bg-black/5 dark:hover:bg-white/10`}>{l.label}</Link>)}
         </div>
       )}

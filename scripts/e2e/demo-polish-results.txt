@@ -1,3 +1,98 @@
+PASS  journey: its own walkthrough starts by itself  — Walkthrough: How the Journey works
+PASS  build: the journey walkthrough is gone right after switching  — Walkthrough: How the builder works
+PASS  build: no Journey text on screen
+PASS  build: any walkthrough is the builder's own  — Walkthrough: How the builder works
+PASS  build: tutor header says App Builder once (no 'App Builder · App Builder')  — "App Builder"
+PASS  build: tutor opener is about the builder  — Hi! I'm your tutor for the App Builder. Tell me about the app you want, or ask how the one in your preview works.
+PASS  Journey: nothing from /build is left in the walkthrough area  — Walkthrough: How the Journey works
+PASS  Journey: any walkthrough running is this page's own  — Walkthrough: How the Journey works
+PASS  Journey: tutor header starts with "Journey"  — "Journey · Learning Journey"
+PASS  Journey: tutor header never repeats the section
+PASS  Journey: tutor opener matches the section  — Hi! This is your Journey: every lesson in order. Ask me what to do nex
+PASS  AI Roadmap: nothing from /journey is left in the walkthrough area  — Walkthrough: How the AI Roadmap works
+PASS  AI Roadmap: any walkthrough running is this page's own  — Walkthrough: How the AI Roadmap works
+PASS  AI Roadmap: tutor header starts with "AI Roadmap"  — "AI Roadmap"
+PASS  AI Roadmap: tutor header never repeats the section
+PASS  AI Roadmap: tutor opener matches the section  — Hi! I'm your coach for the AI Roadmap, a week-by-week path to shipping
+PASS  Play: nothing from /roadmap is left in the walkthrough area  — Walkthrough: How Code Quest works
+PASS  Play: any walkthrough running is this page's own  — Walkthrough: How Code Quest works
+PASS  Play: tutor header starts with "Code Quest"  — "Code Quest · Adventure map"
+PASS  Play: tutor header never repeats the section
+PASS  Play: tutor opener matches the section  — Hi! I'm your tutor for Code Quest. Open a treasure chest to learn an i
+PASS  Practice: nothing from /play is left in the walkthrough area  — Walkthrough: How Practice works
+PASS  Practice: any walkthrough running is this page's own  — Walkthrough: How Practice works
+PASS  Practice: tutor header starts with "Practice"  — "Practice"
+PASS  Practice: tutor header never repeats the section
+PASS  Practice: tutor opener matches the section  — Hi! I'm your tutor for Practice. Drill questions or solve code challen
+PASS  Go to Learning →: nothing from /practice is left in the walkthrough area  — Walkthrough: How Learn works
+PASS  Go to Learning →: any walkthrough running is this page's own  — Walkthrough: How Learn works
+PASS  Go to Learning →: tutor header starts with "Curriculum"  — "Curriculum · Python"
+PASS  Go to Learning →: tutor header never repeats the section
+PASS  Go to Learning →: tutor opener matches the section  — Hi! I'm your tutor for the curriculum. Pick a language and start with 
+PASS  Builder: nothing from /learn is left in the walkthrough area  — Walkthrough: How the builder works
+PASS  Builder: any walkthrough running is this page's own  — Walkthrough: How the builder works
+PASS  Builder: tutor header starts with "App Builder"  — "App Builder"
+PASS  Builder: tutor header never repeats the section
+PASS  Builder: tutor opener matches the section  — Hi! I'm your tutor for the App Builder. Tell me about the app you want
+PASS  practice: chat shows my message and the reply
+PASS  play: the practice chat did not follow me
+PASS  nav says AI Roadmap and never a bare Roadmap  — VVibePath | Builder | Journey | AI Roadmap | Play | Practice | Go to Learning →
+PASS  roadmap page title mentions AI Roadmap  — AI Roadmap | VibePath
+PASS  landing nav says AI Roadmap  — Builder|Learn|Play|Journey|AI Roadmap|Practice
+PASS  tutor section: no page errors
+PASS  learn/python: cheat sheet card is there and says Start here
+PASS  learn/python: the cheat sheet comes before unit 1  — cheat y=-704 unit1 y=-601
+PASS  learn/python: the new Python units are listed (19)  — units=19
+PASS  learn/python: card links to the walkthrough
+PASS  axe 0 violations: learn (cheat sheet first card)
+PASS  learn/JavaScript: cheat sheet first
+PASS  learn/HTML: cheat sheet first
+PASS  learn/CSS: cheat sheet first
+PASS  learn/SQL: cheat sheet first
+PASS  learn/Git: cheat sheet first
+PASS  journey: the open track lists its cheat sheet first  — rows=1
+PASS  play: cheat sheet banner above the chests
+PASS  chest: step 1 is the cheat sheet
+PASS  chest: the cheat sheet opens at the section the chest needs  — /cheatsheet/python?embed=1#functions
+PASS  chest: the sheet renders inside the drawer
+PASS  chest: no second tutor inside the drawer
+PASS  chest: cheat sheet button stays on screen through the lesson
+PASS  cheat: no page errors
+PASS  prove (ai): last card says Prove it →
+PASS  prove: shows the multiple-choice part first
+PASS  axe 0 violations: prove it (multiple choice)
+PASS  prove: coding question appears in the sandbox editor
+PASS  prove: a wrong solution does not pass
+PASS  prove: the right solution passes the tests
+PASS  prove: Proven screen with 3 stars (perfect answers, no peeking)
+PASS  axe 0 violations: prove it (proven)
+PASS  prove: the lesson is recorded as proven with its stars  — {"00000000-0000-0007-0012-000000000001":{"stars":3,"source":"ai","at":1798697248021}}
+PASS  prove: completion is recorded only now (one progress write)  — POST https://mioxvdccdbwqzglshzho.supabase.co/rest/v1/user_progress?on_conflict=device_id%2Clesson_id
+PASS  prove: the verified set is cached on this device
+PASS  prove (cached): last card says Prove it →
+PASS  prove: second visit uses the cache (no new API call)  — calls 1 -> 1
+PASS  prove (ai): no page errors
+PASS  prove (fail path): last card says Prove it →
+PASS  prove: too many wrong answers shows 'So close' with a retry
+PASS  prove: retry starts the questions again
+PASS  prove: skip for now does not mark it proven or complete  — null writes=0
+PASS  prove (offline fallback): last card says Prove it →
+PASS  prove (offline): still shows questions built from the unit's own quizzes  — Prove it · Asking the User: input()Part 1 · Question 1 of 4 · then 2 coding questionsA user types 12 and your program ru
+PASS  prove (css): no sandbox for this language, so passing the questions proves it
+PASS  lab: the Break it sandbox is on the page
+PASS  lab: experiments and recommendations are listed
+PASS  lab: running the working copy is marked as a working version
+PASS  lab: breaking it shows the error and a plain-English explanation  — What that meansThe code can't be readA bracket, quote or brace was opened and never closed
+PASS  lab: the main game above is untouched
+PASS  axe 0 violations: game lab (break it panel)
+PASS  lab: Restore last working brings the working code back
+PASS  lab: misspelled name gives a ReferenceError that is explained
+PASS  lab: an endless loop is caught and explained, the page stays usable
+PASS  lab: Reset to working version recovers from the freeze
+PASS  lab: 'Ask the tutor about this' opens the tutor and sends the error
+PASS  lab (python): a missing colon is explained
+PASS  lab (python): reset puts the original back
+PASS  lab: no page errors
 PASS  back button on /build  — fallback=/
 PASS  back button on /learn  — fallback=/build
 PASS  back button on /learn/my-app  — fallback=/learn
@@ -36,5 +131,5 @@ PASS  mobile /lesson/00000000-0000-0007-0012-000000000001: no sideways scroll  �
 PASS  mobile /lesson/00000000-0000-0007-0012-000000000001: back button visible
 PASS  mobile: the menu lists every section including AI Roadmap  — Builder|Journey|AI Roadmap|Play|Practice|Go to Learning →
 PASS  axe 0 violations: mobile top bar
-FAIL  axe 0 violations: mobile break-it panel  — color-contrast x1 (.space-y-3.min-w-0 > .text-gray-100.bg-gray-950.overflow-hidden > .h-28.text-\[12px\].leading-relaxed > .text-gray-500)
+PASS  axe 0 violations: mobile break-it panel
 PASS  mobile: no page errors
