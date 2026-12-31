@@ -70,7 +70,8 @@ export function useProveSet(lesson: Lesson | null, langSlug: string | null, unit
         for (const it of items) {
           if (good.length >= 2) break;
           if (good.some((g) => g.description === it.description)) continue;
-          const v = await validateCodeItem(it);
+          // the language is the lesson's, whatever the payload says; the sandbox must never guess
+          const v = await validateCodeItem({ ...it, language: langSlug as ProveCode["language"], inputs: Array.isArray(it.inputs) ? it.inputs : [], testCases: [] });
           if (v) good.push({ ...v, id: `c${good.length + 1}` });
         }
       };

@@ -205,7 +205,7 @@ export default function GameLab() {
             {!isText && <label className="flex items-center gap-1 cursor-pointer"><input type="checkbox" checked={liveReload} onChange={toggleLive} className="accent-emerald-500" /> live reload</label>}
           </span>
         </div>
-        <CodeEditor value={code} onChange={setCode} onRun={() => void runNow()} errorLine={error?.line} minHeight={540} label={`${game.title} code`} />
+        <CodeEditor onDark value={code} onChange={setCode} onRun={() => void runNow()} errorLine={error?.line} minHeight={540} label={`${game.title} code`} />
       </div>
       <div className="flex flex-wrap gap-2">
         <button onClick={() => void runNow()} disabled={running} className="px-5 py-2.5 rounded-xl text-sm font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/20 disabled:opacity-50">{running ? "Running…" : "▶ Run"}</button>

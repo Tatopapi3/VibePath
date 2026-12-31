@@ -15,7 +15,7 @@ describe("which section a page belongs to", () => {
     ["/roadmap/ai-engineer", "roadmap", "AI Roadmap"],
     ["/roadmap/ai-engineer/3/2", "roadmap", "AI Roadmap"],
     ["/play", "play", "Code Quest"],
-    ["/play/quest/python/3", "quest", "Code Quest level"],
+    ["/play/quest/python/3", "quest", "Code Quest"],
     ["/play/treasure/python/4", "chest", "Treasure chest"],
     ["/play/lab", "lab", "Game Lab"],
     ["/practice", "practice", "Practice"],
@@ -61,6 +61,8 @@ describe("what the tutor header and context show", () => {
     expect(headerLine("App Builder", "app builder")).toBe("App Builder");
     expect(headerLine("Lesson", "Variables")).toBe("Lesson · Variables");
     expect(headerLine("Cheat sheets", undefined)).toBe("Cheat sheets");
+    expect(headerLine("Code Quest", "Code Quest map")).toBe("Code Quest map");
+    expect(headerLine("Game Lab", "Game Lab: Sandbox")).toBe("Game Lab: Sandbox");
     expect(headerLine("", "x")).toBe("x");
   });
   it("uses the page's own context, but falls back to the section when the page set none", () => {

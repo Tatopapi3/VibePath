@@ -28,7 +28,7 @@ export const SECTIONS: Record<SectionKey, Section> = {
   roadmap: { key: "roadmap", kind: "roadmap", label: "AI Roadmap", hello: "Hi! I'm your coach for the AI Roadmap, a week-by-week path to shipping real AI. Ask about any day, or have me quiz you like an interviewer.", suggestions: ["Explain this like I'm new to it", "Quiz me with one interview question", "What should I build to practice this?"] },
   practice: { key: "practice", kind: "practice", label: "Practice", hello: "Hi! I'm your tutor for Practice. Drill questions or solve code challenges, and ask me for a hint any time (I won't just give the answer).", suggestions: ["I'm stuck, give me a hint", "Why is my answer wrong?", "Explain the concept behind this"] },
   play: { key: "play", kind: "play", label: "Code Quest", hello: "Hi! I'm your tutor for Code Quest. Open a treasure chest to learn an idea, then use it in the game levels. Ask me for hints, not spoilers.", suggestions: ["Which chest should I open first?", "What does a loop do?", "Give me a hint without the answer"] },
-  quest: { key: "quest", kind: "play", label: "Code Quest level", hello: "Hi! I can give hints for this level without spoiling it. Tell me what you tried.", suggestions: ["Give me a hint without the answer", "Why did my ninja stop?", "What does a loop do?"] },
+  quest: { key: "quest", kind: "play", label: "Code Quest", hello: "Hi! I can give hints for this level without spoiling it. Tell me what you tried.", suggestions: ["Give me a hint without the answer", "Why did my ninja stop?", "What does a loop do?"] },
   chest: { key: "chest", kind: "play", label: "Treasure chest", hello: "Hi! This chest teaches one idea. Read the cheat sheet row first, then the lesson, then prove it with code.", suggestions: ["Explain this idea simply", "Give me a hint for the code task", "Quiz me on this chest"] },
   lab: { key: "lab", kind: "play", label: "Game Lab", hello: "Hi! I'm your tutor for Game Lab. Change the game, break it on purpose, and ask me what any error means.", suggestions: ["What should I change first?", "Why did my game break?", "How do I add a second enemy?"] },
   cheatsheet: { key: "cheatsheet", kind: "cheatsheet", label: "Cheat sheets", hello: "Hi! A cheat sheet is the code you'll use most, in one place. Ask me about any row, or press Walk me through it.", suggestions: ["Explain this section like I'm new", "Which of these do I need first?", "Quiz me on this section"] },
@@ -62,6 +62,8 @@ export function headerLine(label: string, title?: string): string {
   if (!label) return title ?? "";
   const t = (title ?? "").trim();
   if (!t || t.toLowerCase() === label.toLowerCase()) return label;
+  // "Game Lab: Sandbox" already starts with its section name
+  if (t.toLowerCase().startsWith(label.toLowerCase())) return t;
   return `${label} · ${t}`;
 }
 

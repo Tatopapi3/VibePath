@@ -17,7 +17,7 @@ import SectionNav from "@/components/ui/SectionNav";
 export default function PlayHome() {
   const { progress, ready, setSkipBasics } = usePlayProgress();
   const [lang, setLang] = useState<Lang>("python");
-  useTutorContext("play", "Code Quest map");
+  useTutorContext("play", "Adventure map");
   useGuide(PLAY_GUIDE, { auto: true, maxAuto: 2, delayMs: 1500 });
 
   useEffect(() => {

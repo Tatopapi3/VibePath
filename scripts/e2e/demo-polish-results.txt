@@ -1,0 +1,21 @@
+PASS  prove (ai): last card says Prove it →
+PASS  prove: shows the multiple-choice part first
+PASS  axe 0 violations: prove it (multiple choice)
+PASS  prove: coding question appears in the sandbox editor
+PASS  prove: a wrong solution does not pass
+PASS  prove: the right solution passes the tests
+PASS  prove: Proven screen with 3 stars (perfect answers, no peeking)
+PASS  axe 0 violations: prove it (proven)
+PASS  prove: the lesson is recorded as proven with its stars  — {"00000000-0000-0007-0012-000000000001":{"stars":3,"source":"ai","at":1798696219216}}
+PASS  prove: completion is recorded only now (one progress write)  — POST https://mioxvdccdbwqzglshzho.supabase.co/rest/v1/user_progress?on_conflict=device_id%2Clesson_id
+PASS  prove: the verified set is cached on this device
+PASS  prove (cached): last card says Prove it →
+PASS  prove: second visit uses the cache (no new API call)  — calls 1 -> 1
+PASS  prove (ai): no page errors
+PASS  prove (fail path): last card says Prove it →
+PASS  prove: too many wrong answers shows 'So close' with a retry
+PASS  prove: retry starts the questions again
+PASS  prove: skip for now does not mark it proven or complete  — null writes=0
+PASS  prove (offline fallback): last card says Prove it →
+PASS  prove (offline): still shows questions built from the unit's own quizzes  — Prove it · Asking the User: input()Part 1 · Question 1 of 4 · then 2 coding questionsA user types 12 and your program ru
+PASS  prove (css): no sandbox for this language, so passing the questions proves it

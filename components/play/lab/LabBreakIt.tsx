@@ -130,7 +130,7 @@ export default function LabBreakIt({ lang, gameId, gameTitle, isText, original, 
             <span>sandbox · {isText || lang === "python" ? "game.py" : "game.js"}</span>
             <span>{changed ? "edited" : "same as the game"}</span>
           </div>
-          <CodeEditor value={code} onChange={setCode} onRun={() => void run()} errorLine={error?.line} minHeight={360} label={`${gameTitle} sandbox code`} />
+          <CodeEditor onDark value={code} onChange={setCode} onRun={() => void run()} errorLine={error?.line} minHeight={360} label={`${gameTitle} sandbox code`} />
         </div>
         <div className="min-w-0 space-y-3">
           {isText ? (
