@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AppVersion } from "@/lib/builder/versions";
 import { deriveTitle, versionsToBuilder } from "./logic";
+import { saveVersionOnTop } from "./saveOnTop";
 import { ProjectError, type Project, type ProjectRepo } from "./types";
 
 export type SaveStatus = "idle" | "saving" | "saved" | "offline" | "error" | "limit";
@@ -72,19 +73,20 @@ export function useBuilderProject({ repo, versions, prompt, active, onReplace }:
         rest = vs.slice(1);
       }
       let current: Project | null = null;
+      let conflicted = false;
       for (const v of rest) {
-        try {
-          current = await r.saveVersion(id, v.code, v.note, base);
-        } catch (e) {
-          if (!(e instanceof ProjectError) || e.code !== "conflict") throw e;
-          // Another device saved meanwhile: put this version on top of theirs instead of overwriting anything.
-          const theirs = await r.get(id);
-          if (!theirs) throw new ProjectError("not_found", "This project was deleted on another device. Use Save to keep a new copy.");
-          current = await r.saveVersion(id, v.code, v.note, theirs.currentVersion);
-          if (gen === generation.current) latest.current.onReplace(versionsToBuilder(current), current.currentVersion);
-        }
+        // If another device saved meanwhile, this version goes on top of theirs instead of overwriting anything.
+        const out = await saveVersionOnTop(r, id, v.code, v.note, base);
+        current = out.project;
+        conflicted = conflicted || out.conflicted;
         base = current.currentVersion;
-        mark(versionNo(v.label));
+        mark(current.currentVersion);
+      }
+      // The server's history is the truth after a conflict (their versions + ours on top): show that in the builder's History.
+      if (conflicted && current && gen === generation.current) {
+        // Versions the learner made while this save was running are not on the server yet: keep them, renumbered on top, so the next save picks them up.
+        const extra = latest.current.versions.slice(vs.length).map((v, i) => ({ ...v, label: `v${current!.currentVersion + i + 1}` }));
+        latest.current.onReplace([...versionsToBuilder(current), ...extra], current.currentVersion + extra.length);
       }
       if (current) mark(current.currentVersion);
       if (gen !== generation.current) return;

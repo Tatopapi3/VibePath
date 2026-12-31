@@ -71,6 +71,8 @@ const server = http.createServer(async (req, res) => {
 
   if (p === "/__state") return send(res, 200, db);
   if (p === "/__failnext") { db.failNext = true; return send(res, 200, { ok: true }); }
+  // next n vp_save_version calls: another device saves first, then the call is refused (like losing the race n times in a row)
+  if (p === "/__conflicts") { db.raceN = json.n || 0; return send(res, 200, { ok: true }); }
   if (p === "/__reset") { db.projects = []; db.versions = []; db.user_state = []; db.calls = []; return send(res, 200, { ok: true }); }
   if (p === "/__seed" && req.method === "POST") {
     for (const s of json.projects) {
@@ -98,6 +100,7 @@ const server = http.createServer(async (req, res) => {
   if (p === "/rest/v1/rpc/vp_save_version") {
     const row = db.projects.find((x) => x.id === json.p_project && !x.deleted_at);
     if (!row) return send(res, 404, { code: "P0002", message: "project_not_found" });
+    if (db.raceN > 0 && json.p_base !== null) { db.raceN -= 1; row.current_version += 1; db.versions.push({ project_id: row.id, version: row.current_version, code: row.code, note: "Edited on another device", created_at: now() }); }
     if (json.p_base !== null && json.p_base !== row.current_version) return send(res, 409, { code: "40001", message: "version_conflict" });
     row.current_version += 1; row.code = json.p_code; row.updated_at = now();
     db.versions.push({ project_id: row.id, version: row.current_version, code: json.p_code, note: json.p_note || "", created_at: now() });

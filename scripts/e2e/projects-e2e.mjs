@@ -17,6 +17,7 @@ const cookie = { name: "sb-127-auth-token", value: "base64-" + b64url(session), 
 
 const results = []; let failed = 0;
 const check = (name, ok, extra = "") => { const line = `${ok ? "PASS" : "FAIL"}  ${name}${extra ? "  " + extra : ""}`; results.push(line); console.log(line); if (!ok) failed++; };
+const until = async (pred, timeout = 15000) => { const t0 = Date.now(); for (;;) { const st = await api("/__state"); if (pred(st)) return st; if (Date.now() - t0 > timeout) return null; await new Promise((r) => setTimeout(r, 250)); } };
 const api = (path, body) => fetch(MOCK + path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : undefined).then((r) => r.json());
 
 const page = (body, title = "App") => `<!doctype html><html><head><title>${title}</title></head><body style="font-family:sans-serif;padding:16px"><h1>${title}</h1>${body}</body></html>`;
@@ -143,7 +144,7 @@ try {
     await g.getByRole("button", { name: /History/ }).click();
     check("history has v1 and v2 from the account", (await g.locator("[aria-label='Version history'] li").count()) === 2);
     await g.locator("[aria-label='Version history'] li", { hasText: "Original idea" }).getByRole("button", { name: "Restore" }).click();
-    await g.waitForFunction(async () => (await (await fetch("http://127.0.0.1:54399/__state")).json()).projects.find((p) => p.title === "Budget Pro")?.current_version === 3, null, { timeout: 15000, polling: 500 });
+    check("restore reaches the account (v3)", !!(await until((x) => x.projects.find((p) => p.title === "Budget Pro")?.current_version === 3)));
     st = await api("/__state");
     check("restoring saved a NEW version on top (v3, history kept)", st.versions.filter((v) => st.projects.find((p) => p.title === "Budget Pro")?.id === v.project_id).length === 3);
     await shot(g, "projects-builder-saved");
@@ -156,10 +157,25 @@ try {
     await mockGenerate(g);
     await g.locator("input[placeholder^='Ask for a change']").fill("make the heading red");
     await g.keyboard.press("Enter");
-    await g.waitForFunction(async () => (await (await fetch("http://127.0.0.1:54399/__state")).json()).projects.find((p) => p.title === "Budget Pro")?.current_version === 5, null, { timeout: 20000, polling: 500 }).catch(() => {});
+    await until((x) => x.projects.find((p) => p.title === "Budget Pro")?.current_version === 5, 20000);
+    await g.waitForSelector("text=Saved to My Projects", { timeout: 15000 }).catch(() => {});
+    check("conflict: the save chip ends on Saved (never stuck on Saving…)", (await g.locator("text=Saving…").count()) === 0 && (await g.locator("text=Saved to My Projects").count()) >= 1);
     st = await api("/__state");
     const v = st.versions.filter((x) => x.project_id === bp.id).sort((a, b) => a.version - b.version);
     check("conflict: the other device's version is kept and ours goes on top", v.length >= 5 && v.some((x) => x.note === "Edited on my phone") && v[v.length - 1].version === st.projects.find((p) => p.id === bp.id).current_version, `versions=${v.map((x) => x.version).join(",")}`);
+
+    // ---- 5b. we lose the race more often than we retry: a clear error, the app stays, Retry then saves it
+    await api("/__conflicts", { n: 3 });
+    await g.locator("input[placeholder^='Ask for a change']").fill("make the heading blue");
+    await g.keyboard.press("Enter");
+    await g.waitForSelector("text=keeps changing on another device", { timeout: 20000 }).catch(() => {});
+    check("repeated conflicts end in a clear error, not an endless Saving…", (await g.locator("text=keeps changing on another device").count()) >= 1 && (await g.locator("text=Saving…").count()) === 0);
+    check("…and the app is still on screen", (await g.locator("iframe[title='Generated App Preview']").count()) === 1);
+    await g.getByRole("button", { name: "Retry" }).click();
+    await g.waitForSelector("text=Saved to My Projects", { timeout: 15000 });
+    st = await api("/__state");
+    const v2 = st.versions.filter((x) => x.project_id === bp.id).sort((a, b) => a.version - b.version);
+    check("Retry puts ours on top of everyone else's versions", v2[v2.length - 1].note === "make the heading blue" && v2.filter((x) => x.note === "Edited on another device").length === 3, v2.map((x) => x.version + ":" + x.note).join(","));
 
     // ---- 6. failure then retry
     await g.goto(`${APP}/build`); await mockGenerate(g);

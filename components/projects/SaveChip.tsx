@@ -21,6 +21,7 @@ export default function SaveChip({ kind, project, onFixLimit }: { kind: "account
   return (
     <div data-guide="build-save" className="flex items-center gap-1.5" aria-live="polite">
       {label && <span role="status" title={message ?? undefined} className={`text-[11px] font-bold ${status === "idle" ? "text-gray-500" : tone}`}>{label}</span>}
+      {status === "error" && message && <span className="hidden sm:inline max-w-[24rem] truncate text-[11px] text-gray-500 dark:text-gray-400" title={message}>{message}</span>}
       {(status === "error" || status === "offline" || (!autosave && unsaved)) && (
         <button onClick={() => void saveNow()} className="text-xs font-bold text-violet-600 dark:text-violet-300 px-2 py-1 rounded-lg hover:bg-violet-500/10">{status === "error" || status === "offline" ? "Retry" : "Save now"}</button>
       )}

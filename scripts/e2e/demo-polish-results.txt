@@ -67,7 +67,7 @@ PASS  prove: a wrong solution does not pass
 PASS  prove: the right solution passes the tests
 PASS  prove: Proven screen with 3 stars (perfect answers, no peeking)
 PASS  axe 0 violations: prove it (proven)
-PASS  prove: the lesson is recorded as proven with its stars  — {"00000000-0000-0007-0012-000000000001":{"stars":3,"source":"ai","at":1798699384446}}
+PASS  prove: the lesson is recorded as proven with its stars  — {"00000000-0000-0007-0012-000000000001":{"stars":3,"source":"ai","at":1798702105576}}
 PASS  prove: completion is recorded only now (one progress write)  — POST https://mioxvdccdbwqzglshzho.supabase.co/rest/v1/user_progress?on_conflict=device_id%2Clesson_id
 PASS  prove: the verified set is cached on this device
 PASS  prove (cached): last card says Prove it →
@@ -110,8 +110,8 @@ PASS  back button on /cheatsheet  — fallback=/learn
 PASS  back button on /cheatsheet/python  — fallback=/cheatsheet
 PASS  back button on /lesson/00000000-0000-0007-0012-000000000001  — fallback=/learn
 PASS  back: from a lesson returns to the curriculum
-PASS  back: opened directly, Back goes to the parent page, not out of the site  — http://localhost:3300/learn
-PASS  back: a roadmap day goes up to its track  — http://localhost:3300/roadmap/ai-engineer
+PASS  back: opened directly, Back goes to the parent page, not out of the site  — http://localhost:3301/learn
+PASS  back: a roadmap day goes up to its track  — http://localhost:3301/roadmap/ai-engineer
 PASS  mobile /build: no sideways scroll  — overflow=0
 PASS  mobile /build: back button visible
 PASS  mobile /learn: no sideways scroll  — overflow=0
