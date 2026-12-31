@@ -89,15 +89,6 @@ export default function TutorWidget() {
     }
   }, []);
 
-  // Pages can ask the tutor something on the learner's behalf ("Explain this error"): send it once the panel is open.
-  useEffect(() => {
-    if (!pendingAsk || !open || streaming) return;
-    setView("chat");
-    clearAsk();
-    void send(pendingAsk);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pendingAsk, open]);
-
   // Entering another section starts a fresh chat there: the last section's answers (and quick actions) don't belong here.
   const firstEpoch = useRef(epoch);
   useEffect(() => {
@@ -204,6 +195,15 @@ export default function TutorWidget() {
       setStreaming(false);
     }
   }
+
+  // Pages can ask the tutor something on the learner's behalf ("Explain this error"): send it once the panel is open.
+  useEffect(() => {
+    if (!pendingAsk || !open || streaming) return;
+    setView("chat");
+    clearAsk();
+    void send(pendingAsk);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingAsk, open]);
 
   function newChat() {
     setMessages([]);
