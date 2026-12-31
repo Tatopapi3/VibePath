@@ -34,6 +34,7 @@ export default function LabBreakIt({ lang, gameId, gameTitle, isText, original, 
   const [copied, setCopied] = useState<string | null>(null);
   const pending = useRef<{ code: string; timer: ReturnType<typeof setTimeout> | null }>({ code: "", timer: null });
   const stuckTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const started = useRef<string | null>(null);
   const askTutor = useTutorStore((s) => s.askTutor);
 
   // a different game or language: bring that game's scratch copy (or the original) into the sandbox
@@ -54,8 +55,12 @@ export default function LabBreakIt({ lang, gameId, gameTitle, isText, original, 
   const markRun = useCallback((src: string) => {
     if (pending.current.timer) clearTimeout(pending.current.timer);
     pending.current.code = src;
-    // a run counts as "working" once it has been running for a moment without an error
-    pending.current.timer = setTimeout(() => { setLastWorking(src); setStatus((s) => (s === "idle" || s === "ok" ? "ok" : s)); }, 1500);
+    started.current = null;
+    // a run counts as "working" once the game has started and run for a moment without an error
+    pending.current.timer = setTimeout(() => {
+      if (started.current !== src) return; // never started (a frozen worker, or still loading): not proven to work
+      setLastWorking(src); setStatus((s) => (s === "idle" || s === "ok" ? "ok" : s));
+    }, 1500);
     if (stuckTimer.current) clearTimeout(stuckTimer.current);
   }, []);
 
@@ -76,7 +81,13 @@ export default function LabBreakIt({ lang, gameId, gameTitle, isText, original, 
 
   const onMsg = useCallback((m: LabMsg) => {
     if (m.type === "log") setLogs((l) => [...l.slice(-99), { text: m.text, level: m.level }]);
-    else if (m.type === "error") {
+    else if (m.type === "started") {
+      started.current = pending.current.code;
+      // the timer above only passes if the start arrived before it fires; if the start was slow, give it another moment
+      if (pending.current.timer) clearTimeout(pending.current.timer);
+      const src = pending.current.code;
+      pending.current.timer = setTimeout(() => { setLastWorking(src); setStatus((s) => (s === "idle" || s === "ok" ? "ok" : s)); }, 1500);
+    } else if (m.type === "error") {
       if (pending.current.timer) clearTimeout(pending.current.timer);
       setError({ message: m.message, line: m.line });
       setStatus("error");
@@ -179,7 +190,7 @@ export default function LabBreakIt({ lang, gameId, gameTitle, isText, original, 
               <li key={e.id} className={`rounded-xl border p-3 ${active?.id === e.id ? "border-rose-500/50 bg-rose-500/10" : "border-black/10 dark:border-white/10"}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-sm font-bold text-gray-900 dark:text-white">{e.title}</div>
-                  <button data-testid={`break-apply-${e.id}`} onClick={() => apply(e)} className="rounded-lg bg-rose-600 px-3 py-1 text-xs font-black text-white hover:bg-rose-500">Break it</button>
+                  <button data-testid={`break-apply-${e.id}`} onClick={() => apply(e)} className="rounded-lg bg-rose-600 px-3 py-1 text-xs font-black text-white hover:bg-rose-800">Break it</button>
                 </div>
                 <p className="mt-1 text-xs text-gray-600 dark:text-gray-300">{e.change}</p>
                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400"><b>You should see:</b> {e.expect}</p>
