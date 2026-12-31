@@ -13,12 +13,12 @@ import { createRemoteRepo } from "./remote";
 import type { ProjectRepo } from "./types";
 
 export type RepoState =
-  | { status: "demo" }                                   // the demo has no projects library
   | { status: "loading" }
   | { status: "ready"; repo: ProjectRepo; user: User | null };  // user === null: guest, projects stay in this browser
 
 /**
- * Picks where projects live: the account when signed in, this browser for a guest, nowhere in the demo.
+ * Picks where projects live: the account when signed in (full build), otherwise this browser (guests, and the whole demo, which mirrors
+ * the real build with the same free-plan limit but keeps projects on this device).
  * Signed-in learners who already accepted the device import before projects existed get their built apps moved into
  * My Projects once (they agreed to upload those apps already; "Not now" learners are never imported silently).
  */
@@ -26,8 +26,8 @@ export function useProjectRepo(): RepoState {
   const { user, ready } = useUser();
   const userId = user?.id;
   const repo = useMemo<ProjectRepo | null>(() => {
-    if (!isFull() || !ready) return null;
-    return userId ? createRemoteRepo(createClient()) : createLocalRepo(browserIO);
+    if (!ready) return null;
+    return isFull() && userId ? createRemoteRepo(createClient()) : createLocalRepo(browserIO);
   }, [ready, userId]);
 
   useEffect(() => {
@@ -47,7 +47,6 @@ export function useProjectRepo(): RepoState {
     return () => { alive = false; };
   }, [repo, userId]);
 
-  if (!isFull()) return { status: "demo" };
   if (!repo) return { status: "loading" };
   return { status: "ready", repo, user: user ?? null };
 }

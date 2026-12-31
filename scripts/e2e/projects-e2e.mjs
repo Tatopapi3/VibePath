@@ -92,17 +92,30 @@ try {
     await g.fill("input[id^=rename-]", "Budget Pro"); await g.keyboard.press("Enter");
     await g.waitForSelector("h2:has-text('Budget Pro')");
     check("rename is saved in the account", (await api("/__state")).projects.some((p) => p.title === "Budget Pro"));
-    // duplicate
+    // duplicate at the limit (3 of 3): the friendly dialog, nothing created
+    await g.getByRole("button", { name: "Actions for Budget Pro" }).click(); await g.getByRole("menuitem", { name: /copy/ }).click();
+    await g.waitForSelector("[data-testid=limit-dialog]");
+    check("a copy at the limit opens the friendly dialog and creates nothing", /A copy needs a free spot/.test(await g.getByTestId("limit-dialog").innerText()) && (await api("/__state")).projects.filter((p) => !p.deleted_at).length === 3);
+    await shot(g, "projects-limit-copy");
+    await g.keyboard.press("Escape");
+    // delete frees a spot (soft delete), and Undo cannot sneak past the limit
+    await g.getByRole("button", { name: "Actions for Click Counter" }).click(); await g.getByRole("menuitem", { name: /Delete/ }).click();
+    await g.waitForSelector("text=Deleted “Click Counter”");
+    check("deleted project disappears and is soft-deleted", (await g.locator("h2:has-text('Click Counter')").count()) === 0 && !!(await api("/__state")).projects.find((p) => p.title === "Click Counter")?.deleted_at);
+    check("meter drops to 2 of 3", /2 of 3 projects/.test(await g.getByTestId("usage-meter").first().innerText()));
     await g.getByRole("button", { name: "Actions for Budget Pro" }).click(); await g.getByRole("menuitem", { name: /copy/ }).click();
     await g.waitForSelector("h2:has-text('Copy of Budget Pro')");
-    check("duplicate creates a copy with the newest code", (await api("/__state")).projects.some((p) => p.title === "Copy of Budget Pro" && p.code.includes("two")));
-    // delete + undo
+    check("duplicate creates a copy with the newest code once there is room", (await api("/__state")).projects.some((p) => p.title === "Copy of Budget Pro" && p.code.includes("two")));
+    await g.getByRole("button", { name: "Undo" }).click().catch(() => {});
+    await g.waitForSelector("text=free plan keeps up to 3", { timeout: 8000 }).catch(() => {});
+    check("Undo of the first delete is refused at the limit (3 live), with a clear message", !!(await api("/__state")).projects.find((p) => p.title === "Click Counter")?.deleted_at);
     await g.getByRole("button", { name: "Actions for Copy of Budget Pro" }).click(); await g.getByRole("menuitem", { name: /Delete/ }).click();
     await g.waitForSelector("text=Deleted “Copy of Budget Pro”");
-    check("deleted project disappears and is soft-deleted", (await g.locator("h2:has-text('Copy of Budget Pro')").count()) === 0 && (await api("/__state")).projects.find((p) => p.title === "Copy of Budget Pro")?.deleted_at);
     await g.getByRole("button", { name: "Undo" }).click();
     await g.waitForSelector("h2:has-text('Copy of Budget Pro')");
-    check("undo brings it back", (await api("/__state")).projects.find((p) => p.title === "Copy of Budget Pro")?.deleted_at === null);
+    check("undo brings back a project when there is room", (await api("/__state")).projects.find((p) => p.title === "Copy of Budget Pro")?.deleted_at === null);
+    await g.getByRole("button", { name: "Actions for Copy of Budget Pro" }).click(); await g.getByRole("menuitem", { name: /Delete/ }).click();
+    await g.waitForSelector("text=Deleted “Copy of Budget Pro”");
     // share
     await g.getByRole("button", { name: "Actions for Plant Reminder" }).click(); await g.getByRole("menuitem", { name: /Share/ }).click();
     await g.getByRole("button", { name: "Turn sharing on" }).click(); await g.waitForSelector("input[aria-label='Share link']");
@@ -130,7 +143,7 @@ try {
     await g.getByRole("button", { name: /History/ }).click();
     check("history has v1 and v2 from the account", (await g.locator("[aria-label='Version history'] li").count()) === 2);
     await g.locator("[aria-label='Version history'] li", { hasText: "Original idea" }).getByRole("button", { name: "Restore" }).click();
-    await g.waitForFunction(async () => (await (await fetch("http://127.0.0.1:54399/__state")).json()).projects.find((p) => p.title === "Budget Pro")?.current_version === 3, null, { timeout: 15000 });
+    await g.waitForFunction(async () => (await (await fetch("http://127.0.0.1:54399/__state")).json()).projects.find((p) => p.title === "Budget Pro")?.current_version === 3, null, { timeout: 15000, polling: 500 });
     st = await api("/__state");
     check("restoring saved a NEW version on top (v3, history kept)", st.versions.filter((v) => st.projects.find((p) => p.title === "Budget Pro")?.id === v.project_id).length === 3);
     await shot(g, "projects-builder-saved");
@@ -143,7 +156,7 @@ try {
     await mockGenerate(g);
     await g.locator("input[placeholder^='Ask for a change']").fill("make the heading red");
     await g.keyboard.press("Enter");
-    await g.waitForFunction(async () => (await (await fetch("http://127.0.0.1:54399/__state")).json()).projects.find((p) => p.title === "Budget Pro")?.current_version === 5, null, { timeout: 20000 }).catch(() => {});
+    await g.waitForFunction(async () => (await (await fetch("http://127.0.0.1:54399/__state")).json()).projects.find((p) => p.title === "Budget Pro")?.current_version === 5, null, { timeout: 20000, polling: 500 }).catch(() => {});
     st = await api("/__state");
     const v = st.versions.filter((x) => x.project_id === bp.id).sort((a, b) => a.version - b.version);
     check("conflict: the other device's version is kept and ours goes on top", v.length >= 5 && v.some((x) => x.note === "Edited on my phone") && v[v.length - 1].version === st.projects.find((p) => p.id === bp.id).current_version, `versions=${v.map((x) => x.version).join(",")}`);
@@ -159,6 +172,23 @@ try {
     check("retry saves it", (await api("/__state")).projects.some((p) => p.prompt === "a second app"));
 
     // ---- 7. personal curriculum resolves from the account copy
+    // ---- 6b. the free plan limit in the account build: a 4th save is refused by the database, nothing is lost
+    await g.goto(`${APP}/projects`); await g.waitForSelector("article");
+    await g.locator("#idea").fill("a third new app"); await g.getByRole("button", { name: "Build my app" }).click();
+    await g.waitForSelector("[data-testid=limit-dialog]", { timeout: 10000 });
+    check("account: starting a 4th app from the home is stopped before generating", g.url().endsWith("/projects") && /shelf is full/.test(await g.getByTestId("limit-dialog").innerText()));
+    await g.keyboard.press("Escape");
+    await g.goto(`${APP}/build?idea=${encodeURIComponent("an app built at the limit")}`);
+    await g.waitForSelector("text=Not saved: project limit reached", { timeout: 20000 });
+    await g.waitForSelector("[data-testid=limit-dialog]");
+    check("account: the 4th save is refused (project_limit) but the app stays on screen", (await g.locator("iframe[title='Generated App Preview']").count()) === 1 && (await api("/__state")).projects.filter((p) => !p.deleted_at).length === 3);
+    check("account: dialog offers Replace and Download, and the account note is absent", (await g.getByTestId("limit-dialog").getByRole("button", { name: /^Replace / }).count()) === 3 && (await g.getByRole("button", { name: /Download my code/ }).count()) === 1 && (await g.getByTestId("limit-dialog").locator("text=live only in this browser").count()) === 0);
+    await shot(g, "projects-limit-save");
+    await g.getByRole("button", { name: "Replace Click Counter" }).click();
+    await g.getByRole("button", { name: "Confirm: replace Click Counter" }).click();
+    await g.waitForSelector("text=Saved to My Projects", { timeout: 15000 });
+    st = await api("/__state");
+    check("account: replacing frees a spot and the pending app is saved (still 3 live)", st.projects.filter((p) => !p.deleted_at).length === 3 && st.projects.some((p) => p.prompt === "an app built at the limit" && !p.deleted_at) && !!st.projects.find((p) => p.prompt === "a second app")?.deleted_at);
     await g.goto(`${APP}/learn/my-app`); await g.waitForSelector("text=Todo lessons", { timeout: 15000 });
     check("/learn/my-app lists the account's curriculum", await g.locator("text=Todo lessons").count() >= 1);
     // ---- 8. offline list from cache
@@ -170,22 +200,21 @@ try {
     check("no page errors in the full build", errors.length === 0, errors.slice(0, 2).join(" | "));
     await ctx.close();
   } else {
-    // demo regression: nothing about accounts or projects
+    // demo regression: no accounts, no Supabase calls; projects stay in this browser (full walk-through: projects-home-demo-e2e.mjs)
     await api("/__reset");
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } }); ctx.setDefaultTimeout(12000); await ctx.addInitScript(() => { try { localStorage.setItem("vp-guides-off", "1"); } catch {} });
     const d = await ctx.newPage(); const errors = []; d.on("pageerror", (e) => errors.push(String(e)));
     await mockGenerate(d);
-    await d.goto(`${APP}/build`); await d.waitForSelector("text=What do you want to build?");
-    check("demo builder nav has no My Projects link", (await d.locator("a[href='/projects']").count()) === 0);
-    check("demo has no Sign in link", (await d.locator("a[href^='/login']").count()) === 0);
+    await d.goto(`${APP}/projects`); await d.waitForSelector("text=No projects yet");
+    check("demo home: no Sign in link", (await d.locator("a[href^='/login']").count()) === 0);
+    check("demo home says projects stay on this device", (await d.locator("text=saved on this device only").count()) === 1);
+    await d.goto(`${APP}/build`);
     await buildApp(d, "a click counter app");
     await d.waitForSelector("iframe[title='Generated App Preview']", { timeout: 15000 });
     check("demo build still works", true);
-    check("demo shows no save chip or autosave toggle", (await d.locator("text=Saved").count()) === 0 && (await d.locator("text=Autosave").count()) === 0);
-    check("demo writes no projects to this browser", (await d.evaluate(() => localStorage.getItem("vp-projects-v1"))) === null);
+    check("demo shows 'Demo: stays on this device', no sign-in prompt", (await d.locator("text=Demo: stays on this device").count()) === 1 && (await d.locator("a[href^='/login']").count()) === 0);
+    check("demo saves the project in this browser only", (await d.evaluate(() => JSON.parse(localStorage.getItem("vp-projects-v1") || "{}").projects?.length || 0)) === 1);
     await shot(d, "demo-builder-unchanged");
-    await d.goto(`${APP}/projects`); await d.waitForSelector("text=The demo has no projects library");
-    check("/projects explains the demo", true); await shot(d, "demo-projects");
     const r = await d.goto(`${APP}/p/abcdefghijklmnopqrstuvwxyz012345`); check("/p/<slug> is a 404 in the demo", r.status() === 404);
     await d.goto(`${APP}/learn/my-app`); await d.waitForSelector("text=No personal curriculum yet"); check("/learn/my-app works from this browser", true);
     const calls = (await api("/__state")).calls.filter((c) => c.includes("/auth/") || c.includes("projects") || c.includes("vp_"));

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { isFull } from "@/lib/mode";
 import GuideButton from "@/components/tutor/GuideButton";
 import ThemeToggle from "./ThemeToggle";
 import BackButton from "./BackButton";
@@ -11,12 +10,11 @@ export type NavKey = "build" | "journey" | "roadmap" | "play" | "practice" | "pr
 
 /** One list of places, used by every page so the top bar reads the same everywhere. */
 export const NAV_LINKS: { key: NavKey; href: string; label: string; tone?: "play" }[] = [
-  { key: "build", href: "/build", label: "Builder" },
+  { key: "build", href: "/projects", label: "Builder" },
   { key: "journey", href: "/journey", label: "Journey" },
   { key: "roadmap", href: "/roadmap", label: "AI Roadmap" },
   { key: "play", href: "/play", label: "Play", tone: "play" },
   { key: "practice", href: "/practice", label: "Practice" },
-  { key: "projects", href: "/projects", label: "My Projects" },
   { key: "learn", href: "/learn", label: "Go to Learning →" },
 ];
 
@@ -42,9 +40,11 @@ export default function SectionNav({
   sticky?: boolean;
 }) {
   const [menu, setMenu] = useState(false);
-  const links = NAV_LINKS.filter((l) => l.key !== "projects" || isFull());
+  const links = NAV_LINKS;
+  // the Builder link opens the projects home, so the builder itself and the projects pages both light it up
+  const here = (l: (typeof NAV_LINKS)[number]) => l.key === current || (l.key === "build" && current === "projects");
   const linkCls = (l: (typeof NAV_LINKS)[number]) =>
-    `text-xs font-medium transition-colors ${l.key === current ? "text-gray-900 dark:text-white font-bold" : l.tone === "play" ? "text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 font-bold" : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"}`;
+    `text-xs font-medium transition-colors ${here(l) ? "text-gray-900 dark:text-white font-bold" : l.tone === "play" ? "text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 font-bold" : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"}`;
 
   return (
     <header className={`@container ${sticky ? "sticky top-0 z-20 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm" : ""} border-b border-black/5 dark:border-white/5`}>
@@ -73,7 +73,7 @@ export default function SectionNav({
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <div className="hidden items-center gap-3 @3xl:flex">
-            {links.map((l) => <Link key={l.key} href={l.href} aria-current={l.key === current ? "page" : undefined} className={linkCls(l)}>{l.label}</Link>)}
+            {links.map((l) => <Link key={l.key} href={l.href} aria-current={here(l) ? "page" : undefined} className={linkCls(l)}>{l.label}</Link>)}
           </div>
           {actions}
           <GuideButton />
@@ -89,7 +89,7 @@ export default function SectionNav({
       </nav>
       {menu && (
         <div id="vp-nav-menu" className="grid grid-cols-2 gap-1 border-t border-black/5 px-4 py-2 dark:border-white/5 @xl:grid-cols-3 @3xl:hidden">
-          {links.map((l) => <Link key={l.key} href={l.href} onClick={() => setMenu(false)} aria-current={l.key === current ? "page" : undefined} className={`rounded-lg px-3 py-2 ${linkCls(l)} hover:bg-black/5 dark:hover:bg-white/10`}>{l.label}</Link>)}
+          {links.map((l) => <Link key={l.key} href={l.href} onClick={() => setMenu(false)} aria-current={here(l) ? "page" : undefined} className={`rounded-lg px-3 py-2 ${linkCls(l)} hover:bg-black/5 dark:hover:bg-white/10`}>{l.label}</Link>)}
         </div>
       )}
     </header>

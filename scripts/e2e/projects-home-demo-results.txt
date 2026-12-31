@@ -1,0 +1,49 @@
+PASS  home: heading asks what you will build
+PASS  home: Lovable-style prompt box with mode, send
+PASS  home: tabs My projects / Recently viewed / Templates
+PASS  home: usage meter reads 0 of 3 projects  — 0 of 3 projects 3 left
+PASS  home: the demo says projects stay on this device, no sign-in link
+PASS  home: sidebar has New, Search and the three views
+PASS  nav: Builder opens the home, no separate My Projects link  — V
+VibePath,Builder,Journey,AI Roadmap,Play,Practice,Go to Learning →,My lessons
+PASS  nav: Builder link goes to /projects
+PASS  axe 0 violations: home (empty)
+PASS  templates: ten ready-made ideas  — (11)
+PASS  templates: search narrows them
+PASS  axe 0 violations: home (templates tab)
+PASS  template starts a build straight away and saves it on this device
+PASS  builder: back goes to the projects home
+PASS  after 1 build: meter reads 1 of 3  — 1 of 3 projects 2 left
+PASS  three projects saved in this browser  — Notes Board, Habit Streaks, Budget Dashboard
+PASS  meter reads 3 of 3 and Full  — 3 of 3 projects Full
+PASS  cards: three previews with Edited dates
+PASS  no 'New app' card once the shelf is full
+PASS  axe 0 violations: home (3 projects, full)
+PASS  4th: friendly dialog says the shelf is full  — 🗂️ Your project shelf is full 3 of 3 projects used on the free plan Delete one you no longer need a
+PASS  4th: it stayed on the home (nothing generated)
+PASS  4th: lists the three projects with Delete buttons
+PASS  4th: Upgrade is a disabled 'coming soon' placeholder
+PASS  4th: the demo note about the full version
+PASS  axe 0 violations: limit dialog
+PASS  4th: Escape closes it, projects untouched
+PASS  delete needs a second click to confirm
+PASS  after making room, the new app starts and saves; still 3 live projects  — Fourth App, Notes Board, Budget Dashboard
+PASS  builder at the limit: the app is still on screen
+PASS  builder at the limit: dialog offers Replace and Download
+PASS  download gives the full app, not a stub  — a-fifth-app-built-from-a-link.html
+PASS  Keep working closes the dialog and the chip offers Make room
+PASS  replacing a project saves the app that was on screen  — Fifth App, Fourth App, Notes Board
+PASS  recently viewed lists projects you opened, newest first  — Fifth App, Fourth App, Notes Board
+PASS  search narrows My projects
+PASS  sidebar lists the projects
+PASS  delete shows an Undo toast and frees a spot
+PASS  Undo brings it back
+PASS  copying at the limit opens the same friendly dialog
+PASS  no page errors on desktop
+PASS  390px: no sideways scroll  — (0px)
+PASS  390px: sidebar is tucked away, tabs and prompt are reachable
+PASS  390px: templates stack and can be tapped
+PASS  axe 0 violations: home on a phone
+PASS  no page errors on the phone
+
+ALL PASSED (46 checks)

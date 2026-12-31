@@ -14,11 +14,15 @@ import { PREVIEW_STORAGE_SHIM, addCrossOriginToExternalScripts } from "@/lib/pre
 import { TRUNCATION_MARKER } from "@/lib/truncationMarker";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import { useGuide } from "@/lib/tutor/useGuide";
-import { } from "@/lib/mode";
 import { useProjectRepo } from "@/lib/projects/useProjectRepo";
 import { useBuilderProject } from "@/lib/projects/useBuilderProject";
 import { versionsToBuilder } from "@/lib/projects/logic";
 import SaveChip from "@/components/projects/SaveChip";
+import LimitDialog from "@/components/projects/LimitDialog";
+import { markViewed, forgetViewed } from "@/lib/projects/recent";
+import { parseBuildParams } from "@/lib/projects/templates";
+import { appFileName } from "@/lib/builder/share";
+import type { ProjectSummary } from "@/lib/projects/types";
 import { BUILD_DONE_GUIDE, BUILD_START_GUIDE } from "@/lib/tutor/pageGuides";
 import SectionNav from "@/components/ui/SectionNav";
 
@@ -76,6 +80,10 @@ export default function BuildPage() {
   const abortRef = useRef<AbortController | null>(null);
   const generatingCodeRef = useRef<HTMLPreElement>(null);
   const [openError, setOpenError] = useState<string | null>(null);
+  const [limitOpen, setLimitOpen] = useState(false);
+  const [limitList, setLimitList] = useState<ProjectSummary[]>([]);
+  const limitShown = useRef(false);
+  const startedFromHome = useRef(false);
 
   // My Projects (full build only; in the demo `repo` is always null and none of this runs).
   const repoState = useProjectRepo();
@@ -84,6 +92,26 @@ export default function BuildPage() {
     repo, versions, prompt, active: phase === "done" && !sharedApp,
     onReplace: (vs, current) => { setVersions(vs); versionNo.current = current; },
   });
+
+  // The free plan's project limit: the app stays on screen, nothing is lost. We open the friendly dialog once, and the save chip's
+  // "Make room" button brings it back. Replacing a project frees a spot and the pending save is retried straight away.
+  const projectStatus = project.status;
+  const { saveNow, projectId } = project;
+  useEffect(() => { if (projectId) markViewed(projectId); }, [projectId]);
+  const openLimit = useCallback(() => { if (!repo) return; repo.list().then((l) => { setLimitList(l); setLimitOpen(true); }, () => setLimitOpen(true)); }, [repo]);
+  useEffect(() => { if (projectStatus === "limit" && !limitShown.current) { limitShown.current = true; openLimit(); } }, [projectStatus, openLimit]);
+  async function replaceForLimit(p: ProjectSummary): Promise<boolean> {
+    if (!repo) return false;
+    try { await repo.remove(p.id); forgetViewed(p.id); } catch { return false; }
+    setLimitOpen(false); limitShown.current = false;
+    void saveNow();
+    return true;
+  }
+  function downloadCurrent() {
+    const url = URL.createObjectURL(new Blob([generatedCode], { type: "text/html;charset=utf-8" }));
+    const a = document.createElement("a"); a.href = url; a.download = appFileName(prompt); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   // Runtime errors from the app inside the preview iframe (see PREVIEW_STORAGE_SHIM).
   useEffect(() => {
@@ -217,6 +245,18 @@ export default function BuildPage() {
     }
   }, []);
 
+  // Coming from the projects home with an idea (/projects prompt box or a template): start right away, or open the PRD questions.
+  useEffect(() => {
+    if (startedFromHome.current) return;
+    const params = parseBuildParams(window.location.search);
+    if (!params) return;
+    startedFromHome.current = true;
+    history.replaceState(null, "", window.location.pathname);
+    if (params.mode === "plan") { setPhase("prd"); setPrdStep(0); setPrdAnswers([]); setPrdInput(params.idea); return; }
+    setPrompt(params.idea);
+    void generate(params.idea);
+  }, [generate]);
+
   function handlePrdNext() {
     if (!prdInput.trim()) return;
     const answers = [...prdAnswers, prdInput.trim()];
@@ -320,11 +360,15 @@ export default function BuildPage() {
         current="build"
         section="Builder"
         sticky={false}
-        back={{ href: "/" }}
+        back={{ href: "/projects", label: "Projects" }}
         actions={(phase === "done" || phase === "error") && (
           <button onClick={handleNewApp} className="text-xs bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-gray-900 dark:text-white px-3 py-1.5 rounded-lg transition-colors font-medium">+ New App</button>
         )}
       />
+
+      {limitOpen && repo && (
+        <LimitDialog context="save" projects={limitList} limit={repo.limit} kind={repo.kind} onDelete={replaceForLimit} onDownload={generatedCode ? downloadCurrent : undefined} onClose={() => setLimitOpen(false)} />
+      )}
 
       {openError && (
         <div role="alert" className="px-6 py-2 text-xs bg-rose-500/10 text-rose-700 dark:text-rose-300 border-b border-rose-500/20 flex items-center gap-3">
@@ -559,7 +603,7 @@ export default function BuildPage() {
                   >{t}</button>
                 ))}
                 <div className="flex-1" />
-                {repo && !sharedApp && <SaveChip kind={repo.kind} project={project} />}
+                {repo && !sharedApp && <SaveChip kind={repo.kind} project={project} onFixLimit={openLimit} />}
                 <ShareMenu code={generatedCode} prompt={prompt} />
                 {!whatNextOpen && !sharedApp && (
                   <button onClick={() => setWhatNextOpen(true)} className="text-xs font-bold text-violet-600 dark:text-violet-300 px-3 py-1.5 rounded-lg hover:bg-violet-500/10">What next?</button>

@@ -76,8 +76,14 @@ if (on("tutor")) {
 
   // THE REPORTED BUG: a Journey walkthrough must not follow you into the App Builder
   await page.getByRole("link", { name: "Builder", exact: true }).first().click();
+  await page.waitForURL("**/projects"); await sleep(300);
+  check("builder home: the journey walkthrough is gone right after switching", !/Journey/.test(await guideTitle()), await guideTitle());
+  // from the builder home into the builder itself (client-side, so any leftover state would show): plan-first mode needs no network
+  await page.locator("#start-mode").selectOption("plan");
+  await page.locator("#idea").fill("A habit tracker");
+  await page.getByRole("button", { name: "Start planning" }).click();
   await page.waitForURL("**/build"); await sleep(300);
-  check("build: the journey walkthrough is gone right after switching", !/Journey/.test(await guideTitle()), await guideTitle());
+  check("build: nothing from the builder home's walkthrough is left", !/Builder home/.test(await guideTitle()), await guideTitle());
   await openTutor(page);
   check("build: no Journey text on screen", !(await page.locator("body").innerText()).includes("Your whole path in one list"));
   await sleep(1800);
@@ -96,7 +102,7 @@ if (on("tutor")) {
     ["Play", "/play", "Code Quest", /Code Quest/, /How Code Quest works/],
     ["Practice", "/practice", "Practice", /Practice/, /How Practice works/],
     ["Go to Learning →", "/learn", "Curriculum", /curriculum/i, /How Learn works/],
-    ["Builder", "/build", "App Builder", /App Builder/, /How the builder works/],
+    ["Builder", "/projects", "Builder", /front door/, /How the Builder home works/],
   ];
   for (const [link, url, label, helloRe, guideRe] of stops) {
     const from = new URL(page.url()).pathname;

@@ -1,7 +1,8 @@
 PASS  journey: its own walkthrough starts by itself  — Walkthrough: How the Journey works
-PASS  build: the journey walkthrough is gone right after switching  — Walkthrough: How the builder works
+PASS  builder home: the journey walkthrough is gone right after switching  — Walkthrough: How the Builder home works
+PASS  build: nothing from the builder home's walkthrough is left
 PASS  build: no Journey text on screen
-PASS  build: any walkthrough is the builder's own  — Walkthrough: How the builder works
+PASS  build: any walkthrough is the builder's own
 PASS  build: tutor header says App Builder once (no 'App Builder · App Builder')  — "App Builder"
 PASS  build: tutor opener is about the builder  — Hi! I'm your tutor for the App Builder. Tell me about the app you want, or ask how the one in your preview works.
 PASS  Journey: nothing from /build is left in the walkthrough area  — Walkthrough: How the Journey works
@@ -29,11 +30,11 @@ PASS  Go to Learning →: any walkthrough running is this page's own  — Walkth
 PASS  Go to Learning →: tutor header starts with "Curriculum"  — "Curriculum · Python"
 PASS  Go to Learning →: tutor header never repeats the section
 PASS  Go to Learning →: tutor opener matches the section  — Hi! I'm your tutor for the curriculum. Pick a language and start with 
-PASS  Builder: nothing from /learn is left in the walkthrough area  — Walkthrough: How the builder works
-PASS  Builder: any walkthrough running is this page's own  — Walkthrough: How the builder works
-PASS  Builder: tutor header starts with "App Builder"  — "App Builder"
+PASS  Builder: nothing from /learn is left in the walkthrough area
+PASS  Builder: any walkthrough running is this page's own
+PASS  Builder: tutor header starts with "Builder"  — "Builder"
 PASS  Builder: tutor header never repeats the section
-PASS  Builder: tutor opener matches the section  — Hi! I'm your tutor for the App Builder. Tell me about the app you want
+PASS  Builder: tutor opener matches the section  — Hi! This is the Builder's front door. Describe an app to start one, or
 PASS  practice: chat shows my message and the reply
 PASS  play: the practice chat did not follow me
 PASS  nav says AI Roadmap and never a bare Roadmap  — VVibePath | Builder | Journey | AI Roadmap | Play | Practice | Go to Learning →
@@ -66,7 +67,7 @@ PASS  prove: a wrong solution does not pass
 PASS  prove: the right solution passes the tests
 PASS  prove: Proven screen with 3 stars (perfect answers, no peeking)
 PASS  axe 0 violations: prove it (proven)
-PASS  prove: the lesson is recorded as proven with its stars  — {"00000000-0000-0007-0012-000000000001":{"stars":3,"source":"ai","at":1798697248021}}
+PASS  prove: the lesson is recorded as proven with its stars  — {"00000000-0000-0007-0012-000000000001":{"stars":3,"source":"ai","at":1798699384446}}
 PASS  prove: completion is recorded only now (one progress write)  — POST https://mioxvdccdbwqzglshzho.supabase.co/rest/v1/user_progress?on_conflict=device_id%2Clesson_id
 PASS  prove: the verified set is cached on this device
 PASS  prove (cached): last card says Prove it →
@@ -93,8 +94,8 @@ PASS  lab: 'Ask the tutor about this' opens the tutor and sends the error
 PASS  lab (python): a missing colon is explained
 PASS  lab (python): reset puts the original back
 PASS  lab: no page errors
-PASS  back button on /build  — fallback=/
-PASS  back button on /learn  — fallback=/build
+PASS  back button on /build  — fallback=/projects
+PASS  back button on /learn  — fallback=/projects
 PASS  back button on /learn/my-app  — fallback=/learn
 PASS  back button on /journey  — fallback=/learn
 PASS  back button on /practice  — fallback=/learn

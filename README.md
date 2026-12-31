@@ -23,6 +23,7 @@ generated into a lesson on the real concepts behind it.
 - **Instant AI app generation** — describe an app in plain language; Claude
   (`claude-sonnet-4-6`) streams back a complete, runnable HTML file (React +
   Tailwind, no build step) live in the browser.
+- **Builder home and projects** — `/projects` is the front door of the builder: say what you want to build (build it now, or plan it first with three PRD questions), or pick a template, or reopen a saved project. My projects, Recently viewed and Templates sit under the prompt box, with live previews, search and a usage meter. The free plan keeps up to 3 projects; at the limit the app on screen is never lost (replace a project or download the code). The demo keeps projects in the browser; the full build keeps them in the account.
 - **Concept-linked lessons** — an "Explain" flow takes the app that was just
   generated and produces a lesson on the specific concepts it used, so the
   builder and the curriculum aren't two disconnected products.
@@ -85,6 +86,7 @@ Open [http://localhost:3000](http://localhost:3000).
 app/
   page.tsx              # Landing page
   build/page.tsx         # AI app builder
+  projects/page.tsx      # Builder home: prompt box, My projects, Recently viewed, Templates, free-plan limit
   learn/page.tsx         # Curriculum overview
   lesson/[id]/page.tsx    # Individual lesson/quiz/challenge
   practice/page.tsx       # Quiz drill + code playground (runs JS/Python in-browser)
@@ -116,7 +118,7 @@ lib/
 
 This repo builds two products from one codebase. The **demo** (what is live now) needs no account and keeps progress in the browser.
 The **full build** (`NEXT_PUBLIC_VP_MODE=full`) adds Supabase accounts (Google, GitHub, email link), progress that follows you across devices,
-and is the base for a projects library, leagues, classrooms and a paid plan. See [docs/REAL_BUILD_PLAN.md](docs/REAL_BUILD_PLAN.md) for the milestones,
+and a projects library (free plan: 3 projects) and is the base for leagues, classrooms and a paid plan. See [docs/REAL_BUILD_PLAN.md](docs/REAL_BUILD_PLAN.md) for the milestones,
 schema and the owner checklist (providers, redirect URLs, SMTP, migration, env vars).
 
 ![Sign in](docs/screenshots/full-login.png)

@@ -36,7 +36,7 @@ export default async function SharedProjectPage({ params }: { params: Promise<{ 
         </Link>
         <h1 className="flex-1 min-w-0 truncate text-sm font-black text-gray-900 dark:text-white">{app.title}</h1>
         <span className="text-[11px] text-gray-500 dark:text-gray-400">Shared app · view only</span>
-        <Link href="/build" className="px-3 py-1.5 rounded-lg text-xs font-black text-white bg-gradient-to-r from-violet-600 to-fuchsia-600">Build your own →</Link>
+        <Link href="/projects" className="px-3 py-1.5 rounded-lg text-xs font-black text-white bg-gradient-to-r from-violet-600 to-fuchsia-600">Build your own →</Link>
       </header>
       <p role="note" className="px-4 sm:px-6 py-2 text-[11px] bg-amber-500/10 text-amber-900 dark:text-amber-100 border-b border-amber-500/20">Someone built this with VibePath. It runs in a sealed box, but only enter information you are happy to share with its author.</p>
       <iframe title={`${app.title} (shared app)`} sandbox="allow-scripts" referrerPolicy="no-referrer" srcDoc={PREVIEW_STORAGE_SHIM + addCrossOriginToExternalScripts(app.code)} className="flex-1 w-full border-0 bg-white" />

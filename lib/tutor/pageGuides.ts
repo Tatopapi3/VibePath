@@ -132,12 +132,12 @@ export const CHEATSHEET_INDEX_GUIDE: Guide = {
 
 export const PROJECTS_GUIDE: Guide = {
   id: "projects",
-  title: "How My Projects works",
+  title: "How the Builder home works",
   steps: [
-    { id: "what", title: "Every app you build, kept safe", say: ["My Projects keeps each app you build, along with every version of it. Sign in on any device and they are all here.", "Open one to keep improving it, or share it with a link."], selector: '[data-guide="projects-list"]' },
-    { id: "find", title: "Find and sort", say: ["Type a few words from the name or the idea to find a project. You can also sort by last edited, newest, or name."], selector: '[data-guide="projects-search"]' },
-    { id: "card", title: "A project card", say: ["The preview is your app, running. Open continues in the builder from your newest version. History is saved there too, so you can always go back.", "Use the menu to rename, copy, share or delete. Deleted projects can be undone for a short while."], selector: '[data-guide="projects-card"]' },
-    { id: "new", title: "Start something new", say: ["Press New app to build another one. It is saved here by itself as soon as it is ready."], selector: '[data-guide="projects-new"]' },
+    { id: "prompt", title: "Say what you want to build", say: ["Describe the app in your own words and press the arrow. Pick Plan first if you would like three short questions before we build.", "You can improve it as many times as you like once it is on screen."], selector: '[data-guide="projects-prompt"]' },
+    { id: "tabs", title: "Your projects and ideas", say: ["My projects holds every app you saved, Recently viewed shows what you opened last, and Templates are ready-made ideas that start a build with one click.", "The search box looks through all of them."], selector: '[data-guide="projects-tabs"]' },
+    { id: "card", title: "A project card", say: ["The preview is your app, running. Open continues in the builder from your newest version, and every older version is kept in its history.", "Use the menu to rename, copy, share or delete. Deleted projects can be undone for a short while."], selector: '[data-guide="projects-card"]' },
+    { id: "limit", title: "How many projects", say: ["The free plan keeps up to 3 projects. This meter shows how many you have used.", "At the limit you can delete one you no longer need, and your new app is never lost while you decide."], selector: '[data-guide="projects-usage"]' },
   ],
 };
 
