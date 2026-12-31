@@ -56,6 +56,10 @@ interface TutorState {
   nextStep: () => void;
   prevStep: () => void;
   endGuide: (completed?: boolean) => void;
+  /** Open the tutor and send this message for the learner (for example "Explain this error"). */
+  pendingAsk: string | null;
+  askTutor: (text: string) => void;
+  clearAsk: () => void;
 }
 
 export const useTutorStore = create<TutorState>((set, get) => ({
@@ -99,6 +103,9 @@ export const useTutorStore = create<TutorState>((set, get) => ({
     else goStep(stepIndex + 1);
   },
   prevStep: () => get().goStep(get().stepIndex - 1),
+  pendingAsk: null,
+  askTutor: (text) => set({ pendingAsk: text, open: true }),
+  clearAsk: () => set({ pendingAsk: null }),
   endGuide: (completed = false) => {
     const { guide } = get();
     set({ guide: null, stepIndex: 0, guidePath: null });

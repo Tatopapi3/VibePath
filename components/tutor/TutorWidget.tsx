@@ -65,6 +65,8 @@ export default function TutorWidget() {
   const startGuide = useTutorStore((s) => s.startGuide);
   const docked = open && !!guide;
   const pathname = usePathname();
+  const pendingAsk = useTutorStore((s) => s.pendingAsk);
+  const clearAsk = useTutorStore((s) => s.clearAsk);
   const epoch = useTutorStore((s) => s.epoch);
   const eff = effectiveContext(context, pathname);
   const sectionInfo = SECTIONS[eff.section];
@@ -86,6 +88,15 @@ export default function TutorWidget() {
       return null;
     }
   }, []);
+
+  // Pages can ask the tutor something on the learner's behalf ("Explain this error"): send it once the panel is open.
+  useEffect(() => {
+    if (!pendingAsk || !open || streaming) return;
+    setView("chat");
+    clearAsk();
+    void send(pendingAsk);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingAsk, open]);
 
   // Entering another section starts a fresh chat there: the last section's answers (and quick actions) don't belong here.
   const firstEpoch = useRef(epoch);

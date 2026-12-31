@@ -9,6 +9,7 @@ import LabStage from "@/components/play/lab/LabStage";
 import LabConsole, { type LabLog } from "@/components/play/lab/LabConsole";
 import LabDocs from "@/components/play/lab/LabDocs";
 import LabMissions, { missionXp } from "@/components/play/lab/LabMissions";
+import LabBreakIt from "@/components/play/lab/LabBreakIt";
 import LabSliders from "@/components/play/lab/LabSliders";
 import { LAB_GAMES, gamesFor, labGame } from "@/lib/play/labgames";
 import type { LabMission, LabMsg } from "@/lib/play/labapi";
@@ -289,6 +290,10 @@ export default function GameLab() {
 
         <div className="mt-5">
           <SplitPane left={editor} right={preview} leftLabel="Code" rightLabel="Game" leftIcon="✏️" storageKey="vp-lab-split-v2" defaultPct={50} max={70} />
+        </div>
+
+        <div className="mt-8">
+          <LabBreakIt lang={lang} gameId={gameId} gameTitle={currentMine?.name ?? game.title} isText={isText} original={game.code[lang] ?? ""} mainCode={code} />
         </div>
       </main>
     </div>
