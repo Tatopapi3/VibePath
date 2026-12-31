@@ -20,7 +20,7 @@ export default function LabConsole({ logs, error, onClear }: { logs: LabLog[]; e
         </div>
       )}
       <div className="h-28 overflow-auto px-3 py-2 font-mono text-[12px] leading-relaxed" aria-live="polite">
-        {logs.length === 0 && !error && <span className="text-gray-500">Use print(...) or console.log(...) to see your values here.</span>}
+        {logs.length === 0 && !error && <span className="text-gray-400">Use print(...) or console.log(...) to see your values here.</span>}
         {logs.map((l, i) => <div key={i} className={l.level === "error" ? "text-rose-300" : ""}>{l.text}</div>)}
         <div ref={end} />
       </div>

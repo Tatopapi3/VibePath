@@ -145,9 +145,7 @@ export default function ProveIt({ lesson, state, langName, onProven, onSkip, onR
     return (
       <Frame title={lesson.title} onReread={onReread} onSkip={onSkip} label="Coding questions">
         <p className="mt-1 text-xs font-bold text-gray-500">Part 2 · Coding question {Math.min(ci, codeItems.length - 1) + 1} of {codeItems.length}</p>
-        <h2 className="mt-2 text-base font-bold text-gray-900 dark:text-white">{item.description}</h2>
-        <p className="mt-1 whitespace-pre-line text-sm text-gray-600 dark:text-gray-300">{item.instructions}</p>
-        <div className="mt-4" data-testid="prove-code">
+        <div className="mt-3" data-testid="prove-code">
           <CodePlayground
             key={`${item.id}-${set.source}`}
             embedded

@@ -47,7 +47,7 @@ export default function SectionNav({
     `text-xs font-medium transition-colors ${l.key === current ? "text-gray-900 dark:text-white font-bold" : l.tone === "play" ? "text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 font-bold" : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"}`;
 
   return (
-    <header className={`${sticky ? "sticky top-0 z-20 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm" : ""} border-b border-black/5 dark:border-white/5`}>
+    <header className={`@container ${sticky ? "sticky top-0 z-20 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm" : ""} border-b border-black/5 dark:border-white/5`}>
       <nav aria-label="Main" className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3">
         <div className="flex min-w-0 items-center gap-2 text-sm">
           <BackButton fallback={back.href} label={back.label ?? "Back"} />
@@ -69,14 +69,14 @@ export default function SectionNav({
           ))}
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-3 @5xl:flex">
             {links.map((l) => <Link key={l.key} href={l.href} aria-current={l.key === current ? "page" : undefined} className={linkCls(l)}>{l.label}</Link>)}
           </div>
           {actions}
           <GuideButton />
           <button
             type="button"
-            className="rounded-lg px-2 py-1 text-xs font-bold text-gray-600 hover:bg-black/5 dark:text-gray-300 dark:hover:bg-white/10 lg:hidden"
+            className="rounded-lg px-2 py-1 text-xs font-bold text-gray-600 hover:bg-black/5 dark:text-gray-300 dark:hover:bg-white/10 @5xl:hidden"
             aria-expanded={menu}
             aria-controls="vp-nav-menu"
             onClick={() => setMenu((v) => !v)}
@@ -85,7 +85,7 @@ export default function SectionNav({
         </div>
       </nav>
       {menu && (
-        <div id="vp-nav-menu" className="grid grid-cols-2 gap-1 border-t border-black/5 px-4 py-2 dark:border-white/5 sm:grid-cols-3 lg:hidden">
+        <div id="vp-nav-menu" className="grid grid-cols-2 gap-1 border-t border-black/5 px-4 py-2 dark:border-white/5 @xl:grid-cols-3 @5xl:hidden">
           {links.map((l) => <Link key={l.key} href={l.href} onClick={() => setMenu(false)} aria-current={l.key === current ? "page" : undefined} className={`rounded-lg px-3 py-2 ${linkCls(l)} hover:bg-black/5 dark:hover:bg-white/10`}>{l.label}</Link>)}
         </div>
       )}

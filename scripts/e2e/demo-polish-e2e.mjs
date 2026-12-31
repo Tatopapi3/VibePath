@@ -324,9 +324,7 @@ if (on("lab")) {
   await shot(page, "lab-break-freeze");
   await page.locator('[data-testid="break-reset"]').click(); await page.waitForSelector("text=/Running\\. This version is saved/", { timeout: 15000 });
   check("lab: Reset to working version recovers from the freeze", true);
-  await page.locator('[data-testid="break-apply-js-const"]').click(); await sleep(3000);
-  await shot(page, "debug-const"); console.log("DEBUG code has const:", (await page.locator('[data-testid="break-it"] textarea').inputValue()).includes("lockedIn"));
-  console.log("DEBUG status:", (await page.locator('[data-testid="break-status"]').innerText()).trim(), "| explain:", await page.locator('[data-testid="break-explain"]').count(), "| ask:", await page.locator('[data-testid="break-ask"]').count());
+  await page.locator('[data-testid="break-apply-js-const"]').click();
   await page.waitForSelector('[data-testid="break-ask"]', { timeout: 15000 });
   await page.locator('[data-testid="break-ask"]').click(); await sleep(1500);
   check("lab: 'Ask the tutor about this' opens the tutor and sends the error", (await page.locator("body").innerText()).includes("just broke with this error") && (await page.locator("body").innerText()).includes("Mock tutor reply."));
@@ -355,7 +353,6 @@ if (on("back")) {
   // history: learn -> lesson -> Back returns to learn (and keeps the language tab)
   await page.goto(APP + "/learn"); await sleep(1500);
   await page.getByRole("button", { name: /Python/ }).first().click(); await sleep(1500);
-  await page.locator("main button", { hasText: /Basics & Getting Started/ }).first().click(); await sleep(300);
   await page.locator('main a[href^="/lesson/"]').first().click(); await page.waitForURL("**/lesson/**"); await sleep(800);
   await page.locator('[data-testid="back-button"]').first().click(); await page.waitForURL("**/learn**"); 
   check("back: from a lesson returns to the curriculum", page.url().includes("/learn"));

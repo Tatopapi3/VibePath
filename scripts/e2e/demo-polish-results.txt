@@ -1,21 +1,40 @@
-PASS  prove (ai): last card says Prove it →
-PASS  prove: shows the multiple-choice part first
-PASS  axe 0 violations: prove it (multiple choice)
-PASS  prove: coding question appears in the sandbox editor
-PASS  prove: a wrong solution does not pass
-PASS  prove: the right solution passes the tests
-PASS  prove: Proven screen with 3 stars (perfect answers, no peeking)
-PASS  axe 0 violations: prove it (proven)
-PASS  prove: the lesson is recorded as proven with its stars  — {"00000000-0000-0007-0012-000000000001":{"stars":3,"source":"ai","at":1798696219216}}
-PASS  prove: completion is recorded only now (one progress write)  — POST https://mioxvdccdbwqzglshzho.supabase.co/rest/v1/user_progress?on_conflict=device_id%2Clesson_id
-PASS  prove: the verified set is cached on this device
-PASS  prove (cached): last card says Prove it →
-PASS  prove: second visit uses the cache (no new API call)  — calls 1 -> 1
-PASS  prove (ai): no page errors
-PASS  prove (fail path): last card says Prove it →
-PASS  prove: too many wrong answers shows 'So close' with a retry
-PASS  prove: retry starts the questions again
-PASS  prove: skip for now does not mark it proven or complete  — null writes=0
-PASS  prove (offline fallback): last card says Prove it →
-PASS  prove (offline): still shows questions built from the unit's own quizzes  — Prove it · Asking the User: input()Part 1 · Question 1 of 4 · then 2 coding questionsA user types 12 and your program ru
-PASS  prove (css): no sandbox for this language, so passing the questions proves it
+PASS  back button on /build  — fallback=/
+PASS  back button on /learn  — fallback=/build
+PASS  back button on /learn/my-app  — fallback=/learn
+PASS  back button on /journey  — fallback=/learn
+PASS  back button on /practice  — fallback=/learn
+PASS  back button on /play  — fallback=/
+PASS  back button on /play/lab  — fallback=/play
+PASS  back button on /play/treasure/python/11  — fallback=/play
+PASS  back button on /play/quest/python/duel-1  — fallback=/play
+PASS  back button on /roadmap  — fallback=/learn
+PASS  back button on /roadmap/ai-engineer  — fallback=/roadmap
+PASS  back button on /roadmap/ai-engineer/1/1  — fallback=/roadmap/ai-engineer
+PASS  back button on /cheatsheet  — fallback=/learn
+PASS  back button on /cheatsheet/python  — fallback=/cheatsheet
+PASS  back button on /lesson/00000000-0000-0007-0012-000000000001  — fallback=/learn
+PASS  back: from a lesson returns to the curriculum
+PASS  back: opened directly, Back goes to the parent page, not out of the site  — http://localhost:3300/learn
+PASS  back: a roadmap day goes up to its track  — http://localhost:3300/roadmap/ai-engineer
+PASS  mobile /build: no sideways scroll  — overflow=0
+PASS  mobile /build: back button visible
+PASS  mobile /learn: no sideways scroll  — overflow=0
+PASS  mobile /learn: back button visible
+PASS  mobile /journey: no sideways scroll  — overflow=0
+PASS  mobile /journey: back button visible
+PASS  mobile /practice: no sideways scroll  — overflow=0
+PASS  mobile /practice: back button visible
+PASS  mobile /play: no sideways scroll  — overflow=0
+PASS  mobile /play: back button visible
+PASS  mobile /play/lab: no sideways scroll  — overflow=0
+PASS  mobile /play/lab: back button visible
+PASS  mobile /roadmap: no sideways scroll  — overflow=0
+PASS  mobile /roadmap: back button visible
+PASS  mobile /cheatsheet/python: no sideways scroll  — overflow=0
+PASS  mobile /cheatsheet/python: back button visible
+PASS  mobile /lesson/00000000-0000-0007-0012-000000000001: no sideways scroll  — overflow=0
+PASS  mobile /lesson/00000000-0000-0007-0012-000000000001: back button visible
+PASS  mobile: the menu lists every section including AI Roadmap  — Builder|Journey|AI Roadmap|Play|Practice|Go to Learning →
+PASS  axe 0 violations: mobile top bar
+FAIL  axe 0 violations: mobile break-it panel  — color-contrast x1 (.space-y-3.min-w-0 > .text-gray-100.bg-gray-950.overflow-hidden > .h-28.text-\[12px\].leading-relaxed > .text-gray-500)
+PASS  mobile: no page errors
