@@ -38,7 +38,7 @@ export default function RoadmapGrid({ trackId, weeks, phases }: { trackId: strin
             {doneCount === 0 ? "▶ Start day 1" : `▶ Continue: ${next.title}`}
           </Link>
         )}
-        {ready && !next && study.length > 0 && <span className="text-sm font-black text-amber-500">🏆 Roadmap complete!</span>}
+        {ready && !next && study.length > 0 && <span className="text-sm font-black text-amber-500">🏆 AI Roadmap complete!</span>}
       </div>
 
       <div data-guide="roadmap-grid" className="mt-6 hidden sm:grid grid-cols-7 gap-2">

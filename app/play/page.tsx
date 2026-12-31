@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
 import { PLAY_GUIDE } from "@/lib/tutor/pageGuides";
 import PixelChest from "@/components/play/PixelChest";
@@ -14,11 +12,12 @@ import { Fragment } from "react";
 import { ACTS, ALL_LEVELS, REALMS, levelsOf, questsCleared, type Lang } from "@/lib/play/quest";
 import { chestKey, usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
+import SectionNav from "@/components/ui/SectionNav";
 
 export default function PlayHome() {
   const { progress, ready, setSkipBasics } = usePlayProgress();
   const [lang, setLang] = useState<Lang>("python");
-  useTutorContext("play", "Code Quest map");
+  useTutorContext("play", "Adventure map");
   useGuide(PLAY_GUIDE, { auto: true, maxAuto: 2, delayMs: 1500 });
 
   useEffect(() => {
@@ -39,18 +38,7 @@ export default function PlayHome() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
-      <nav className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-black/5 dark:border-white/5">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-sm font-bold text-white">V</div>
-          <span className="font-bold text-gray-900 dark:text-white tracking-tight">VibePath</span>
-        </Link>
-        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-          <Link href="/learn" className="hover:text-gray-900 dark:hover:text-white">Learn</Link>
-          <Link href="/practice" className="hover:text-gray-900 dark:hover:text-white">Practice</Link>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav current="play" section="Code Quest" back={{ href: "/" }} />
 
       <main className="max-w-2xl mx-auto px-4 pb-24">
         {/* stats bar */}
@@ -118,6 +106,14 @@ export default function PlayHome() {
               <p className="text-xs text-gray-500 dark:text-gray-400">Open a chest to learn a concept, prove it in a coding workspace, then pass the quiz.</p>
             </div>
             <div className="text-xs font-bold text-pink-500">{chestsOpened}/{CHESTS.length}</div>
+          </div>
+          <div data-testid="play-cheat-first" data-guide="play-cheat" className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-3">
+            <span className="text-2xl" aria-hidden>📋</span>
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-black text-gray-900 dark:text-white">Start with the {lang === "python" ? "Python" : "JavaScript"} cheat sheet <span className="ml-1 text-[9px] font-black uppercase tracking-widest text-violet-600 dark:text-violet-300">Start here</span></div>
+              <p className="text-[11px] text-gray-600 dark:text-gray-400">Every chest begins with the part of the cheat sheet it needs, so nothing is a surprise.</p>
+            </div>
+            <Link href={`/cheatsheet/${lang}?start=1&next=${encodeURIComponent("/play")}`} className="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-2 text-xs font-black text-white hover:brightness-110">🧭 Walk me through it</Link>
           </div>
           {DIFFICULTIES.map((d) => (
             <div key={d} className="mt-4">

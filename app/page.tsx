@@ -112,7 +112,7 @@ export default function Home() {
           <Link href="/play" className="font-bold text-emerald-500 hover:text-emerald-400">Play</Link>
           <Link href="/journey" className={`${nav} hidden sm:block`}>Journey</Link>
           {isFull() && <Link href="/projects" className={`${nav} hidden sm:block`}>My Projects</Link>}
-          <Link href="/roadmap" className={`${nav} hidden sm:block`}>Roadmap</Link>
+          <Link href="/roadmap" className={`${nav} hidden sm:block`}>AI Roadmap</Link>
           <Link href="/practice" className={`${nav} hidden sm:block`}>Practice</Link>
           <ThemeToggle />
         </div>
@@ -228,7 +228,7 @@ export default function Home() {
       <section className="relative z-10 w-full max-w-5xl mx-auto px-4 mt-24">
         <div className="rounded-3xl border border-black/10 dark:border-white/10 bg-gradient-to-br from-violet-500/10 via-transparent to-cyan-500/10 p-6 sm:p-10 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-widest text-violet-500 mb-2">Roadmaps</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-violet-500 mb-2">AI Roadmap</div>
             <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">Ready to go from coding to shipping AI?</h2>
             <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
               The AI Engineer roadmap is {AI_ENGINEER_SUMMARY.weeks} weeks of build-first lessons: LLM apps, RAG, agents, evaluation and safety. One focused task a day, a checkpoint at the end of every phase, interview tips, and a coach on every lesson.

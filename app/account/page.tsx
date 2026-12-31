@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { isFull } from "@/lib/mode";
 import { displayName, useUser } from "@/lib/auth/useUser";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import BackButton from "@/components/ui/BackButton";
 import RequireAuth from "@/components/auth/RequireAuth";
 import { useSyncStore } from "@/lib/sync/store";
 import { deleteAccount } from "./actions";
@@ -69,7 +70,10 @@ export default function AccountPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <header className="flex items-center justify-between px-6 py-4">
-        <Link href="/" className="font-bold text-gray-900 dark:text-white">VibePath</Link>
+        <div className="flex items-center gap-2">
+          <BackButton fallback="/learn" label="Back" />
+          <Link href="/" className="font-bold text-gray-900 dark:text-white">VibePath</Link>
+        </div>
         <ThemeToggle />
       </header>
       <main className="mx-auto max-w-xl px-6 pt-6 pb-20">

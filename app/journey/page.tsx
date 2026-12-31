@@ -4,12 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { fetchCompletedLessonIds } from "@/lib/sync/lessons";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
 import { JOURNEY_GUIDE } from "@/lib/tutor/pageGuides";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import type { Language, Unit, Lesson } from "@/lib/content/types";
+import { sheetFor } from "@/lib/cheatsheets/registry";
+import SectionNav from "@/components/ui/SectionNav";
 
 const LANG_ICONS: Record<string, string> = {
   python: "🐍", javascript: "⚡", typescript: "🔷", html: "🌐",
@@ -114,24 +114,7 @@ export default function JourneyPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
-      <nav className="flex items-center justify-between px-6 py-3.5 border-b border-black/5 dark:border-white/5 sticky top-0 z-20 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-xs font-bold text-white">V</div>
-            <span className="font-bold text-gray-900 dark:text-white text-sm">VibePath</span>
-          </Link>
-          <span className="text-gray-300 dark:text-gray-700">/</span>
-          <span className="text-gray-500 dark:text-gray-400 text-sm">Journey</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link href="/learn" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Curriculum</Link>
-          <Link href="/roadmap" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Roadmap</Link>
-          <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>
-          <Link href="/practice" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Practice</Link>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav current="journey" section="Journey" back={{ href: "/learn", label: "Curriculum" }} />
 
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-8">
         {loadError ? (
@@ -224,6 +207,14 @@ export default function JourneyPage() {
 
                         {isOpen && (
                           <div className="border-t border-black/5 dark:border-white/5 divide-y divide-black/5 dark:divide-white/5">
+                            {sheetFor(t.slug) && (
+                              <div className="px-4 py-2.5" data-testid="journey-cheat">
+                                <div className="flex items-center justify-between gap-2">
+                                  <p className="text-xs font-semibold text-gray-700 dark:text-gray-300">📋 {sheetFor(t.slug)!.title} cheat sheet <span className="ml-1 text-[9px] font-black uppercase tracking-widest text-violet-600 dark:text-violet-300">Start here</span></p>
+                                  <Link href={`/cheatsheet/${t.slug}?start=1`} className="text-[11px] font-black text-violet-600 dark:text-violet-300 hover:underline flex-shrink-0">Open →</Link>
+                                </div>
+                              </div>
+                            )}
                             {t.units.map((u) => {
                               const uTotal = u.lessons.length;
                               const uDone = u.lessons.filter((ls) => completedIds.has(ls.id)).length;

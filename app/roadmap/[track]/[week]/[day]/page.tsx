@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ track: st
   const { track, week, day } = await params;
   const f = find(track, week, day);
   if (!f) return {};
-  return { title: `${f.day.title} · Week ${f.week.week} | ${f.track.title} roadmap | VibePath`, description: f.day.description ?? f.week.goal };
+  return { title: `${f.day.title} · Week ${f.week.week} | ${f.track.title} · AI Roadmap | VibePath`, description: f.day.description ?? f.week.goal };
 }
 
 export default async function DayPage({ params }: { params: Promise<{ track: string; week: string; day: string }> }) {

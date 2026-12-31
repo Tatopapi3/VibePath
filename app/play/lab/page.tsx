@@ -1,9 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
 import { LAB_GUIDE } from "@/lib/tutor/pageGuides";
 import CodeEditor from "@/components/play/CodeEditor";
@@ -12,6 +9,7 @@ import LabStage from "@/components/play/lab/LabStage";
 import LabConsole, { type LabLog } from "@/components/play/lab/LabConsole";
 import LabDocs from "@/components/play/lab/LabDocs";
 import LabMissions, { missionXp } from "@/components/play/lab/LabMissions";
+import LabBreakIt from "@/components/play/lab/LabBreakIt";
 import LabSliders from "@/components/play/lab/LabSliders";
 import { LAB_GAMES, gamesFor, labGame } from "@/lib/play/labgames";
 import type { LabMission, LabMsg } from "@/lib/play/labapi";
@@ -20,6 +18,7 @@ import { runPyScript } from "@/lib/play/engine";
 import { usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
 import type { Lang } from "@/lib/play/quest";
+import SectionNav from "@/components/ui/SectionNav";
 
 const K = {
   code: (l: Lang, g: string) => `vp-lab-v2:code:${l}:${g}`,
@@ -206,7 +205,7 @@ export default function GameLab() {
             {!isText && <label className="flex items-center gap-1 cursor-pointer"><input type="checkbox" checked={liveReload} onChange={toggleLive} className="accent-emerald-500" /> live reload</label>}
           </span>
         </div>
-        <CodeEditor value={code} onChange={setCode} onRun={() => void runNow()} errorLine={error?.line} minHeight={540} label={`${game.title} code`} />
+        <CodeEditor onDark value={code} onChange={setCode} onRun={() => void runNow()} errorLine={error?.line} minHeight={540} label={`${game.title} code`} />
       </div>
       <div className="flex flex-wrap gap-2">
         <button onClick={() => void runNow()} disabled={running} className="px-5 py-2.5 rounded-xl text-sm font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/20 disabled:opacity-50">{running ? "Running…" : "▶ Run"}</button>
@@ -245,14 +244,7 @@ export default function GameLab() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
-      <nav className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-black/5 dark:border-white/5">
-        <Link href="/play" className="flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-violet-500">← Adventure map</Link>
-        <div className="flex items-center gap-3 text-xs font-bold">
-          <span className="text-violet-500">⚡ {progress.xp} XP</span>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav current="play" section="Code Quest" back={{ href: "/play", label: "Adventure map" }} crumbs={[{ label: "Game Lab" }]} actions={<span className="text-xs font-bold text-violet-500">⚡ {progress.xp} XP</span>} />
 
       <main className="max-w-[92rem] mx-auto px-4 sm:px-6 py-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -298,6 +290,10 @@ export default function GameLab() {
 
         <div className="mt-5">
           <SplitPane left={editor} right={preview} leftLabel="Code" rightLabel="Game" leftIcon="✏️" storageKey="vp-lab-split-v2" defaultPct={50} max={70} />
+        </div>
+
+        <div className="mt-8">
+          <LabBreakIt lang={lang} gameId={gameId} gameTitle={currentMine?.name ?? game.title} isText={isText} original={game.code[lang] ?? ""} mainCode={code} />
         </div>
       </main>
     </div>

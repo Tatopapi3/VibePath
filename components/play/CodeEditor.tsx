@@ -10,6 +10,7 @@ export default function CodeEditor({
   errorLine,
   minHeight = 320,
   label = "Your code",
+  onDark = false,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -17,6 +18,8 @@ export default function CodeEditor({
   errorLine?: number | null;
   minHeight?: number;
   label?: string;
+  /** The editor always sits on a dark panel (Game Lab): keep the line numbers readable in both themes. */
+  onDark?: boolean;
 }) {
   const gutter = useRef<HTMLDivElement>(null);
   const lines = value.split("\n").length;
@@ -44,7 +47,7 @@ export default function CodeEditor({
 
   return (
     <div className="flex rounded-b-2xl overflow-hidden bg-transparent" style={{ minHeight }}>
-      <div ref={gutter} aria-hidden className="select-none overflow-hidden py-4 pl-3 pr-2 text-right font-mono text-[13px] leading-[1.625] text-gray-400 dark:text-gray-600 border-r border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02]">
+      <div ref={gutter} aria-hidden className={`select-none overflow-hidden py-4 pl-3 pr-2 text-right font-mono text-[13px] leading-[1.625] ${onDark ? "text-gray-400" : "text-gray-500 dark:text-gray-400"} border-r border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02]`}>
         {Array.from({ length: lines }, (_, i) => (
           <div key={i} className={errorLine === i + 1 ? "text-red-500 font-bold" : ""}>{i + 1}</div>
         ))}

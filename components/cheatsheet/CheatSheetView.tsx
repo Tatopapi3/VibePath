@@ -139,6 +139,14 @@ export default function CheatSheetView({ sheet, embed = false, forceStart = fals
     setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
   }, []);
 
+  // /cheatsheet/python#loops (from a treasure chest, or the drawer inside a lesson) opens on that section.
+  useEffect(() => {
+    const id = window.location.hash.replace(/^#/, "");
+    if (!id || !sheet.sections.some((s) => s.id === id)) return;
+    const t = setTimeout(() => goTo(id), 350);
+    return () => clearTimeout(t);
+  }, [sheet, goTo]);
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-28 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
       <aside className="hidden lg:block">

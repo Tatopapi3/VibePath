@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ track: st
   const { track } = await params;
   const t = getTrack(track);
   if (!t) return {};
-  return { title: `${t.title} roadmap | VibePath`, description: t.blurb };
+  return { title: `${t.title} · AI Roadmap | VibePath`, description: t.blurb };
 }
 
 export default async function TrackPage({ params }: { params: Promise<{ track: string }> }) {

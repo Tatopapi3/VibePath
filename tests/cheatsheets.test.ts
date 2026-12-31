@@ -187,3 +187,20 @@ describe("cheat sheet structure", () => {
     });
   }
 });
+
+describe("treasure chests open the cheat sheet at the section they need", () => {
+  it("every chest concept is mapped, to a section that exists in the Python and JavaScript sheets", async () => {
+    const { CHESTS } = await import("@/lib/play/chests");
+    const { CHEST_SHEET_SECTION } = await import("@/lib/cheatsheets/chestMap");
+    const ids = (slug: string) => new Set(CHEATSHEETS.find((s) => s.slug === slug)!.sections.map((s) => s.id));
+    const py = ids("python"), js = ids("javascript");
+    const problems: string[] = [];
+    for (const c of CHESTS) {
+      const m = CHEST_SHEET_SECTION[c.concept];
+      if (!m) { problems.push(`no sheet section for chest concept "${c.concept}"`); continue; }
+      if (!py.has(m.python)) problems.push(`${c.concept}: python section "${m.python}" does not exist`);
+      if (!js.has(m.javascript)) problems.push(`${c.concept}: javascript section "${m.javascript}" does not exist`);
+    }
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+});

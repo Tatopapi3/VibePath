@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import GuideButton from "@/components/tutor/GuideButton";
 import { useGuide } from "@/lib/tutor/useGuide";
 import { CHEST_GUIDE } from "@/lib/tutor/pageGuides";
 import PixelChest from "@/components/play/PixelChest";
@@ -16,11 +14,16 @@ import { chestLock } from "@/lib/play/path";
 import type { Lang } from "@/lib/play/quest";
 import { chestKey, usePlayProgress } from "@/lib/play/progress";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
+import CheatSheetDrawer from "@/components/cheatsheet/CheatSheetDrawer";
+import { chestSheetSection } from "@/lib/cheatsheets/chestMap";
+import { sheetFor } from "@/lib/cheatsheets/registry";
+import SectionNav from "@/components/ui/SectionNav";
 
-type Stage = "closed" | "opening" | "lesson" | "code" | "quiz" | "loot";
+type Stage = "closed" | "opening" | "sheet" | "lesson" | "code" | "quiz" | "loot";
 
 const STEPS: { id: Exclude<Stage, "opening">; label: string }[] = [
   { id: "closed", label: "Open" },
+  { id: "sheet", label: "Cheat sheet" },
   { id: "lesson", label: "Learn" },
   { id: "code", label: "Code" },
   { id: "quiz", label: "Quiz" },
@@ -101,7 +104,7 @@ export default function TreasurePage() {
 
   const open = () => {
     setStage("opening");
-    setTimeout(() => setStage("lesson"), 1100);
+    setTimeout(() => setStage("sheet"), 1100);
   };
 
   const question = L.quiz[qIndex];
@@ -167,6 +170,26 @@ export default function TreasurePage() {
             <p className="text-xs text-gray-400 mt-3">Learn a concept · Prove it in code · Pass the quiz to claim the loot{best > 0 ? ` · Best: ${"★".repeat(best)}` : ""}</p>
           </section>
         )}
+
+        {stage === "sheet" && (() => {
+          const sheetInfo = sheetFor(lang);
+          const sec = chestSheetSection(chest.concept, lang);
+          return (
+            <section className="mt-8 vp-pop text-center" data-testid="chest-sheet-step" aria-label="Cheat sheet first">
+              <div className="text-5xl" aria-hidden>{sheetInfo?.emoji ?? "📋"}</div>
+              <div className="mt-3 text-[10px] font-black uppercase tracking-widest text-violet-500">Step 1 · Cheat sheet first</div>
+              <h1 className="mt-1 text-2xl font-black text-gray-900 dark:text-white">Look up {chest.concept} before you start</h1>
+              <p className="mx-auto mt-2 max-w-md text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                The {langLabel} cheat sheet has the exact code for this chest in one place. Read the {chest.concept} section, run a row or two, then come back for the lesson and the coding task. It stays one tap away the whole time.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <CheatSheetDrawer slug={lang} section={sec} variant="inline" label={`Open the ${langLabel} cheat sheet`} />
+                <Link href={`/cheatsheet/${lang}?start=1&next=${encodeURIComponent(`/play/treasure/${lang}/${chest.id}`)}${sec ? `#${sec}` : ""}`} className="px-5 py-3 rounded-2xl text-sm font-bold border border-black/10 dark:border-white/15 text-gray-700 dark:text-gray-200 hover:border-violet-500/40">🧭 Walk me through it</Link>
+              </div>
+              <button onClick={() => setStage("lesson")} className="mt-6 px-7 py-3 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/20 hover:brightness-110">I have looked, on to the lesson →</button>
+            </section>
+          );
+        })()}
 
         {stage === "lesson" && (
           <section className="mt-8 vp-pop">
@@ -255,6 +278,8 @@ export default function TreasurePage() {
           </section>
         )}
 
+        {(stage === "lesson" || stage === "code" || stage === "quiz") && <CheatSheetDrawer slug={lang} section={chestSheetSection(chest.concept, lang)} />}
+
         {stage === "loot" && (
           <section className="text-center pt-10 vp-pop">
             {passed ? (
@@ -312,18 +337,7 @@ function RichInline({ text }: { text: string }) {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
-      <nav className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-black/5 dark:border-white/5">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-sm font-bold text-white">V</div>
-          <span className="font-bold text-gray-900 dark:text-white tracking-tight">VibePath</span>
-        </Link>
-        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-          <Link href="/play" className="hover:text-gray-900 dark:hover:text-white">Play</Link>
-          <Link href="/learn" className="hover:text-gray-900 dark:hover:text-white">Learn</Link>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav current="play" section="Code Quest" back={{ href: "/play", label: "Adventure map" }} crumbs={[{ label: "Treasure chest" }]} />
       {children}
     </div>
   );

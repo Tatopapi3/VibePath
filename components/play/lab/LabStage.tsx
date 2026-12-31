@@ -27,6 +27,12 @@ export default function LabStage({ lang, code, runSignal, instanceKey, best, onM
   const codeRef = useRef({ lang, code });
   const onMsgRef = useRef(onMsg);
   const [rebuild, setRebuild] = useState(0);
+  // A frozen worker never hears a later Run. Track what was asked for and what the game actually started, so that after
+  // the watchdog swaps in a fresh worker the newest request is not lost.
+  const requested = useRef<string | null>(null);
+  const acked = useRef<string | null>(null);
+  const rerunAfterRebuild = useRef(false);
+  const lastKey = useRef(instanceKey);
   const [stuck, setStuck] = useState(false);
   const [loading, setLoading] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
@@ -50,14 +56,21 @@ export default function LabStage({ lang, code, runSignal, instanceKey, best, onM
       (m) => {
         if (m.type === "sound") { if (m.name) sound.current.effect(m.name); else sound.current.beep(m.freq ?? 440, m.ms ?? 150); return; }
         if (m.type === "loading") setLoading(m.what);
+        if (m.type === "started") acked.current = requested.current;
         if (m.type === "started" || m.type === "error") setLoading(null);
         onMsgRef.current(m);
       },
       // a frozen worker can never run anything again: throw it away now, a fresh one starts on the next Run
-      () => { setStuck(true); setRebuild((n) => n + 1); }
+      () => { rerunAfterRebuild.current = requested.current !== null && requested.current !== acked.current; setStuck(true); setRebuild((n) => n + 1); }
     );
     runner.current = r;
     setPaused(false);
+    if (rerunAfterRebuild.current) {
+      // the learner already fixed the code while the old worker was frozen: run the newest version on the new worker
+      rerunAfterRebuild.current = false;
+      setStuck(false);
+      r.run(codeRef.current.lang, codeRef.current.code);
+    } else if (lastKey.current !== instanceKey) { requested.current = null; acked.current = null; lastKey.current = instanceKey; }
     return () => {
       r.dispose();
       canvas.remove();
@@ -71,6 +84,7 @@ export default function LabStage({ lang, code, runSignal, instanceKey, best, onM
     if (runSignal === 0) return;
     setPaused(false);
     setStuck(false);
+    requested.current = codeRef.current.code;
     runner.current?.run(codeRef.current.lang, codeRef.current.code);
   }, [runSignal]);
 

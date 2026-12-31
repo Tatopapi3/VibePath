@@ -2,16 +2,16 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { isFull } from "@/lib/mode";
+import { } from "@/lib/mode";
 import { createClient } from "@/lib/supabase/client";
 import { fetchCompletedLessonIds } from "@/lib/sync/lessons";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useTutorContext } from "@/lib/tutor/useTutorContext";
-import GuideButton from "@/components/tutor/GuideButton";
 import StartHere from "@/components/learn/StartHere";
 import { useGuide } from "@/lib/tutor/useGuide";
 import type { Guide } from "@/lib/tutor/store";
 import type { Language, Unit, Lesson } from "@/lib/content/types";
+import { getRecords } from "@/lib/proveit/storage";
+import SectionNav from "@/components/ui/SectionNav";
 
 const LANG_ICONS: Record<string, string> = {
   python: "🐍", javascript: "⚡", typescript: "🔷", html: "🌐",
@@ -36,6 +36,8 @@ export default function LearnPage() {
   const [loading, setLoading] = useState(true);
   const [languagesLoaded, setLanguagesLoaded] = useState(false);
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
+  const [proven, setProven] = useState<Record<string, { stars: number }>>({});
+  useEffect(() => { setProven(getRecords()); }, []);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [section, setSection] = useState<Section>("languages");
 
@@ -140,7 +142,7 @@ export default function LearnPage() {
       { id: "welcome", title: "Welcome to Learn", say: ["This is the curriculum: short lessons, quizzes and coding exercises that build on each other. I will show you around in about a minute.", "You can leave the tour any time with End tour, and bring it back with the 🧭 Guide button at the top."], selector: '[data-tour="curriculum"]' },
       { id: "switch", title: "Two kinds of learning", say: ["Languages is the hands-on coding path. Foundations is about product thinking: how to describe and scope an app before you build it."], selector: '[data-tour="section-switch"]' },
       { id: "tabs", title: "Pick a language", say: ["Every language here is a full path. If you are completely new, start with HTML, then CSS, then JavaScript, or pick Python if you like to read code that looks like English."], selector: '[data-tour="lang-tabs"]' },
-      { id: "start", title: "Start with the cheat sheet", say: ["Before the first lesson, read the short cheat sheet for your language. It is a map of the code you will use, and I walk you through it. After that the lessons feel familiar instead of scary."], selector: '[data-guide="start-here"]' },
+      { id: "start", title: "Unit 0: the cheat sheet", say: ["The cheat sheet is the first thing on every language, above unit 1. Read the short cheat sheet for your language. It is a map of the code you will use, and I walk you through it. After that the lessons feel familiar instead of scary."], selector: '[data-guide="start-here"]' },
       { id: "units", title: "Then work through the units", say: ["Open a unit to see its lessons. The icons tell you what is inside: 📖 a lesson to read, 🧠 a quiz, ⚡ a coding challenge, ✅ a review. Your progress is saved on this device."], selector: '[data-tour="curriculum"]' },
       { id: "tutor", title: "I am always here", say: ["Stuck on a concept? Open the tutor and ask. I always know which lesson you are on, and I can explain it again, give another example, or quiz you."], selector: '[data-tour="tutor"]' },
     ],
@@ -150,27 +152,12 @@ export default function LearnPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
       {/* Nav */}
-      <nav className="flex items-center justify-between px-6 py-3.5 border-b border-black/5 dark:border-white/5 sticky top-0 z-20 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-xs font-bold text-white">V</div>
-            <span className="font-bold text-gray-900 dark:text-white text-sm">VibePath</span>
-          </Link>
-          <span className="text-gray-300 dark:text-gray-700">/</span>
-          <span className="text-gray-500 dark:text-gray-400 text-sm">Learn</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link href="/learn/my-app" className="text-xs font-bold text-fuchsia-600 dark:text-fuchsia-300 hover:text-fuchsia-500 transition-colors">My apps</Link>
-          <Link href="/journey" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Journey</Link>
-          {isFull() && <Link href="/projects" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">My Projects</Link>}
-          <Link href="/roadmap" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Roadmap</Link>
-          <Link href="/play" className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors font-bold">Play</Link>
-          <Link href="/practice" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">Practice</Link>
-          <Link href="/build" className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium">← Builder</Link>
-          <GuideButton />
-          <ThemeToggle />
-        </div>
-      </nav>
+      <SectionNav
+        current="learn"
+        section="Learn"
+        back={{ href: "/build", label: "Builder" }}
+        actions={<Link href="/learn/my-app" className="text-xs font-bold text-fuchsia-600 dark:text-fuchsia-300 hover:text-fuchsia-500 transition-colors">My apps</Link>}
+      />
 
       {/* Section switch + language tabs */}
       <div className="border-b border-black/5 dark:border-white/5 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm sticky top-[53px] z-10">
@@ -239,9 +226,6 @@ export default function LearnPage() {
           </div>
         ) : null}
 
-        {section === "languages" && activeLang && !loadError && (
-          <StartHere slug={activeLang.slug} firstUnitHref={units[0]?.lessons[0] ? `/lesson/${units[0].lessons[0].id}` : undefined} />
-        )}
 
         {loadError ? (
           <div className="text-center py-20 max-w-sm mx-auto">
@@ -255,6 +239,7 @@ export default function LearnPage() {
           </div>
         ) : loading ? (
           <div className="space-y-3">
+            {section === "languages" && activeLang && <StartHere slug={activeLang.slug} color={activeLang.color} />}
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="h-16 rounded-2xl bg-gray-200/60 dark:bg-gray-800/40 animate-pulse" />
             ))}
@@ -266,6 +251,9 @@ export default function LearnPage() {
           </div>
         ) : (
           <div className="space-y-3">
+            {section === "languages" && activeLang && (
+              <StartHere slug={activeLang.slug} color={activeLang.color} firstUnitHref={units[0]?.lessons[0] ? `/lesson/${units[0].lessons[0].id}` : undefined} />
+            )}
             {units.map((unit, idx) => {
               const isOpen = expandedUnit === unit.id;
               return (
@@ -312,7 +300,7 @@ export default function LearnPage() {
                           </div>
                           <div className="flex items-center gap-2 flex-shrink-0">
                             {completedIds.has(lesson.id) && (
-                              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold" title="Completed">✓</span>
+                              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold" title={proven[lesson.id] ? `Proven, ${proven[lesson.id].stars} of 3 stars` : "Completed"}>✓{proven[lesson.id] ? <span className="ml-0.5 text-amber-500">{"★".repeat(proven[lesson.id].stars)}</span> : null}</span>
                             )}
                             <span className="text-[10px] text-yellow-600 dark:text-yellow-500 font-bold">+{lesson.xp_reward} XP</span>
                             <span className="text-gray-400 dark:text-gray-600 group-hover:text-gray-600 dark:group-hover:text-gray-400 transition-colors text-sm">→</span>
