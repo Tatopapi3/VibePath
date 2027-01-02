@@ -66,7 +66,7 @@ PASS  autoencoder: reads as a lab, not a stub
 PASS  axe: autoencoder lab (desktop)
 PASS  gan: lab loads
 PASS  gan: Back button
-PASS  gan: the fakes move toward the real data  — -0.00 · 0.12 -> 3.43 · 0.44
+PASS  gan: the fakes move toward the real data  — -0.00 · 0.12 -> 2.58 · 0.14
 PASS  gan: Two humps resets the run
 PASS  gan: code block
 PASS  gan: honest notes

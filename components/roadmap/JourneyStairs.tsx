@@ -87,11 +87,11 @@ function Scene() {
       {/* the train waiting at the platform */}
       <g>
         <rect x="0" y="536" width={X(0) - 10} height="26" fill="#0b0f14" />
-        <path d="M0 548 H300 M0 556 H300" stroke="#475569" strokeWidth="3" />
-        <rect x="8" y="372" width="296" height="150" rx="18" fill="#94a3b8" />
-        <rect x="8" y="474" width="296" height="16" fill="#14b8a6" />
-        {[0, 1, 2, 3].map((k) => <g key={k}><rect x={30 + k * 70} y="392" width="52" height="46" rx="8" fill="#fde68a" opacity="0.92" /><rect x={30 + k * 70} y="392" width="52" height="46" rx="8" fill="none" stroke="#475569" strokeWidth="3" /></g>)}
-        <rect x="8" y="518" width="296" height="12" rx="4" fill="#1f2937" />
+        <path d="M0 548 H150 M0 556 H150" stroke="#475569" strokeWidth="3" />
+        <rect x="-40" y="372" width="190" height="150" rx="18" fill="#94a3b8" />
+        <rect x="-40" y="474" width="190" height="16" fill="#14b8a6" />
+        {[0, 1].map((k) => <g key={k}><rect x={14 + k * 62} y="392" width="48" height="46" rx="8" fill="#fde68a" opacity="0.92" /><rect x={14 + k * 62} y="392" width="48" height="46" rx="8" fill="none" stroke="#475569" strokeWidth="3" /></g>)}
+        <rect x="-40" y="518" width="190" height="12" rx="4" fill="#1f2937" />
       </g>
       {/* the platform */}
       <rect x="0" y="562" width={X(0)} height={H - 562} fill="#4b5563" />
