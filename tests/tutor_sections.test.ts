@@ -14,6 +14,8 @@ describe("which section a page belongs to", () => {
     ["/roadmap", "roadmap", "AI Roadmap"],
     ["/roadmap/ai-engineer", "roadmap", "AI Roadmap"],
     ["/roadmap/ai-engineer/3/2", "roadmap", "AI Roadmap"],
+    ["/roadmap/neural-networks", "neural", "Neural Networks"],
+    ["/roadmap/neural-networks/transformer", "neural", "Neural Networks"],
     ["/play", "play", "Code Quest"],
     ["/play/quest/python/3", "quest", "Code Quest"],
     ["/play/treasure/python/4", "chest", "Treasure chest"],

@@ -58,7 +58,7 @@ describe("page guides", () => {
 
   it("there is a guide for every major section", () => {
     const ids = guides.map(([, g]) => g.id);
-    for (const id of ["build-start", "build-done", "practice", "journey", "play", "quest-level", "treasure-chest", "game-lab", "roadmap-index", "roadmap-track", "roadmap-day", "cheatsheet-index", "projects", "prove-it"]) expect(ids, id).toContain(id);
+    for (const id of ["build-start", "build-done", "practice", "journey", "play", "quest-level", "treasure-chest", "game-lab", "roadmap-index", "nn-overview", "nn-lab", "roadmap-track", "roadmap-day", "cheatsheet-index", "projects", "prove-it"]) expect(ids, id).toContain(id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 

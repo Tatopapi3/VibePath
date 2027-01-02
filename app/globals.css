@@ -67,3 +67,22 @@ pre::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
   [data-guide-target="true"] { animation: none; }
   @keyframes vp-guide-in { from { opacity: 1; } to { opacity: 1; } }
 }
+
+/* ---- neural network art (AI Roadmap > Neural Networks) ---- */
+@keyframes vp-nn-pulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.95; } }
+@keyframes vp-nn-kernel { 0% { transform: translate(0, 0); } 25% { transform: translate(24px, 0); } 50% { transform: translate(24px, 24px); } 75% { transform: translate(0, 24px); } 100% { transform: translate(0, 0); } }
+@keyframes vp-nn-flow { to { stroke-dashoffset: -24; } }
+@keyframes vp-nn-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes vp-nn-climb { from { transform: translate(var(--x0, 0px), var(--y0, 0px)); } to { transform: translate(var(--x1, 0px), var(--y1, 0px)); } }
+@keyframes vp-nn-twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes vp-nn-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.vp-nn-pulse { animation: vp-nn-pulse 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.vp-nn-kernel { animation: vp-nn-kernel 4s steps(1, end) infinite; }
+.vp-nn-flow { stroke-dasharray: 5 7; animation: vp-nn-flow 1.4s linear infinite; }
+.vp-nn-hop { animation: vp-nn-hop 1.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.vp-nn-twinkle { transform-box: fill-box; transform-origin: center; animation: vp-nn-twinkle 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.vp-nn-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: vp-nn-sway 3.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .vp-nn-pulse, .vp-nn-kernel, .vp-nn-flow, .vp-nn-hop, .vp-nn-twinkle, .vp-nn-sway { animation: none; }
+  .vp-nn-pulse { opacity: 0.6; }
+}

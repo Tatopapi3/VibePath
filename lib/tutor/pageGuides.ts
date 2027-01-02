@@ -96,8 +96,30 @@ export const ROADMAP_INDEX_GUIDE: Guide = {
   id: "roadmap-index",
   title: "How the AI Roadmap works",
   steps: [
-    { id: "what", title: "A path, not a pile of videos", say: ["The AI Roadmap is a week-by-week plan with one focused task a day and a checkpoint at the end of each phase. Pick the one that matches the job you want."], selector: '[data-guide="roadmap-cards"]' },
+    { id: "poster", title: "The big picture", say: ["This poster is the shape of modern AI work: you start by prompting a model, add your own data with RAG, let it use tools as an agent, connect it to the world with MCP, measure it with evaluation, and finally orchestrate it all."], selector: '[data-guide="roadmap-hero"]' },
+    { id: "journey", title: "Your journey in 20 steps", say: ["Here is a student climbing from Python up to production AI. Every step is a technology, and it opens the lesson, lab or cheat sheet for it. Steps you have finished get a tick, and the student stands on the next one."], selector: '[data-guide="roadmap-journey"]' },
+    { id: "what", title: "A path, not a pile of videos", say: ["Each roadmap below is a week-by-week plan with one focused task a day and a checkpoint at the end of each phase. Pick the one that matches the job you want."], selector: '[data-guide="roadmap-cards"]' },
+    { id: "nn", title: "Neural networks, up close", say: ["Want to see how the models actually work? These six labs let you train a real tiny network in your browser: feedforward, convolutional, recurrent, autoencoder, GAN and transformer."], selector: '[data-guide="roadmap-nn"]', cta: { label: "Open the neural network labs", href: "/roadmap/neural-networks" } },
     { id: "more", title: "More coming", say: ["The AI Engineer roadmap is ready now. The AI Product Engineer roadmap is on its way."] },
+  ],
+};
+
+export const NN_OVERVIEW_GUIDE: Guide = {
+  id: "nn-overview",
+  title: "How the neural network labs work",
+  steps: [
+    { id: "panels", title: "Six families of network", say: ["Almost every AI system is built from a few kinds of network. Each card shows one and what it is good at: tables, images, sequences, compressing, creating, and language."], selector: '[data-guide="nn-panels"]' },
+    { id: "labs", title: "Open any lab", say: ["Each card opens a lab where a real, tiny network runs live in your browser. You can train it, change it and break it. Start with the feedforward network, then pick whichever sounds most interesting.", "Every lab ends with the key code in Python and a three-question check. Pass it and the card gets a tick."] },
+  ],
+};
+
+export const NN_LAB_GUIDE: Guide = {
+  id: "nn-lab",
+  title: "How a neural network lab works",
+  steps: [
+    { id: "lab", title: "Play with it", say: ["This is a real network running live. Press Train and watch the numbers move, then change something: the data, the size, the speed. Each lab lists a few things worth trying right below it."], selector: '[data-guide="nn-lab"]' },
+    { id: "code", title: "The same idea in Python", say: ["Under the lab is the key idea in plain numpy. It runs exactly as written, so you can paste it into the Python sandbox and change it."], selector: '[data-guide="nn-code"]' },
+    { id: "quiz", title: "Prove it", say: ["Three multiple-choice questions check that the idea stuck. Every answer needs to be right to earn the tick, and each wrong answer tells you why. The honest notes at the bottom say exactly what the lab simplifies."], selector: '[data-guide="nn-quiz"]' },
   ],
 };
 

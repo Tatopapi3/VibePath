@@ -59,7 +59,7 @@ function contextBlock(ctx?: PageContext): string {
     return `\n\nThe learner is in the Practice area (quiz drills and a code playground). Help them reason it out — nudge toward the answer rather than just handing it over.`;
   }
   if (ctx.kind === "roadmap") {
-    return `\n\nThe learner is on a day of the AI Roadmap, the AI Engineer track (a build-first path to shipping production AI). You are the coach for this day${
+    return `\n\nThe learner is on the AI Roadmap, either a day of the AI Engineer track (a build-first path to shipping production AI) or one of the hands-on neural network labs (small networks that really run in their browser; be honest about what the lab simplifies). You are the coach for this page${
       ctx.title ? `: "${ctx.title}"` : ""
     }. Stay grounded in the lesson below. If they ask something outside it, answer briefly and point back to today's topic. Never invent links, libraries or version numbers; if you aren't sure, say so.
 Be direct and concrete, like a good senior teammate: short paragraphs, a tiny code snippet when it helps, one next step rather than a list of ten. Keep replies under about 180 words unless they ask for depth.

@@ -1,0 +1,101 @@
+PASS  roadmap: one h1, 'The AI Roadmap'
+PASS  roadmap: poster has six stickers linking to real lessons
+PASS  roadmap: sticker links  — /roadmap/ai-engineer/1/4,/roadmap/ai-engineer/4/1,/roadmap/ai-engineer/5/1,/roadmap/ai-engineer/5/1,/roadmap/ai-engineer/7/1,/roadmap/ai-engineer/6/1
+PASS  journey: 20 steps as a list
+PASS  journey: caption 'A journey, not a shortcut.'
+PASS  journey: sign TIMES SQ – 42 ST
+PASS  journey: hover shows the detail card
+PASS  journey: keyboard focus shows the detail card
+PASS  journey: step 12 opens the convolution lab
+PASS  journey: student climbs when steps are done  — 70.4% -> 22.4%
+PASS  journey: 5 of 20 ticked
+PASS  journey: you-are-here step is marked
+PASS  axe: roadmap (desktop, dark)
+PASS  roadmap: neural network teaser links to the section
+PASS  roadmap: nav has a Neural networks link
+PASS  axe: roadmap (desktop, light)
+PASS  roadmap mobile: poster becomes six sticker cards
+PASS  roadmap mobile: no sideways scroll
+PASS  roadmap mobile: staircase becomes a ladder of 20 steps
+PASS  axe: roadmap (390px)
+PASS  overview: six panels
+PASS  overview: panel titles  — feedforward network | convolutional network | recurrent network | autoencoder | generative adversarial network | transformer
+PASS  overview: Back button
+PASS  axe: neural networks overview (desktop)
+PASS  overview: tutor header says Neural Networks
+PASS  overview mobile: no sideways scroll
+PASS  axe: neural networks overview (390px)
+PASS  feedforward: lab loads
+PASS  feedforward: Back button
+PASS  feedforward: training reaches high accuracy on the circle  — 100%
+PASS  feedforward: loss is shown
+PASS  feedforward: switching data resets the network
+PASS  feedforward: add a layer
+PASS  feedforward: spiral trains without errors
+PASS  feedforward: code block
+PASS  feedforward: honest notes
+PASS  feedforward: reads as a lab, not a stub
+PASS  axe: feedforward lab (desktop)
+PASS  convolutional: lab loads
+PASS  convolutional: Back button
+PASS  convolutional: kernel and position change the sum
+PASS  convolutional: stride 2 gives 3x3
+PASS  convolutional: padding 1 with stride 2 gives 4x4
+PASS  convolutional: clicking a pixel flips it
+PASS  convolutional: max pool shows a pooled map
+PASS  convolutional: code block
+PASS  convolutional: honest notes
+PASS  convolutional: reads as a lab, not a stub
+PASS  axe: convolutional lab (desktop)
+PASS  recurrent: lab loads
+PASS  recurrent: Back button
+PASS  recurrent: loss falls with training  — 1.685 -> 0
+PASS  recurrent: it guesses the next character
+PASS  recurrent: code block
+PASS  recurrent: honest notes
+PASS  recurrent: reads as a lab, not a stub
+PASS  axe: recurrent lab (desktop)
+PASS  autoencoder: lab loads
+PASS  autoencoder: Back button
+PASS  autoencoder: error falls with training (code of 8)  — 0.0045
+PASS  autoencoder: a code of 1 number is worse than 8  — 0.109 vs 0.0045
+PASS  autoencoder: code map appears for 2 numbers
+PASS  autoencoder: code block
+PASS  autoencoder: honest notes
+PASS  autoencoder: reads as a lab, not a stub
+PASS  axe: autoencoder lab (desktop)
+PASS  gan: lab loads
+PASS  gan: Back button
+PASS  gan: the fakes move toward the real data  — -0.00 · 0.12 -> 2.58 · 0.14
+PASS  gan: Two humps resets the run
+PASS  gan: code block
+PASS  gan: honest notes
+PASS  gan: reads as a lab, not a stub
+PASS  axe: gan lab (desktop)
+PASS  transformer: lab loads
+PASS  transformer: Back button
+PASS  transformer: 'it' attends most to 'cat'  — it spends its attention like this: cat 55%, it 12%, the 7%, sat 7%.
+PASS  transformer: head 2 sends 'it' to 'because'
+PASS  transformer: choosing another word updates the summary
+PASS  transformer: causal mask on
+PASS  transformer: every row adds up to about 100 (rounded)  — 100,100,99,99,99,99,99
+PASS  transformer: code block
+PASS  transformer: honest notes
+PASS  transformer: reads as a lab, not a stub
+PASS  axe: transformer lab (desktop)
+PASS  quiz: each answer explains itself
+PASS  quiz: passing is saved in this browser  — {"passed":["feedforward"]}
+PASS  overview: proved lab is marked
+PASS  feedforward mobile: no sideways scroll
+PASS  axe: feedforward lab (390px)
+PASS  convolutional mobile: no sideways scroll
+PASS  recurrent mobile: no sideways scroll
+PASS  autoencoder mobile: no sideways scroll
+PASS  gan mobile: no sideways scroll
+PASS  transformer mobile: no sideways scroll
+PASS  axe: transformer lab (390px)
+PASS  reduced motion: the panel art stands still  — 0 animations running
+PASS  reduced motion: the poster and staircase stand still  — 0 animations running
+PASS  no page errors in the whole run
+
+ALL PASSED (99 checks)

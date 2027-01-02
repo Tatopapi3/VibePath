@@ -5,7 +5,7 @@
 import type { TutorContext } from "./store";
 
 export type SectionKey =
-  | "build" | "learn" | "myapps" | "lesson" | "journey" | "roadmap" | "practice" | "play" | "lab" | "quest" | "chest"
+  | "build" | "learn" | "myapps" | "lesson" | "journey" | "roadmap" | "neural" | "practice" | "play" | "lab" | "quest" | "chest"
   | "cheatsheet" | "projects" | "account" | "home";
 
 export interface Section {
@@ -26,6 +26,7 @@ export const SECTIONS: Record<SectionKey, Section> = {
   lesson: { key: "lesson", kind: "lesson", label: "Lesson", hello: "Hi! I'm your tutor for this lesson. Ask me to explain it another way, give an example, or quiz you.", suggestions: ["Explain this a different way", "Give me another example", "Quiz me on this"] },
   journey: { key: "journey", kind: "journey", label: "Journey", hello: "Hi! This is your Journey: every lesson in order. Ask me what to do next and I'll look at your progress.", suggestions: ["What should I focus on next?", "Explain where I am in the journey"] },
   roadmap: { key: "roadmap", kind: "roadmap", label: "AI Roadmap", hello: "Hi! I'm your coach for the AI Roadmap, a week-by-week path to shipping real AI. Ask about any day, or have me quiz you like an interviewer.", suggestions: ["Explain this like I'm new to it", "Quiz me with one interview question", "What should I build to practice this?"] },
+  neural: { key: "neural", kind: "roadmap", label: "Neural Networks", hello: "Hi! I'm your tutor for the neural network labs. Train a tiny network, break it, and ask me why it does what it does. I can also quiz you.", suggestions: ["Explain what I'm looking at", "Why did my loss go up?", "Quiz me with one question"] },
   practice: { key: "practice", kind: "practice", label: "Practice", hello: "Hi! I'm your tutor for Practice. Drill questions or solve code challenges, and ask me for a hint any time (I won't just give the answer).", suggestions: ["I'm stuck, give me a hint", "Why is my answer wrong?", "Explain the concept behind this"] },
   play: { key: "play", kind: "play", label: "Code Quest", hello: "Hi! I'm your tutor for Code Quest. Open a treasure chest to learn an idea, then use it in the game levels. Ask me for hints, not spoilers.", suggestions: ["Which chest should I open first?", "What does a loop do?", "Give me a hint without the answer"] },
   quest: { key: "quest", kind: "play", label: "Code Quest", hello: "Hi! I can give hints for this level without spoiling it. Tell me what you tried.", suggestions: ["Give me a hint without the answer", "Why did my ninja stop?", "What does a loop do?"] },
@@ -45,6 +46,7 @@ export function sectionFor(pathname: string): Section {
   if (is("/learn")) return SECTIONS.learn;
   if (is("/lesson")) return SECTIONS.lesson;
   if (is("/journey")) return SECTIONS.journey;
+  if (is("/roadmap/neural-networks")) return SECTIONS.neural;
   if (is("/roadmap")) return SECTIONS.roadmap;
   if (is("/practice")) return SECTIONS.practice;
   if (is("/play/lab")) return SECTIONS.lab;
