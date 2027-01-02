@@ -32,6 +32,7 @@ export const PRACTICE_GUIDE: Guide = {
     { id: "what", title: "Practice makes it stick", say: ["This is where you drill what you have learned. Nothing here is graded for a mark: it is for building speed and confidence.", "If you have not read the cheat sheet for your language yet, do that first. It makes practice much easier."], cta: { label: "Open the cheat sheets", href: "/cheatsheet" } },
     { id: "drill", title: "Quiz Drill", say: ["Ten random questions from the lessons you can unlock, with instant feedback. Great for a quick five minutes. Wrong answers show the explanation straight away."], selector: '[data-guide="practice-drill"]' },
     { id: "play", title: "Code Playground", say: ["Pick a coding challenge, write your solution, and run it for real. It checks your code against test cases, including tricky ones, and tells you which test failed so you can fix it."], selector: '[data-guide="practice-play"]' },
+    { id: "sandbox", title: "Sandbox", say: ["The Sandbox is a free workspace with no questions and no score. Run a tiny web page, Python or SQL project, change it, and break it on purpose to see what errors look like."], selector: '[data-guide="practice-sandbox"]' },
   ],
 };
 
@@ -171,5 +172,29 @@ export const PROVE_IT_GUIDE: Guide = {
     { id: "mc", title: "Questions first", say: ["Answer each one, and read the explanation even when you are right. You can miss one and still move on, and the answers change order if you try again."] },
     { id: "code", title: "Then code", say: ["The coding questions run in the same sandbox as everywhere else. Press Check to run the tests, use Hints when you are stuck, and peek at a solution only as a last step (it lowers your stars).", "Every question is checked against a known-good solution before you see it."] },
     { id: "skip", title: "Never stuck", say: ["You can re-read the lesson or skip for now. Skipping just means the lesson is not marked as proven yet, and you can come back any time."], selector: '[data-testid="prove-skip"]' },
+  ],
+};
+
+export const PHILOSOPHY_GUIDE: Guide = {
+  id: "philosophy",
+  title: "Juan's Philosophy: how to read this page",
+  steps: [
+    { id: "what", title: "A path for people new to tech", say: ["This page is Juan's idea of how to break into technology if you have no technical background and have never programmed. It starts with how he began, and ends with steps you can follow right here.", "You don't need to read it all at once. Come back to any part."], selector: '[data-guide="philosophy-hero"]' },
+    { id: "parts", title: "The parts of an app", say: ["Almost every app is made of the same few pieces: the front end you see, an API that carries requests, the back end that does the work, a database that remembers, and hosting that keeps it online.", "Tap a part to see what it is. You will spot all of them in the code the Builder writes."], selector: '[data-guide="philosophy-parts"]' },
+    { id: "path", title: "Four steps", say: ["Step 1 is vibe coding: describe an app and watch the code appear. Step 2 is small projects in HTML, CSS and JavaScript. Step 3 is Python and SQL. Step 4 is building your own.", "Each step links to the place in VibePath where you do it."], selector: '[data-guide="philosophy-path"]' },
+    { id: "start", title: "Start small", say: ["If you are brand new, press Build my first app and type one sentence. Or open the Sandbox to run and change your first few lines of code.", "Ask me anything at any point. There are no silly questions."], selector: '[data-guide="philosophy-start"]', cta: { label: "Open the Sandbox", href: "/sandbox" } },
+  ],
+};
+
+export const SANDBOX_GUIDE: Guide = {
+  id: "sandbox",
+  title: "How the Sandbox works",
+  steps: [
+    { id: "what", title: "A free place to try things", say: ["The Sandbox is a workspace where you can write and run code with nothing to install. It is for playing: you cannot break anything, and breaking things on purpose is a good way to learn.", "There are three tabs: a web page (HTML, CSS and JavaScript), Python, and SQL."], selector: '[data-guide="sandbox-tabs"]' },
+    { id: "starter", title: "Start from a tiny project", say: ["Pick a starter to load a small working project. Each one has things to try and ways to break it.", "Or clear it and write your own from scratch."], selector: '[data-guide="sandbox-starters"]' },
+    { id: "run", title: "Write, run, read", say: ["Change the code, then press Run (or Ctrl or Cmd plus Enter). Web pages update live as you type. Python and SQL show their output underneath.", "When something goes wrong, read the message: it says what and where. I will explain it in plain words."], selector: '[data-guide="sandbox-editor"]' },
+    { id: "break", title: "Break it on purpose", say: ["Press one of the break-it buttons to make a single mistake, then run it. You will see what the error looks like, and you can press Undo to fix it.", "Some mistakes show an error and some are silent and just give a wrong answer. Learning the difference is a big part of coding."], selector: '[data-guide="sandbox-break"]' },
+    { id: "replay", title: "See how it's built", say: ["See how it's built replays the code being added one line at a time, like the Builder does. Watch how the page takes shape as each line arrives.", "You can slow it down, pause it, or jump to the end."], selector: '[data-guide="sandbox-replay"]' },
+    { id: "save", title: "Keep what you make", say: ["Save gives your scratchpad a name, and it is kept in this browser (up to 20). Share copies a link that holds your code, so anyone can open it.", "Your work is also saved automatically as you type."], selector: '[data-guide="sandbox-pads"]' },
   ],
 };

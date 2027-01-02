@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useGuide } from "@/lib/tutor/useGuide";
 import { PRACTICE_GUIDE } from "@/lib/tutor/pageGuides";
@@ -134,6 +135,7 @@ export default function PracticePage() {
             <p className="text-gray-700 dark:text-gray-300 font-medium mb-2">Practice unavailable</p>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">{loadError}</p>
             <button onClick={() => window.location.reload()} className="text-xs font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white px-4 py-2 rounded-lg transition-all">Retry</button>
+            <p className="mt-6 text-xs text-gray-500 dark:text-gray-400">The <Link href="/sandbox" data-guide="practice-sandbox" className="font-bold text-emerald-700 dark:text-emerald-300 underline">Sandbox</Link> works without it.</p>
           </div>
         ) : loading ? (
           <div className="space-y-3">
@@ -198,6 +200,20 @@ export default function PracticePage() {
                 </p>
                 <p className="text-[11px] text-gray-400 dark:text-gray-600 mt-3">{playList.length} runnable challenges</p>
               </button>
+
+              <Link
+                href="/sandbox"
+                data-guide="practice-sandbox"
+                data-testid="practice-sandbox-card"
+                className="sm:col-span-2 text-left p-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] hover:border-emerald-500/60 transition-colors"
+              >
+                <div className="text-2xl mb-3">🧪</div>
+                <h2 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Sandbox</h2>
+                <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                  A free workspace for HTML, CSS, JavaScript, Python and SQL. Start from a tiny project, change it, break it on purpose, and watch it get built line by line.
+                </p>
+                <p className="text-[11px] text-emerald-700 dark:text-emerald-300 font-bold mt-3">Open the Sandbox →</p>
+              </Link>
             </div>
           </>
         )}

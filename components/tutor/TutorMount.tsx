@@ -8,7 +8,7 @@ import GuideSpotlight from "./GuideSpotlight";
 
 // The tutor rides along with the learning + building surfaces, not the
 // marketing landing page.
-const ROUTES = ["/build", "/learn", "/lesson", "/practice", "/journey", "/roadmap", "/cheatsheet", "/play", "/projects"];
+const ROUTES = ["/build", "/learn", "/lesson", "/practice", "/journey", "/roadmap", "/cheatsheet", "/play", "/projects", "/philosophy", "/sandbox"];
 
 export default function TutorMount() {
   const pathname = usePathname();

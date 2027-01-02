@@ -6,7 +6,7 @@ import type { TutorContext } from "./store";
 
 export type SectionKey =
   | "build" | "learn" | "myapps" | "lesson" | "journey" | "roadmap" | "neural" | "practice" | "play" | "lab" | "quest" | "chest"
-  | "cheatsheet" | "projects" | "account" | "home";
+  | "cheatsheet" | "projects" | "philosophy" | "sandbox" | "account" | "home";
 
 export interface Section {
   key: SectionKey;
@@ -34,6 +34,8 @@ export const SECTIONS: Record<SectionKey, Section> = {
   lab: { key: "lab", kind: "play", label: "Game Lab", hello: "Hi! I'm your tutor for Game Lab. Change the game, break it on purpose, and ask me what any error means.", suggestions: ["What should I change first?", "Why did my game break?", "How do I add a second enemy?"] },
   cheatsheet: { key: "cheatsheet", kind: "cheatsheet", label: "Cheat sheets", hello: "Hi! A cheat sheet is the code you'll use most, in one place. Ask me about any row, or press Walk me through it.", suggestions: ["Explain this section like I'm new", "Which of these do I need first?", "Quiz me on this section"] },
   projects: { key: "projects", kind: "learn", label: "Builder", hello: "Hi! This is the Builder's front door. Describe an app to start one, or reopen a project you saved. Ask me how to word your idea, or what to build next.", suggestions: ["How do I describe my app well?", "What should I build first?", "How do projects and the free limit work?"] },
+  philosophy: { key: "philosophy", kind: "philosophy", label: "Juan's Philosophy", hello: "Hi! This page is Juan's story of how to get into technology from a non-technical background. Ask me where to start, or what the parts of an app are.", suggestions: ["Where should I start if I'm brand new?", "What are the parts of an app?", "Why start by building instead of reading?"] },
+  sandbox: { key: "sandbox", kind: "sandbox", label: "Sandbox", hello: "Hi! This is your free workspace for HTML, CSS, JavaScript, Python and SQL. Run something, change it, break it on purpose, and ask me what any error means.", suggestions: ["What does this error mean?", "What should I change first?", "Explain my code line by line"] },
   account: { key: "account", kind: "generic", label: "Account", hello: "Hi! Ask me anything about your account, or head back to learning.", suggestions: ["What does signing in change?", "Where is my progress saved?"] },
 };
 
@@ -55,6 +57,8 @@ export function sectionFor(pathname: string): Section {
   if (is("/play")) return SECTIONS.play;
   if (is("/cheatsheet")) return SECTIONS.cheatsheet;
   if (is("/projects")) return SECTIONS.projects;
+  if (is("/philosophy")) return SECTIONS.philosophy;
+  if (is("/sandbox")) return SECTIONS.sandbox;
   if (is("/account") || is("/login")) return SECTIONS.account;
   return SECTIONS.home;
 }

@@ -224,6 +224,29 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Juan's philosophy */}
+      <section className="relative z-10 w-full max-w-5xl mx-auto px-4 mt-20" aria-label="Juan's Philosophy">
+        <div className="rounded-3xl border border-violet-500/25 bg-gradient-to-br from-violet-500/[0.10] via-transparent to-fuchsia-500/[0.08] p-6 sm:p-10 grid md:grid-cols-[1.3fr_1fr] gap-8 items-center">
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-violet-500 mb-2">Juan&apos;s Philosophy</div>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">New to tech? Start by building, then learn how it works.</h2>
+            <p className="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">A four-step path for career changers who have never programmed: vibe code an app and watch the code appear, build small projects in HTML, CSS and JavaScript, then Python and SQL, then your own.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/philosophy" className="px-6 py-3 rounded-2xl font-black text-sm text-white bg-gradient-to-r from-violet-500 to-fuchsia-600 shadow-lg shadow-violet-500/25 hover:brightness-110 transition">Read the path →</Link>
+              <Link href="/sandbox" className="px-5 py-3 rounded-2xl font-bold text-sm border border-black/10 dark:border-white/15 text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/10 transition">Try the Sandbox</Link>
+            </div>
+          </div>
+          <ol className="space-y-2 text-sm" aria-label="The four steps">
+            {["Vibe code and watch the code appear", "Small projects: HTML, CSS, JavaScript", "Python and SQL", "Your own projects"].map((t, i) => (
+              <li key={t} className="flex items-center gap-3 rounded-2xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-4 py-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-600 text-xs font-black text-white">{i + 1}</span>
+                <span className="font-semibold text-gray-800 dark:text-gray-100">{t}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* roadmaps */}
       <section className="relative z-10 w-full max-w-5xl mx-auto px-4 mt-24">
         <div className="rounded-3xl border border-black/10 dark:border-white/10 bg-gradient-to-br from-violet-500/10 via-transparent to-cyan-500/10 p-6 sm:p-10 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">

@@ -86,3 +86,16 @@ pre::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
   .vp-nn-pulse, .vp-nn-kernel, .vp-nn-flow, .vp-nn-hop, .vp-nn-twinkle, .vp-nn-sway { animation: none; }
   .vp-nn-pulse { opacity: 0.6; }
 }
+
+/* ---- Juan's Philosophy + Sandbox art ---- */
+@keyframes vp-ph-type { 0%, 8% { transform: scaleX(0); opacity: 0.2; } 30%, 88% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(0); opacity: 0.2; } }
+@keyframes vp-ph-pop { 0%, 20% { opacity: 0; transform: translateY(6px) scale(0.96); } 40%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes vp-ph-dash { to { stroke-dashoffset: -28; } }
+@keyframes vp-ph-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.vp-ph-type { transform-box: fill-box; transform-origin: left center; animation: vp-ph-type 7s ease-in-out infinite; }
+.vp-ph-pop { transform-box: fill-box; transform-origin: center; animation: vp-ph-pop 7s ease-in-out infinite; }
+.vp-ph-flow { stroke-dasharray: 5 9; animation: vp-ph-dash 1.4s linear infinite; }
+.vp-ph-caret { animation: vp-ph-caret 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .vp-ph-type, .vp-ph-pop, .vp-ph-flow, .vp-ph-caret { animation: none; }
+}

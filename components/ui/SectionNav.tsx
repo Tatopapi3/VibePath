@@ -6,7 +6,7 @@ import GuideButton from "@/components/tutor/GuideButton";
 import ThemeToggle from "./ThemeToggle";
 import BackButton from "./BackButton";
 
-export type NavKey = "build" | "journey" | "roadmap" | "play" | "practice" | "projects" | "learn" | "cheatsheet";
+export type NavKey = "build" | "journey" | "roadmap" | "play" | "practice" | "projects" | "learn" | "cheatsheet" | "philosophy" | "sandbox";
 
 /** One list of places, used by every page so the top bar reads the same everywhere. */
 export const NAV_LINKS: { key: NavKey; href: string; label: string; tone?: "play" }[] = [
@@ -15,6 +15,7 @@ export const NAV_LINKS: { key: NavKey; href: string; label: string; tone?: "play
   { key: "roadmap", href: "/roadmap", label: "AI Roadmap" },
   { key: "play", href: "/play", label: "Play", tone: "play" },
   { key: "practice", href: "/practice", label: "Practice" },
+  { key: "philosophy", href: "/philosophy", label: "Juan's Philosophy" },
   { key: "learn", href: "/learn", label: "Go to Learning →" },
 ];
 
@@ -44,7 +45,7 @@ export default function SectionNav({
   // the Builder link opens the projects home, so the builder itself and the projects pages both light it up
   const here = (l: (typeof NAV_LINKS)[number]) => l.key === current || (l.key === "build" && current === "projects");
   const linkCls = (l: (typeof NAV_LINKS)[number]) =>
-    `text-xs font-medium transition-colors ${here(l) ? "text-gray-900 dark:text-white font-bold" : l.tone === "play" ? "text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 font-bold" : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"}`;
+    `text-xs font-medium transition-colors ${here(l) ? "text-gray-900 dark:text-white font-bold" : l.tone === "play" ? "text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 font-bold" : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"}`;
 
   return (
     <header className={`@container ${sticky ? "sticky top-0 z-20 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm" : ""} border-b border-black/5 dark:border-white/5`}>
