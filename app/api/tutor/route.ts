@@ -16,7 +16,7 @@ interface ChatMessage {
 }
 
 interface PageContext {
-  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "cheatsheet" | "generic";
+  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "cheatsheet" | "philosophy" | "sandbox" | "generic";
   title?: string;
   detail?: string;
   /** The app section the learner is in right now (for example "AI Roadmap"): the tutor must stay in it. */
@@ -72,6 +72,14 @@ If they ask to be quizzed, ask exactly ONE interview-style question about today'
       ctx.detail ? `\n\n--- WHAT IS ON THEIR SCREEN ---\n${ctx.detail.slice(0, 6000)}` : ""
     }`;
   }
+  if (ctx.kind === "philosophy") {
+    return `\n\nThe learner is reading "Juan's Philosophy", a short guide for people with no technical background who want to switch into technology and learn to code. Juan Fernandez is an AI Product Engineer and a Pursuit Fellow. His path has four steps: (1) vibe code, describing an app and watching the code appear as it is built so you see the parts an app is made of; (2) build small projects in HTML, CSS and JavaScript; (3) then Python and SQL; (4) make your own projects. The Sandbox is a free workspace for all of it. Be encouraging and plain-spoken. Answer questions about where to start or what the parts of an app are (front end, back end, database, API, hosting). Do not invent facts about Juan's life or about Pursuit; if asked something personal, say you don't know and suggest reading the page.`;
+  }
+  if (ctx.kind === "sandbox") {
+    return `\n\nThe learner is in the Sandbox, a free beginner workspace with three tabs: Web page (HTML, CSS, JavaScript with a live preview), Python, and SQL (SQLite). They may be a complete beginner: use plain words and define any term in a phrase. When they paste or ask about an error, say what it means, which line it points at, and the smallest fix. Encourage them to break things on purpose and read the message.${
+      ctx.detail ? `\n\n--- WHAT IS IN THEIR EDITOR ---\n${ctx.detail.slice(0, 5000)}` : ""
+    }`;
+  }
   if (ctx.kind === "journey") {
     return `\n\nThe learner is on the Journey page, which lists every lesson in order with their progress. Help them decide what to do next.`;
   }
@@ -106,7 +114,7 @@ export async function POST(req: Request) {
   // be loaded, the tutor simply answers without it.
   let grounding = "";
   try {
-    const index = body.context?.kind === "roadmap" || body.context?.kind === "cheatsheet" ? null : await getCurriculumIndex();
+    const index = body.context?.kind === "roadmap" || body.context?.kind === "cheatsheet" || body.context?.kind === "philosophy" ? null : await getCurriculumIndex();
     if (index) {
       const query = `${messages[messages.length - 1].content} ${body.context?.title ?? ""}`;
       grounding = groundingBlock(search(index, query, 3));

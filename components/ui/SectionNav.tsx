@@ -6,7 +6,7 @@ import GuideButton from "@/components/tutor/GuideButton";
 import ThemeToggle from "./ThemeToggle";
 import BackButton from "./BackButton";
 
-export type NavKey = "build" | "journey" | "roadmap" | "play" | "practice" | "projects" | "learn" | "cheatsheet";
+export type NavKey = "build" | "journey" | "roadmap" | "play" | "practice" | "projects" | "learn" | "cheatsheet" | "philosophy" | "sandbox";
 
 /** One list of places, used by every page so the top bar reads the same everywhere. */
 export const NAV_LINKS: { key: NavKey; href: string; label: string; tone?: "play" }[] = [
@@ -15,6 +15,7 @@ export const NAV_LINKS: { key: NavKey; href: string; label: string; tone?: "play
   { key: "roadmap", href: "/roadmap", label: "AI Roadmap" },
   { key: "play", href: "/play", label: "Play", tone: "play" },
   { key: "practice", href: "/practice", label: "Practice" },
+  { key: "philosophy", href: "/philosophy", label: "Juan's Philosophy" },
   { key: "learn", href: "/learn", label: "Go to Learning →" },
 ];
 

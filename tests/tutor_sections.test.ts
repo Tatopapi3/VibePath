@@ -28,6 +28,8 @@ describe("which section a page belongs to", () => {
     ["/cheatsheet", "cheatsheet", "Cheat sheets"],
     ["/cheatsheet/python", "cheatsheet", "Cheat sheets"],
     ["/projects", "projects", "Builder"],
+    ["/philosophy", "philosophy", "Juan's Philosophy"],
+    ["/sandbox", "sandbox", "Sandbox"],
     ["/account", "account", "Account"],
     ["/", "home", ""],
   ];

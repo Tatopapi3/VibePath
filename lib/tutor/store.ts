@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { sectionFor, type SectionKey } from "./sections";
 
 export interface TutorContext {
-  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "cheatsheet" | "generic";
+  kind: "build" | "lesson" | "learn" | "practice" | "play" | "journey" | "roadmap" | "cheatsheet" | "philosophy" | "sandbox" | "generic";
   title?: string;
   detail?: string;
 }
