@@ -35,7 +35,7 @@ async function axe(p, name) {
   });
   check(`axe: ${name}`, r.length === 0, r.slice(0, 3).join(" | "));
 }
-const shot = (p, f, loc) => (loc ? loc.screenshot({ path: `${OUT}/${f}` }) : p.screenshot({ path: `${OUT}/${f}` }));
+const shot = async (p, f, loc) => { if (loc) return loc.screenshot({ path: `${OUT}/${f}` }); await p.evaluate(() => window.scrollTo(0, 0)); await sleep(250); return p.screenshot({ path: `${OUT}/${f}` }); };
 const frame = (p) => p.frameLocator('[data-testid="preview"]');
 
 // ---------- the story page ----------
