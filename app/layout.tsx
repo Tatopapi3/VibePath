@@ -7,6 +7,12 @@ import SyncRunner from "@/components/auth/SyncRunner";
 export const metadata: Metadata = {
   title: "VibePath — Build it. Learn it. Master it.",
   description: "Generate any app with AI, then master the code behind it through an interactive learning journey.",
+  openGraph: {
+    title: "VibePath — Build it. Learn it. Master it.",
+    description: "Generate any app with AI, then master the code behind it through an interactive learning journey.",
+    images: [{ url: "/brand/vibepath-social-1200x630.png", width: 1200, height: 630, alt: "VibePath" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/brand/vibepath-social-1200x630.png"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
