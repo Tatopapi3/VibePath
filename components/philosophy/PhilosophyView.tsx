@@ -47,14 +47,14 @@ export default function PhilosophyView() {
               <Link href={START.primary.href} data-testid="ph-start" className="rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3 text-sm font-black text-white shadow-lg shadow-violet-500/25 transition hover:brightness-110">{START.primary.label} →</Link>
               <Link href="#path" className="rounded-2xl border border-black/10 px-5 py-3 text-sm font-bold text-gray-700 hover:bg-black/5 dark:border-white/15 dark:text-gray-200 dark:hover:bg-white/10">See the four steps</Link>
             </div>
-            <p className="mt-6 text-sm text-gray-500 dark:text-gray-400">By <b className="text-gray-800 dark:text-gray-100">{AUTHOR.name}</b> · {AUTHOR.role} · {AUTHOR.fellow}</p>
+            <p className="mt-6 text-sm text-gray-600 dark:text-gray-400">By <b className="text-gray-800 dark:text-gray-100">{AUTHOR.name}</b> · {AUTHOR.role} · {AUTHOR.fellow}</p>
           </div>
           <CodeToApp className="mx-auto h-auto w-full max-w-lg" />
         </section>
 
         {/* how I started */}
         <section aria-labelledby="ph-started" className="border-t border-black/5 py-12 dark:border-white/5">
-          <p className="text-[11px] font-black uppercase tracking-widest text-fuchsia-600 dark:text-fuchsia-300">{HOW_I_STARTED.eyebrow}</p>
+          <p className="text-[11px] font-black uppercase tracking-widest text-fuchsia-700 dark:text-fuchsia-300">{HOW_I_STARTED.eyebrow}</p>
           <h2 id="ph-started" className="mt-2 max-w-3xl text-3xl font-black tracking-tight sm:text-4xl">{HOW_I_STARTED.title}</h2>
           <div className="mt-5 max-w-3xl space-y-4 text-base leading-relaxed text-gray-600 dark:text-gray-300">
             {HOW_I_STARTED.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
@@ -69,7 +69,7 @@ export default function PhilosophyView() {
               <p className="text-sm font-black text-emerald-800 dark:text-emerald-200">{HOW_I_STARTED.watchTitle}</p>
               <p className="mt-1 text-sm text-gray-700 dark:text-gray-200">{HOW_I_STARTED.watchBody}</p>
             </div>
-            <Link href="/projects" className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-black text-white hover:bg-emerald-500">Open the Builder</Link>
+            <Link href="/projects" className="rounded-xl bg-emerald-700 px-4 py-2 text-xs font-black text-white hover:bg-emerald-600">Open the Builder</Link>
             <Link href="/sandbox" className="rounded-xl border border-emerald-600/40 px-4 py-2 text-xs font-black text-emerald-800 hover:bg-emerald-500/10 dark:text-emerald-200">Open the Sandbox</Link>
           </div>
         </section>
@@ -84,7 +84,7 @@ export default function PhilosophyView() {
               <li key={s.n} data-testid={`path-step-${s.n}`} className="relative grid grid-cols-[56px_1fr] gap-4 sm:grid-cols-[64px_1fr]">
                 <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-2xl shadow-lg shadow-violet-500/25 sm:h-16 sm:w-16" aria-hidden>{s.emoji}</div>
                 <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-gray-900">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Step {s.n} · {s.kicker}</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400">Step {s.n} · {s.kicker}</p>
                   <h3 className="mt-1 text-xl font-black">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{s.body}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -98,7 +98,7 @@ export default function PhilosophyView() {
 
         {/* why it works */}
         <section aria-labelledby="ph-why" className="border-t border-black/5 py-12 dark:border-white/5">
-          <p className="text-[11px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-300">{WHY.eyebrow}</p>
+          <p className="text-[11px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">{WHY.eyebrow}</p>
           <h2 id="ph-why" className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{WHY.title}</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {WHY.points.map((p) => (
@@ -127,7 +127,7 @@ export default function PhilosophyView() {
             {CLOSING.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
           </div>
           <Note id="pursuit" />
-          <p className="mt-6 text-sm font-bold text-gray-500">{AUTHOR.name} · {AUTHOR.role} · {AUTHOR.fellow}</p>
+          <p className="mt-6 text-sm font-bold text-gray-600 dark:text-gray-400">{AUTHOR.name} · {AUTHOR.role} · {AUTHOR.fellow}</p>
         </section>
       </main>
     </div>

@@ -180,7 +180,6 @@ export default function SandboxWorkspace() {
     const frames = replayFrames(lang, files[lang]);
     setOut({ kind: "none" });
     setReplay({ frames, i: 0, playing: true, speed: 2 });
-    if (lang === "web") setFile(frames[0].building ?? "html");
   };
   useEffect(() => {
     if (!replay?.playing) return;
@@ -189,7 +188,6 @@ export default function SandboxWorkspace() {
     return () => clearTimeout(t);
   }, [replay]);
   const replayFile = replay ? replay.frames[replay.i].building : null;
-  useEffect(() => { if (replayFile && lang === "web") setFile(replayFile); }, [replayFile, lang]);
   const atEnd = !!replay && replay.i >= replay.frames.length - 1;
   useEffect(() => {
     if (atEnd && !finishedRef.current && lang !== "web") { finishedRef.current = true; void run(); }
@@ -226,7 +224,7 @@ export default function SandboxWorkspace() {
   const ask = (text: string) => askTutor(`${text}\n\nMy ${LANG_LABEL[lang]} code:\n${codeText.slice(0, 3500)}`);
 
   const editable = !replay;
-  const visibleFile: FileKey = lang === "web" ? file : "code";
+  const visibleFile: FileKey = lang === "web" ? (replayFile ?? file) : "code";
 
   return (
     <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-white">

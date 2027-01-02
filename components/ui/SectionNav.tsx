@@ -45,7 +45,7 @@ export default function SectionNav({
   // the Builder link opens the projects home, so the builder itself and the projects pages both light it up
   const here = (l: (typeof NAV_LINKS)[number]) => l.key === current || (l.key === "build" && current === "projects");
   const linkCls = (l: (typeof NAV_LINKS)[number]) =>
-    `text-xs font-medium transition-colors ${here(l) ? "text-gray-900 dark:text-white font-bold" : l.tone === "play" ? "text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 font-bold" : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"}`;
+    `text-xs font-medium transition-colors ${here(l) ? "text-gray-900 dark:text-white font-bold" : l.tone === "play" ? "text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 font-bold" : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"}`;
 
   return (
     <header className={`@container ${sticky ? "sticky top-0 z-20 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm" : ""} border-b border-black/5 dark:border-white/5`}>
